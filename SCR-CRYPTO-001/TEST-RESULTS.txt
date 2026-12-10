@@ -1,0 +1,14 @@
+test_hash_length (test_integrity.TestIntegrity.test_hash_length) ... ok
+test_identical_files (test_integrity.TestIntegrity.test_identical_files) ... ok
+test_missing_baseline (test_integrity.TestIntegrity.test_missing_baseline) ... ok
+test_missing_target (test_integrity.TestIntegrity.test_missing_target) ... ok
+test_modified_file (test_integrity.TestIntegrity.test_modified_file) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.013s
+
+OK
+[BASELINE] 539755a3d3100bc6565b75201f9ca5d7b70ca931690fed76bcd495143233464a
+[CURRENT]  539755a3d3100bc6565b75201f9ca5d7b70ca931690fed76bcd495143233464a
+[BASELINE] 539755a3d3100bc6565b75201f9ca5d7b70ca931690fed76bcd495143233464a
+[CURRENT]  181f694930d5cce7bbe940f1b904b32b4dd054f7a323b7a6ef742e28bcdaff9b
