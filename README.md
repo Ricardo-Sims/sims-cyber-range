@@ -27,10 +27,10 @@ and professional technical documentation.
 
 ## Laboratory Registry
 
-| Laboratory ID | Subject | Status |
+| Laboratory | Subject | Status |
 |---|---|---|
-| SCR-SOC-001 | Simulated Ransomware Investigation | Completed |
-| SCR-SEC-LAB-001 | Cryptographic Integrity and Detection | Completed |
+| [SCR-SOC-001](lab-reports/SCR-SOC-001/README.md) | Ransomware Investigation | Completed |
+| [SCR-SEC-LAB-001](lab-reports/SCR-SEC-LAB-001/README.md) | Cryptographic Integrity and Detection | Completed |
 | SCR-NET-001 | Networking Fundamentals | In Progress |
 | SCR-WIRE-001 | Wireshark Packet Analysis | In Progress |
 | SCR-SECPLUS-001 | Security+ Academy | In Progress |
