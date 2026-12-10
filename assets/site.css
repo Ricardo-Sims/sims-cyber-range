@@ -5,3 +5,10 @@
 
 /* Portfolio v2.1: consistent panel spacing and button alignment. */
 #projects > article + article{margin-top:16px}#devsecops{scroll-margin-top:110px}.btn{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;line-height:1.5}.featured .btn{flex-shrink:0;margin:0}.featured > div{min-width:0}.stats{align-items:stretch}.stat{display:flex;flex-direction:column;justify-content:center}.stat strong{margin-bottom:4px}@media(max-width:760px){.featured .btn{margin-top:16px}#devsecops{scroll-margin-top:20px}}
+
+/* Creative project cards: align description, tags and full-width CTAs. */
+.creative > .panel{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.creative > .panel > p:nth-of-type(2){flex:1}
+.creative > .panel > .tags{margin:18px 0 24px;align-content:flex-start}
+.creative > .panel > .btn{margin:0;width:100%;min-height:52px;text-align:center}
+@media(min-width:761px){.creative > .panel > .tags{min-height:36px}}
