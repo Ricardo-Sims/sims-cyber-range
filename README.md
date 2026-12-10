@@ -73,6 +73,17 @@ Planned development:
 - Expanded software validation.
 - Improved error handling.
 
+## Digital Media & Creative Projects
+
+Separate from the cybersecurity curriculum, these ongoing independent projects explore short-form video production, storytelling, content planning and audience development.
+
+| Project | Focus |
+|---|---|
+| [Rolling With Ric](https://www.tiktok.com/@rollingwithric) | Brazilian Jiu-Jitsu training, discipline and personal development |
+| [Wings & Wedding Rings](https://www.tiktok.com/@wings_and_wedding_rings) | Florida backyard birdwatching, wildlife observation and nature storytelling |
+
+These projects are creative learning experiments. No unverified performance metrics are claimed.
+
 ## Technical Skills and Tools
 
 | Technology | Application |
