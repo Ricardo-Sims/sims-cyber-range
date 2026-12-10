@@ -39,6 +39,7 @@ secure software development, and professional technical documentation.
 |---|---|---|
 | [SCR-SOC-001](lab-reports/SCR-SOC-001/README.md) | Ransomware Investigation | Completed |
 | [SCR-SEC-LAB-001](lab-reports/SCR-SEC-LAB-001/README.md) | Cryptographic Integrity and Detection | Completed |
+| [SCR-DFIR-001](lab-reports/SCR-DFIR-001/README.md) | Operation Integrity Watch — Simulated DFIR | Completed |
 | SCR-NET-001 | Networking Fundamentals | In Progress |
 | SCR-WIRE-001 | Wireshark Packet Analysis | In Progress |
 | SCR-SECPLUS-001 | Security+ Academy | In Progress |
