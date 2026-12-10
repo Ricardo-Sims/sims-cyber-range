@@ -5,13 +5,19 @@
 ![Focus](https://img.shields.io/badge/Focus-Defensive%20Security-blue)
 ![Status](https://img.shields.io/badge/Status-Active-success)
 ![Certification](https://img.shields.io/badge/Security%2B-In%20Progress-orange)
+![Language](https://img.shields.io/badge/Language-Python-blue)
+![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)
+
+## Official Website
+
+[Visit the Sims Cyber Range Portfolio](https://ricardo-sims.github.io/sims-cyber-range/)
 
 ## Mission Statement
 
 Sims Cyber Range is an independent cybersecurity training initiative
 focused on developing practical technical skills through structured
 laboratory exercises, simulated security incidents, evidence analysis,
-and professional technical documentation.
+secure software development, and professional technical documentation.
 
 ## Areas of Study
 
@@ -23,6 +29,8 @@ and professional technical documentation.
 - Cryptography and Data Integrity
 - Windows Security
 - Threat Intelligence
+- Secure Software Development
+- Automated Software Testing
 - CompTIA Security+ Preparation
 
 ## Laboratory Registry
@@ -35,6 +43,51 @@ and professional technical documentation.
 | SCR-WIRE-001 | Wireshark Packet Analysis | In Progress |
 | SCR-SECPLUS-001 | Security+ Academy | In Progress |
 
+## Software Development Registry
+
+| Project | Description | Version |
+|---|---|---|
+| [SCR-CRYPTO-001](SCR-CRYPTO-001/README.md) | Sims Secure Encryption Utility (SSEU) | v0.1.0 |
+
+### SCR-CRYPTO-001
+
+An applied cryptography and secure software development project
+focused on understanding cryptographic mechanisms, integrity
+verification, defensive detection logic, and software validation.
+
+Current implementation:
+
+- Python SHA-256 integrity verification.
+- Automated file integrity comparison.
+- Independent PowerShell hash cross-validation.
+- Controlled file modification detection.
+- Automated unit testing.
+- Structured technical documentation.
+
+Planned development:
+
+- Constrained authenticated encryption demonstration.
+- Secure key derivation.
+- Structured audit logging.
+- Expanded software validation.
+- Improved error handling.
+
+## Technical Skills and Tools
+
+| Technology | Application |
+|---|---|
+| Python | Defensive software development |
+| PowerShell | Windows analysis and integrity verification |
+| Wireshark | Network traffic analysis |
+| SHA-256 | Cryptographic artifact correlation |
+| TCP/IP | Network communication analysis |
+| SMB | Simulated lateral movement investigation |
+| AES-GCM | Authenticated encryption study |
+| Scrypt | Password-based key derivation study |
+| Git and GitHub | Version control and documentation |
+| HTML, CSS, JavaScript | Portfolio website development |
+| Python unittest | Automated software validation |
+
 ## Methodology
 
 Each laboratory follows a structured investigative process:
@@ -46,21 +99,45 @@ Each laboratory follows a structured investigative process:
 5. Evaluate findings.
 6. Document conclusions.
 7. Identify opportunities for improvement.
+8. Validate and publish appropriate results.
 
 ## Ethics and Responsible Use
 
 All published exercises are conducted within controlled,
 authorized environments for defensive security education.
 
-Simulated incidents are clearly identified. Guided exercises
+Simulated incidents are clearly identified. AI-guided exercises
 are distinguished from independent investigations.
+
+Experimental software is documented with its known limitations.
+Unverified findings are not presented as established facts.
+
+## Development Roadmap
+
+- [x] Establish Sims Cyber Range repository
+- [x] Deploy public portfolio website
+- [x] Publish initial SOC investigation
+- [x] Publish cryptographic integrity laboratory
+- [x] Develop Python integrity verification module
+- [x] Establish automated unit testing
+- [ ] Complete Windows regression testing
+- [ ] Expand software development projects
+- [ ] Develop independent SOC investigations
+- [ ] Continue CompTIA Security+ preparation
 
 ## Maintainer
 
-Ricardo Sims
+**Ricardo Sims**
 
 Aspiring SOC Analyst | Cybersecurity Student
+
+Focused on evidence-driven investigations, continuous learning,
+defensive security, and professional technical development.
 
 ## Project Status
 
 Active development — December 2026.
+
+This portfolio documents an ongoing educational journey.
+Laboratory assessments do not represent accredited
+professional certifications.
