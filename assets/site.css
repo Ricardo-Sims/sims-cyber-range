@@ -12,3 +12,13 @@
 .creative > .panel > .tags{margin:18px 0 24px;align-content:flex-start}
 .creative > .panel > .btn{margin:0;width:100%;min-height:52px;text-align:center}
 @media(min-width:761px){.creative > .panel > .tags{min-height:36px}}
+
+/* v2.2: common metadata and aligned project card layout. */
+.project-date,.page-head .project-date{font-size:13px;line-height:1.5;color:var(--muted);margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.grid.labs > .panel,.grid.game-dev > .panel,.grid.creative > .panel{display:flex;flex-direction:column;min-width:0}
+.grid.labs > .panel > p:not(.project-date),.grid.game-dev > .panel > p:not(.project-date),.grid.creative > .panel > p:nth-of-type(3){flex:1}
+.grid.creative > .panel > p:nth-of-type(2){flex:none}
+.grid.labs > .panel > .report{margin-top:auto;align-self:flex-start}
+.grid.game-dev > .panel > .tags{margin-top:auto;padding-top:12px}
+.grid.creative > .panel > .btn{margin:0;width:100%;min-height:52px;text-align:center}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .btn{white-space:normal}}
