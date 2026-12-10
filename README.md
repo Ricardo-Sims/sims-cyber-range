@@ -84,6 +84,19 @@ Separate from the cybersecurity curriculum, these ongoing independent projects e
 
 These projects are creative learning experiments. No unverified performance metrics are claimed.
 
+## Game Development & Server Engineering
+
+### Clear Roleplay (ClearRP) — historical FiveM project (2024–2026)
+
+| Area | Historical work |
+|---|---|
+| Gameplay scripting | Lua/QBCore taxi fare validation, payout logic and debug logging; extraction resource integration and EMS side-job development |
+| Infrastructure | Docker multi-stage builds, GitLab CI, resource manifests and registry workflows; historical successful image build/push reports for taxi and EMS branches |
+| Automation | Python FiveM status integration with Discord; historical testing reported successful status retrieval and voice-channel renaming |
+| Community development | Custom-resource planning, roleplay feature discussions and promotion |
+
+This is a retrospective based on prior project discussions and reported testing, not an independent audit of original source code or CI logs. Build success is distinct from live deployment. No sole-authorship, production deployment or current availability claims are made. Private infrastructure details and proprietary source are intentionally omitted.
+
 ## Technical Skills and Tools
 
 | Technology | Application |
