@@ -73,6 +73,10 @@ Planned development:
 - Expanded software validation.
 - Improved error handling.
 
+## Engineering Milestones
+
+- [SCR-DEVSECOPS-001 — Continuous Integration Engineering](lab-reports/SCR-DEVSECOPS-001/README.md): Windows and Ubuntu CI with Python 3.12 and 3.13; four successful jobs; integrated through pull request #1.
+
 ## Digital Media & Creative Projects
 
 Separate from the cybersecurity curriculum, these ongoing independent projects explore short-form video production, storytelling, content planning and audience development.
@@ -145,7 +149,8 @@ Unverified findings are not presented as established facts.
 - [x] Publish cryptographic integrity laboratory
 - [x] Develop Python integrity verification module
 - [x] Establish automated unit testing
-- [ ] Complete Windows regression testing
+- [x] Validate existing Windows unit tests and cross-platform CI
+- [ ] Complete full CLI regression testing
 - [ ] Expand software development projects
 - [ ] Develop independent SOC investigations
 - [ ] Continue CompTIA Security+ preparation
