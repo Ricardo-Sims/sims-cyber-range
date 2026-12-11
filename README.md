@@ -50,6 +50,7 @@ secure software development, and professional technical documentation.
 | Investigation | Subject | Status |
 |---|---|---|
 | [SCR-IOT-001](lab-reports/SCR-IOT-001/README.md) | Smart Bird Feeder Network Investigation — July 14, 2026 | Preliminary findings published December 11, 2026 |
+| [SCR-IOT-002](lab-reports/SCR-IOT-002/README.md) | Ring Video Doorbell Communication Analysis — July 17, 2026 | Preliminary findings published December 11, 2026 |
 
 Real-world passive network research, distinct from simulated laboratories. Raw household packet captures are retained privately.
 
