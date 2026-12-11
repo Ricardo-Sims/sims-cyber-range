@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## v2.5 — December 11, 2026
+
+- Published SCR-MAL-001, an AI-guided simulated malware analysis laboratory; no live sample or production detection validation.
+- Updated laboratory registry, homepage count and feature, cybersecurity archive and training status.
+- Synchronized release version across seven known public pages; preserved navigation and asset versions.
+- Live deployment and browser rendering verification pending.
+
 ## v2.4 — December 11, 2026
 
 - Added a dedicated Research page containing all three IoT investigations; retained the previous cybersecurity archive anchor as a link to the new page.
