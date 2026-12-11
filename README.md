@@ -45,6 +45,14 @@ secure software development, and professional technical documentation.
 | SCR-WIRE-001 | Wireshark Packet Analysis | In Progress |
 | SCR-SECPLUS-001 | Security+ Academy | In Progress |
 
+## IoT Security Research
+
+| Investigation | Subject | Status |
+|---|---|---|
+| [SCR-IOT-001](lab-reports/SCR-IOT-001/README.md) | Smart Bird Feeder Network Investigation — July 14, 2026 | Preliminary findings published December 11, 2026 |
+
+Real-world passive network research, distinct from simulated laboratories. Raw household packet captures are retained privately.
+
 ## Software Development Registry
 
 | Project | Description | Version |
