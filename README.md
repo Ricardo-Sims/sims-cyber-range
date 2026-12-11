@@ -47,6 +47,8 @@ secure software development, and professional technical documentation.
 
 ## IoT Security Research
 
+[Explore the dedicated research archive](https://simscyberrange.com/research.html)
+
 | Investigation | Subject | Status |
 |---|---|---|
 | [SCR-IOT-001](lab-reports/SCR-IOT-001/README.md) | Smart Bird Feeder Network Investigation — July 14, 2026 | Preliminary findings published December 11, 2026 |
@@ -177,7 +179,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.3 — December 11, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.4 — December 11, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

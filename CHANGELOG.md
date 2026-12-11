@@ -1,5 +1,13 @@
 # Portfolio changelog
 
+## v2.4 — December 11, 2026
+
+- Added a dedicated Research page containing all three IoT investigations; retained the previous cybersecurity archive anchor as a link to the new page.
+- Standardized uppercase desktop and mobile navigation across all seven pages.
+- Updated homepage research count, directory and research links; aligned research cards and responsive navigation.
+- Synchronized release metadata and asset cache versions; updated release workflow for seven pages.
+- Live deployment and browser rendering verification pending.
+
 ## v2.3 — December 11, 2026
 
 - Added SCR-IOT-003, a historical Roku access-control investigation based on review of the original PDF.
