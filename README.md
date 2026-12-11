@@ -51,6 +51,7 @@ secure software development, and professional technical documentation.
 |---|---|---|
 | [SCR-IOT-001](lab-reports/SCR-IOT-001/README.md) | Smart Bird Feeder Network Investigation — July 14, 2026 | Preliminary findings published December 11, 2026 |
 | [SCR-IOT-002](lab-reports/SCR-IOT-002/README.md) | Ring Video Doorbell Communication Analysis — July 17, 2026 | Preliminary findings published December 11, 2026 |
+| [SCR-IOT-003](lab-reports/SCR-IOT-003/README.md) | Roku External Control Protocol & Access Control Analysis — July 23, 2026 | Historical report reviewed; published December 11, 2026 |
 
 Real-world passive network research, distinct from simulated laboratories. Raw household packet captures are retained privately.
 
@@ -173,6 +174,10 @@ Aspiring SOC Analyst | Cybersecurity Student
 
 Focused on evidence-driven investigations, continuous learning,
 defensive security, and professional technical development.
+
+## Portfolio Release Process
+
+Current release: **v2.3 — December 11, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
