@@ -4,7 +4,7 @@
 
 - Added Operation Perimeter CI v1.0.0 and a separate website validation workflow; preserved SSEU CI.
 - Recorded independently verified DNSSEC remediation in SCR-WEB-001.
-- Updated software registry and all seven page versions. Live deployment and browser verification pending.
+- Updated software registry and all seven page versions. Mobile acceptance testing passed on December 12, 2026 (six of six checks, maintainer-reported); independent deployment-log and cross-browser verification not performed.
 
 ## v2.6 — December 11, 2026
 
@@ -39,3 +39,7 @@
 
 - Existing six-page portfolio layout and four laboratory reports.
 - Added SCR-IOT-001 and SCR-IOT-002 preliminary PCAP-based reports on December 11.
+
+## Mobile acceptance testing — SCR-QA-001
+
+On December 12, 2026, maintainer Ricardo Sims reported manual acceptance testing of the live v2.7 portfolio on an iPhone. All six checks passed: homepage availability, accessibility of all seven pages, mobile navigation consistency, displayed v2.7 version, laboratory and research links, and visual formatting/alignment. No failures were reported. This is maintainer-reported evidence, not independently reproduced browser testing; screenshots, exact device model and browser version were not supplied. Desktop/cross-browser testing, accessibility conformance and transport security remain outside this check. The release tested preceded this documentation update.
