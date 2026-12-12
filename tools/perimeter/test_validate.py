@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from validate import validate, PAGES
+from validate import validate, PAGES, SECTION_NUMBERS
 
 class ValidatorTests(unittest.TestCase):
     def setUp(self):
@@ -10,9 +10,12 @@ class ValidatorTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.source = '<nav><a href="index.html">HOME</a></nav><main id="main"></main><footer>Portfolio v1.0</footer>'
         for name in PAGES:
-            (self.root / name).write_text(self.source, encoding="utf-8")
+            cls = "id" if name == "index.html" else "eyebrow"
+            labels = "".join(f'<div class="{cls}">{n} / Section</div>' for n in SECTION_NUMBERS[name])
+            (self.root / name).write_text(self.source + labels, encoding="utf-8")
     def change(self, extra):
-        (self.root / "index.html").write_text(self.source + extra, encoding="utf-8")
+        path = self.root / "index.html"
+        path.write_text(path.read_text(encoding="utf-8") + extra, encoding="utf-8")
     def test_valid(self):
         self.assertEqual(validate(self.root), [])
     def test_missing_page(self):
@@ -40,8 +43,27 @@ class ValidatorTests(unittest.TestCase):
         (self.root / "sample.txt").write_text("ghp_" + "A" * 36, encoding="utf-8")
         self.assertTrue(any("credential pattern" in e for e in validate(self.root)))
     def test_version(self):
-        (self.root / "about.html").write_text(self.source.replace("v1.0", "v2.0"), encoding="utf-8")
+        (self.root / "about.html").write_text((self.root / "about.html").read_text(encoding="utf-8").replace("v1.0", "v2.0"), encoding="utf-8")
         self.assertTrue(any("inconsistent release" in e for e in validate(self.root)))
     def test_navigation(self):
-        (self.root / "about.html").write_text(self.source.replace('href="index.html"', 'href="about.html"'), encoding="utf-8")
+        (self.root / "about.html").write_text((self.root / "about.html").read_text(encoding="utf-8").replace('href="index.html"', 'href="about.html"'), encoding="utf-8")
         self.assertTrue(any("inconsistent navigation" in e for e in validate(self.root)))
+
+    def test_wrong_category_number(self):
+        path = self.root / "research.html"
+        path.write_text(path.read_text(encoding="utf-8").replace("02.1 /", "01.1 /"), encoding="utf-8")
+        self.assertIn("research.html: inconsistent section numbering", validate(self.root))
+
+    def test_missing_subsection_number(self):
+        path = self.root / "about.html"
+        path.write_text(path.read_text(encoding="utf-8").replace("06.2 /", "Unnumbered"), encoding="utf-8")
+        self.assertIn("about.html: inconsistent section numbering", validate(self.root))
+
+    def test_duplicate_directory_number(self):
+        path = self.root / "index.html"
+        path.write_text(path.read_text(encoding="utf-8").replace("04 /", "03 /"), encoding="utf-8")
+        self.assertIn("index.html: inconsistent section numbering", validate(self.root))
+
+    def test_unnumbered_labels_and_project_ids_allowed(self):
+        self.change('<div class="eyebrow">Featured project</div><div class="id">SCR-SOC-001 / Simulation</div>')
+        self.assertEqual(validate(self.root), [])
