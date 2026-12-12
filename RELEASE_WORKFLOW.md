@@ -13,3 +13,5 @@ Apply this checklist to every portfolio release, including research, software an
 9. Report the version, commit, changed pages, checks and outstanding limitations.
 
 A release is not fully verified until deployment checks pass. This is a documented manual process; it is not an automated CI gate.
+
+Run `python tools/perimeter/validate.py` and `python -m unittest discover -s tools/perimeter -p 'test_*.py'` before publishing. Check the Operation Perimeter CI result; automated checks supplement rather than replace visual and live verification.

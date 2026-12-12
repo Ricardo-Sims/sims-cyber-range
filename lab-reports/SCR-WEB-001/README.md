@@ -22,11 +22,11 @@ No exploitation, credential attacks, destructive testing or production configura
 
 The inspected architecture was consistent with a static website served through an edge network. No external JavaScript imports, HTML forms or iframes were detected in the seven inspected primary pages. No targeted credential-pattern matches were detected in the 18 additionally screened files; this does not establish absence of secrets.
 
-Five preliminary hardening observations were documented across deployment governance, domain security and CI integrity. No high or critical findings were identified within this limited scope. This is not an assurance of overall security. A domain-security remediation was reported by the owner and an independent verification watch was configured; closure requires observed evidence.
+Five preliminary hardening observations were documented across deployment governance, domain security and CI integrity. No high or critical findings were identified within this limited scope. This is not an assurance of overall security. DNSSEC remediation was independently verified on December 12, 2026 at 02:01:37 UTC (December 11, 9:01:37 PM EST). The Verisign registry returned delegationSigned=true and Google Public DNS returned AD=true and Status=0. Both requests returned HTTP 200. SCR-WEB-F002 is closed as of that observation. Other findings remain under remediation.
 
 ## Evidence and limitations
 
-The private working ledger retains E001–E028, including source observations, failed queries and retests. The public report intentionally omits unresolved configuration details and raw response metadata. Sources include public DNS and registry records and the inspected GitHub revision. Evidence IDs are retained in the working record, not reproduced as a public vulnerability inventory.
+The private working ledger retains E001–E031, including source observations, failed queries and retests. The public report intentionally omits unresolved configuration details and raw response metadata. Sources include public DNS and registry records and the inspected GitHub revision. Evidence IDs are retained in the working record, not reproduced as a public vulnerability inventory.
 
 Certificate transparency retrieval failed. Live TLS, HTTP response headers, deployment settings, browser rendering and complete Git-history secret scanning were not verified. The static and passive review is documented; the comprehensive audit and remediation lifecycle remain open.
 
@@ -37,3 +37,9 @@ Prioritize defensive configuration review, validate changes independently, exten
 ## Learning outcomes
 
 Passive infrastructure correlation, static source review, supply-chain risk assessment, evidence handling, vulnerability management and DevSecOps. This project is an educational, AI-assisted assessment of owner-authorized infrastructure, not accredited professional certification.
+
+## Verified remediation evidence
+
+- E030: [Verisign RDAP](https://rdap.verisign.com/com/v1/domain/simscyberrange.com), 2026-12-12T02:01:37.218Z, response SHA-256 reported by toolkit: `0bbd71fcbe9b34524dd9c7c47ab042f66e1f305e67c231d5c47980a9a365aaa1`.
+- E031: [Google DNS A response](https://dns.google/resolve?name=simscyberrange.com&type=A), 2026-12-12T02:01:37.220Z, response SHA-256 reported by toolkit: `fba5f6c71ab0439414ee83c4c9be0e715202a45ed579015534306b1dab840b7c`.
+- Baseline E004 and retests E012–E015 reported unsigned delegation and unauthenticated DNS responses; the new responses satisfy closure criteria. DNSSEC does not encrypt traffic or establish HTTPS security.

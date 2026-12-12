@@ -93,6 +93,10 @@ Planned development:
 - Expanded software validation.
 - Improved error handling.
 
+## Website Validation Software
+
+- [Operation Perimeter CI v1.0.0](tools/perimeter/README.md): AI-assisted Python validator and regression tests for static website integrity and selected security patterns. Required status-check enforcement is a separate control.
+
 ## Engineering Milestones
 
 - [SCR-DEVSECOPS-001 — Continuous Integration Engineering](lab-reports/SCR-DEVSECOPS-001/README.md): Windows and Ubuntu CI with Python 3.12 and 3.13; four successful jobs; integrated through pull request #1.
@@ -186,7 +190,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.6 — December 11, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.7 — December 11, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
