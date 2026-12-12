@@ -2,7 +2,7 @@
 
 **Assessment date:** December 11, 2026  
 **Classification:** Original, AI-assisted, owner-authorized defensive security research  
-**Status:** Scoped passive and static review documented; DNSSEC closed; mobile acceptance passed; remaining security verification and remediation outstanding.
+**Status:** Scoped passive and static review documented; DNSSEC and deployment governance verified; mobile acceptance passed; remaining security verification and remediation outstanding.
 
 ## Executive summary
 
@@ -22,7 +22,7 @@ No exploitation, credential attacks, destructive testing or production configura
 
 The inspected architecture was consistent with a static website served through an edge network. No external JavaScript imports, HTML forms or iframes were detected in the seven inspected primary pages. No targeted credential-pattern matches were detected in the 18 additionally screened files; this does not establish absence of secrets.
 
-Five preliminary hardening observations were documented across deployment governance, domain security and CI integrity. No high or critical findings were identified within this limited scope. This is not an assurance of overall security. DNSSEC remediation was independently verified on December 12, 2026 at 02:01:37 UTC (December 11, 9:01:37 PM EST). The Verisign registry returned delegationSigned=true and Google Public DNS returned AD=true and Status=0. Both requests returned HTTP 200. SCR-WEB-F002 is closed as of that observation. Other findings remain under remediation.
+Five preliminary hardening observations were documented across deployment governance, domain security and CI integrity. No high or critical findings were identified within this limited scope. This is not an assurance of overall security. DNSSEC remediation was independently verified on December 12, 2026 at 02:01:37 UTC (December 11, 9:01:37 PM EST). The Verisign registry returned delegationSigned=true and Google Public DNS returned AD=true and Status=0. Both requests returned HTTP 200. SCR-WEB-F002 is closed as of that observation. Deployment governance remediation is also verified (see SCR-WEB-GOV-001 below); other findings remain under remediation.
 
 ## Evidence and limitations
 
@@ -47,3 +47,11 @@ Passive infrastructure correlation, static source review, supply-chain risk asse
 ## Mobile acceptance testing — SCR-QA-001
 
 On December 12, 2026, maintainer Ricardo Sims reported manual acceptance testing of the live v2.7 portfolio on an iPhone. All six checks passed: homepage availability, accessibility of all seven pages, mobile navigation consistency, displayed v2.7 version, laboratory and research links, and visual formatting/alignment. No failures were reported. This is maintainer-reported evidence, not independently reproduced browser testing; screenshots, exact device model and browser version were not supplied. Desktop/cross-browser testing, accessibility conformance and transport security remain outside this check. The release tested preceded this documentation update.
+
+## Deployment governance remediation — SCR-WEB-GOV-001
+
+**Date:** December 12, 2026. **Disposition:** Remediated and verified within the tested scope.
+
+The maintainer inspected repository settings and configured an active production branch ruleset targeting the default branch. Five existing GitHub Actions jobs were selected as required checks. The maintainer supplied screenshots of the configuration and merge UI. The positive-path documentation-only [PR #5](https://github.com/Ricardo-Sims/sims-cyber-range/pull/5) showed ten successful check executions (five jobs for each of push and pull request); workflow runs [48993778355](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/48993778355) and [48993778438](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/48993778438) succeeded and the PR was merged after review. In the controlled negative-path [PR #6](https://github.com/Ricardo-Sims/sims-cyber-range/pull/6), a temporary synthetic unittest assertion failed in the required website-validation job ([run 48994233517](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/48994233517)); logs confirmed one assertion failure and exit code 1. The maintainer screenshot at 10:58 AM EST showed two failed required checks, eight successful checks and a disabled merge button. PR #6 was closed without merging; no failing fixture reached main. The [evidence comment](https://github.com/Ricardo-Sims/sims-cyber-range/pull/6#issuecomment-7655084079) preserves the observation.
+
+This verifies ordinary PR merge gating for the tested failure, not resistance to every possible bypass. Force-push and deletion restrictions were configured in the UI but not actively challenged. No prohibited merge was attempted. The maintainer performed configuration; AI assistance supported test preparation and evidence review. Other assessment findings remain open. The original private ledger was not accessible for amendment; existing evidence is retained, and the new GitHub records are supplemental pending private-ledger reconciliation.
