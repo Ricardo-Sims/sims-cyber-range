@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.6 — December 11, 2026
+
+- Added SCR-WEB-001 Operation Perimeter as original, owner-authorized defensive research; published a sanitized assessment with explicit scope limits.
+- Updated research registry and homepage counts; synchronized all seven public pages and retained existing navigation and asset versions.
+- Live deployment and browser rendering verification pending.
+
 ## v2.5 — December 11, 2026
 
 - Published SCR-MAL-001, an AI-guided simulated malware analysis laboratory; no live sample or production detection validation.

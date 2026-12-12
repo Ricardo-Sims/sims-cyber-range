@@ -58,6 +58,12 @@ secure software development, and professional technical documentation.
 
 Real-world passive network research, distinct from simulated laboratories. Raw household packet captures are retained privately.
 
+## Website Security Research
+
+| Investigation | Subject | Status |
+|---|---|---|
+| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Static and passive assessment documented December 11, 2026; live verification and remediation outstanding |
+
 ## Software Development Registry
 
 | Project | Description | Version |
@@ -180,7 +186,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.5 — December 11, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.6 — December 11, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
