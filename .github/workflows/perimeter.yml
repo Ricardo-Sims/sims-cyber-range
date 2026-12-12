@@ -1,0 +1,16 @@
+name: Operation Perimeter CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  website-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run regression tests
+        run: python3 -m unittest discover -s tools/perimeter -p 'test_*.py'
+      - name: Validate website
+        run: python3 tools/perimeter/validate.py

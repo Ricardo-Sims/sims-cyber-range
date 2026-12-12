@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.7 — December 11, 2026
+
+- Added Operation Perimeter CI v1.0.0 and a separate website validation workflow; preserved SSEU CI.
+- Recorded independently verified DNSSEC remediation in SCR-WEB-001.
+- Updated software registry and all seven page versions. Live deployment and browser verification pending.
+
 ## v2.6 — December 11, 2026
 
 - Added SCR-WEB-001 Operation Perimeter as original, owner-authorized defensive research; published a sanitized assessment with explicit scope limits.

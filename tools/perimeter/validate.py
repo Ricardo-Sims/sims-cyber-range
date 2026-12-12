@@ -1,0 +1,95 @@
+"""Operation Perimeter CI 1.0.0: read-only static portfolio checks."""
+import re
+import sys
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+
+PAGES = ("index.html", "research.html", "software.html", "about.html",
+         "creative.html", "cybersecurity.html", "game-development.html")
+SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16})")
+VERSION = re.compile(r"Portfolio v(\d+\.\d+)")
+class Page(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.links, self.nav, self.ids, self.errors = [], [], set(), []
+        self.in_nav = False
+        self.feed(source)
+        self.close()
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "nav":
+            self.in_nav = True
+        if a.get("id"):
+            if a["id"] in self.ids:
+                self.errors.append("duplicate ID")
+            self.ids.add(a["id"])
+        if any(k.startswith("on") for k in a):
+            self.errors.append("inline event handler")
+        for key in ("href", "src"):
+            if key not in a or a[key] is None:
+                continue
+            value = a[key].strip()
+            self.links.append(value)
+            if re.match(r"(?i)^(javascript|http):", value):
+                self.errors.append("unsafe or insecure reference")
+            if self.in_nav and tag == "a" and key == "href":
+                self.nav.append(value)
+            if tag == "script" and key == "src" and (urlsplit(value).netloc or urlsplit(value).scheme):
+                self.errors.append("external script")
+    def handle_endtag(self, tag):
+        if tag == "nav":
+            self.in_nav = False
+
+def validate(root):
+    root = Path(root).resolve()
+    issues, parsed, versions = [], {}, set()
+    for path in sorted(root.glob("*.html")):
+        src = path.read_text(encoding="utf-8")
+        page = parsed[path.name] = Page(src)
+        versions.update(VERSION.findall(src))
+        if len(VERSION.findall(src)) != 1:
+            issues.append(f"{path.name}: expected one release version")
+        if "main" not in page.ids:
+            issues.append(f"{path.name}: missing main landmark ID")
+        issues.extend(f"{path.name}: {e}" for e in page.errors)
+    for name in PAGES:
+        if name not in parsed:
+            issues.append(f"missing primary page: {name}")
+    if len(versions) != 1:
+        issues.append("inconsistent release versions")
+    if len({tuple(p.nav) for p in parsed.values()}) != 1:
+        issues.append("inconsistent navigation")
+    for name, page in parsed.items():
+        for value in page.links:
+            u = urlsplit(value)
+            if u.scheme or u.netloc:
+                continue
+            relative = unquote(u.path)
+            target = (root / relative.lstrip("/")).resolve() if relative else root / name
+            if not target.is_relative_to(root) or not target.exists():
+                issues.append(f"{name}: missing or out-of-scope local reference")
+            elif u.fragment and target.name in parsed and target.parent == root:
+                if unquote(u.fragment) not in parsed[target.name].ids:
+                    issues.append(f"{name}: missing local fragment")
+    for path in root.rglob("*"):
+        if any(p in {".git", "__pycache__", ".venv", "venv"} for p in path.relative_to(root).parts):
+            continue
+        if not path.is_file() or path.is_symlink():
+            continue
+        if path.name == ".env" or path.name.startswith(".env.") or path.suffix.lower() in {".pem", ".key", ".p12", ".pfx"}:
+            issues.append(f"{path.relative_to(root)}: sensitive filename")
+        if path.suffix.lower() in {".html", ".js", ".css", ".md", ".txt", ".yml", ".yaml"}:
+            try:
+                if SECRET.search(path.read_text(encoding="utf-8")):
+                    issues.append(f"{path.relative_to(root)}: credential pattern")
+            except UnicodeError:
+                issues.append(f"{path.relative_to(root)}: unreadable text")
+    return sorted(set(issues))
+
+if __name__ == "__main__":
+    failures = validate(Path(__file__).resolve().parents[2])
+    for issue in failures:
+        print("[FAIL]", issue)
+    print(f"{len(failures)} issue(s)")
+    sys.exit(bool(failures))
