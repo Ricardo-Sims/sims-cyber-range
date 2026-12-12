@@ -5,7 +5,8 @@
 - Aligned numbered section labels with the six homepage categories and assigned hierarchical subsection numbers to Cybersecurity, Research and About & Training.
 - Preserved laboratory and investigation identifiers and existing homepage counters; synchronized all seven HTML release versions.
 - Added a static numbering regression check and negative-path unit tests to Operation Perimeter CI; documented the numbering convention in the release workflow.
-- Live deployment and browser acceptance pending.
+- PR #8 merged; five required PR checks and five post-merge checks passed. Development branch deletion verified.
+- Mobile acceptance passed (8/8; maintainer-reported) on December 12, 2026. See [SCR-QA-003](lab-reports/SCR-QA-003/README.md). Independent deployment-log and cross-browser verification remain pending.
 
 ## v2.8 — December 12, 2026
 
