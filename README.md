@@ -170,6 +170,7 @@ Unverified findings are not presented as established facts.
 - [x] Establish Sims Cyber Range repository
 - [x] Deploy public portfolio website
 - [x] Complete v2.7 mobile acceptance testing (6/6; maintainer-reported)
+- [x] Complete v2.9 mobile acceptance testing (8/8; maintainer-reported; [SCR-QA-003](lab-reports/SCR-QA-003/README.md))
 - [x] Verify DNSSEC remediation
 - [x] Implement and verify production branch CI enforcement (SCR-WEB-GOV-001)
 - [ ] Complete remaining Operation Perimeter verification
@@ -207,3 +208,7 @@ professional certifications.
 ## Mobile acceptance testing — SCR-QA-001
 
 On December 12, 2026, maintainer Ricardo Sims reported manual acceptance testing of the live v2.7 portfolio on an iPhone. All six checks passed: homepage availability, accessibility of all seven pages, mobile navigation consistency, displayed v2.7 version, laboratory and research links, and visual formatting/alignment. No failures were reported. This is maintainer-reported evidence, not independently reproduced browser testing; screenshots, exact device model and browser version were not supplied. Desktop/cross-browser testing, accessibility conformance and transport security remain outside this check. The release tested preceded this documentation update.
+
+## Mobile acceptance testing — SCR-QA-003
+
+Portfolio v2.9 was merged via PR #8 on December 12, 2026. All five required PR and all five post-merge CI jobs passed; the development branch was deleted. The maintainer reported eight of eight mobile acceptance checks passed with no issues. See [SCR-QA-003](lab-reports/SCR-QA-003/README.md) for the checklist, GitHub evidence and verification limits. Independent live deployment logs and cross-browser verification remain unavailable.
