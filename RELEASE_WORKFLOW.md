@@ -19,3 +19,5 @@ Run `python tools/perimeter/validate.py` and `python -m unittest discover -s too
 ## Required-check verification
 
 Before merging, confirm all configured required checks are satisfied on the pull request. Record any missing or failed checks; do not bypass the ruleset for routine releases.
+
+For production branch changes, retain the active ruleset and five required CI jobs. Preserve controlled negative-path evidence without merging failing fixtures. Verify the current release independently after deployment.

@@ -62,7 +62,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 | Investigation | Subject | Status |
 |---|---|---|
-| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Static/passive review documented; DNSSEC remediation verified and closed; mobile acceptance passed; remaining security verification open |
+| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Static/passive review documented; DNSSEC and deployment governance remediation verified; mobile acceptance passed; remaining security verification open |
 
 ## Software Development Registry
 
@@ -95,7 +95,7 @@ Planned development:
 
 ## Website Validation Software
 
-- [Operation Perimeter CI v1.0.0](tools/perimeter/README.md): AI-assisted Python validator and regression tests for static website integrity and selected security patterns. Required status-check enforcement is a separate control.
+- [Operation Perimeter CI v1.0.0](tools/perimeter/README.md): AI-assisted Python validator and regression tests for static website integrity and selected security patterns. Required status-check enforcement implemented and tested December 12, 2026.
 
 ## Engineering Milestones
 
@@ -171,6 +171,7 @@ Unverified findings are not presented as established facts.
 - [x] Deploy public portfolio website
 - [x] Complete v2.7 mobile acceptance testing (6/6; maintainer-reported)
 - [x] Verify DNSSEC remediation
+- [x] Implement and verify production branch CI enforcement (SCR-WEB-GOV-001)
 - [ ] Complete remaining Operation Perimeter verification
 - [x] Publish initial SOC investigation
 - [x] Publish cryptographic integrity laboratory
@@ -193,7 +194,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.7 — December 11, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.8 — December 12, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
