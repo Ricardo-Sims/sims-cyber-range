@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## v2.9 — December 12, 2026
+
+- Aligned numbered section labels with the six homepage categories and assigned hierarchical subsection numbers to Cybersecurity, Research and About & Training.
+- Preserved laboratory and investigation identifiers and existing homepage counters; synchronized all seven HTML release versions.
+- Added a static numbering regression check and negative-path unit tests to Operation Perimeter CI; documented the numbering convention in the release workflow.
+- Live deployment and browser acceptance pending.
+
 ## v2.8 — December 12, 2026
 
 - Documented verified production branch CI enforcement (SCR-WEB-GOV-001), including positive and negative-path evidence; preserved the original assessment and closed negative-test PR without merging.

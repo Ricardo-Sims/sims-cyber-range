@@ -9,6 +9,19 @@ PAGES = ("index.html", "research.html", "software.html", "about.html",
          "creative.html", "cybersecurity.html", "game-development.html")
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16})")
 VERSION = re.compile(r"Portfolio v(\d+\.\d+)")
+
+# Ordered category and subsection prefixes for visible section labels.
+SECTION_NUMBERS = {
+    "index.html": ("01", "02", "03", "04", "05", "06"),
+    "cybersecurity.html": ("01.1", "01.2"),
+    "research.html": ("02.1", "02.2"),
+    "software.html": ("03",),
+    "game-development.html": ("04",),
+    "creative.html": ("05",),
+    "about.html": ("06.1", "06.2", "06.3"),
+}
+NUMBERED_LABEL = re.compile(r'<div class="(?:eyebrow|id)">\s*(\d+(?:\.\d+)?)\s*/')
+
 class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
@@ -47,6 +60,9 @@ def validate(root):
     for path in sorted(root.glob("*.html")):
         src = path.read_text(encoding="utf-8")
         page = parsed[path.name] = Page(src)
+        expected = SECTION_NUMBERS.get(path.name)
+        if expected is not None and tuple(NUMBERED_LABEL.findall(src)) != expected:
+            issues.append(f"{path.name}: inconsistent section numbering")
         versions.update(VERSION.findall(src))
         if len(VERSION.findall(src)) != 1:
             issues.append(f"{path.name}: expected one release version")

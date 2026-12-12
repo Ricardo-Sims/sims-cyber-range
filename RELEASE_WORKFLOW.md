@@ -21,3 +21,7 @@ Run `python tools/perimeter/validate.py` and `python -m unittest discover -s too
 Before merging, confirm all configured required checks are satisfied on the pull request. Record any missing or failed checks; do not bypass the ruleset for routine releases.
 
 For production branch changes, retain the active ruleset and five required CI jobs. Preserve controlled negative-path evidence without merging failing fixtures. Verify the current release independently after deployment.
+
+## Section numbering convention
+
+The homepage directory defines six ordered categories: 01 Cybersecurity, 02 Research, 03 Software, 04 Game Engineering, 05 Creative Projects, 06 About & Training. A page with multiple numbered sections uses its category prefix followed by sequential subsection numbers (e.g., 02.1, 02.2); a single-section page uses its category number. Unnumbered descriptive labels remain unnumbered. Project identifiers (SCR-*), evidence IDs and software versions are independent and must not be renumbered. If navigation or section structure changes, update the expected numbering sequences and regression fixtures together; run the validator before merging.
