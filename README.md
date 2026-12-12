@@ -10,7 +10,7 @@
 
 ## Official Website
 
-[Visit the Sims Cyber Range Portfolio](https://ricardo-sims.github.io/sims-cyber-range/)
+[Visit the Sims Cyber Range Portfolio](https://simscyberrange.com)
 
 ## Mission Statement
 
@@ -62,7 +62,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 | Investigation | Subject | Status |
 |---|---|---|
-| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Static and passive assessment documented December 11, 2026; live verification and remediation outstanding |
+| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Static/passive review documented; DNSSEC remediation verified and closed; mobile acceptance passed; remaining security verification open |
 
 ## Software Development Registry
 
@@ -169,6 +169,9 @@ Unverified findings are not presented as established facts.
 
 - [x] Establish Sims Cyber Range repository
 - [x] Deploy public portfolio website
+- [x] Complete v2.7 mobile acceptance testing (6/6; maintainer-reported)
+- [x] Verify DNSSEC remediation
+- [ ] Complete remaining Operation Perimeter verification
 - [x] Publish initial SOC investigation
 - [x] Publish cryptographic integrity laboratory
 - [x] Develop Python integrity verification module
@@ -199,3 +202,7 @@ Active development — December 2026.
 This portfolio documents an ongoing educational journey.
 Laboratory assessments do not represent accredited
 professional certifications.
+
+## Mobile acceptance testing — SCR-QA-001
+
+On December 12, 2026, maintainer Ricardo Sims reported manual acceptance testing of the live v2.7 portfolio on an iPhone. All six checks passed: homepage availability, accessibility of all seven pages, mobile navigation consistency, displayed v2.7 version, laboratory and research links, and visual formatting/alignment. No failures were reported. This is maintainer-reported evidence, not independently reproduced browser testing; screenshots, exact device model and browser version were not supplied. Desktop/cross-browser testing, accessibility conformance and transport security remain outside this check. The release tested preceded this documentation update.

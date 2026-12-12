@@ -2,7 +2,7 @@
 
 **Assessment date:** December 11, 2026  
 **Classification:** Original, AI-assisted, owner-authorized defensive security research  
-**Status:** Scoped passive and static review documented; live verification and remediation outstanding.
+**Status:** Scoped passive and static review documented; DNSSEC closed; mobile acceptance passed; remaining security verification and remediation outstanding.
 
 ## Executive summary
 
@@ -28,7 +28,7 @@ Five preliminary hardening observations were documented across deployment govern
 
 The private working ledger retains E001–E031, including source observations, failed queries and retests. The public report intentionally omits unresolved configuration details and raw response metadata. Sources include public DNS and registry records and the inspected GitHub revision. Evidence IDs are retained in the working record, not reproduced as a public vulnerability inventory.
 
-Certificate transparency retrieval failed. Live TLS, HTTP response headers, deployment settings, browser rendering and complete Git-history secret scanning were not verified. The static and passive review is documented; the comprehensive audit and remediation lifecycle remain open.
+Certificate transparency retrieval failed. Live TLS, HTTP response headers, deployment settings, independent cross-browser rendering and complete Git-history secret scanning were not verified. The static and passive review is documented; the comprehensive audit and remediation lifecycle remain open.
 
 ## Next steps
 
@@ -43,3 +43,7 @@ Passive infrastructure correlation, static source review, supply-chain risk asse
 - E030: [Verisign RDAP](https://rdap.verisign.com/com/v1/domain/simscyberrange.com), 2026-12-12T02:01:37.218Z, response SHA-256 reported by toolkit: `0bbd71fcbe9b34524dd9c7c47ab042f66e1f305e67c231d5c47980a9a365aaa1`.
 - E031: [Google DNS A response](https://dns.google/resolve?name=simscyberrange.com&type=A), 2026-12-12T02:01:37.220Z, response SHA-256 reported by toolkit: `fba5f6c71ab0439414ee83c4c9be0e715202a45ed579015534306b1dab840b7c`.
 - Baseline E004 and retests E012–E015 reported unsigned delegation and unauthenticated DNS responses; the new responses satisfy closure criteria. DNSSEC does not encrypt traffic or establish HTTPS security.
+
+## Mobile acceptance testing — SCR-QA-001
+
+On December 12, 2026, maintainer Ricardo Sims reported manual acceptance testing of the live v2.7 portfolio on an iPhone. All six checks passed: homepage availability, accessibility of all seven pages, mobile navigation consistency, displayed v2.7 version, laboratory and research links, and visual formatting/alignment. No failures were reported. This is maintainer-reported evidence, not independently reproduced browser testing; screenshots, exact device model and browser version were not supplied. Desktop/cross-browser testing, accessibility conformance and transport security remain outside this check. The release tested preceded this documentation update.
