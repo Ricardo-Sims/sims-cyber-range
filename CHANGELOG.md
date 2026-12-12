@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.8 — December 12, 2026
+
+- Documented verified production branch CI enforcement (SCR-WEB-GOV-001), including positive and negative-path evidence; preserved the original assessment and closed negative-test PR without merging.
+- Reconciled research and software summaries and synchronized release metadata across the seven known public pages. No asset or application code changes.
+- Live deployment and v2.8 browser acceptance pending.
+
 ## v2.7 — December 11, 2026
 
 - Added Operation Perimeter CI v1.0.0 and a separate website validation workflow; preserved SSEU CI.
