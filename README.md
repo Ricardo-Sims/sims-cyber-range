@@ -62,7 +62,13 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 | Investigation | Subject | Status |
 |---|---|---|
-| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Static/passive review documented; DNSSEC and deployment governance remediation verified; mobile acceptance passed; remaining security verification open |
+| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Static/passive review documented; DNSSEC and deployment governance remediation verified; mobile acceptance passed; HTTPS redirection and edge minimum TLS verified; remaining verification open |
+
+## Original SOC Research
+
+| Investigation | Subject | Status |
+|---|---|---|
+| [SCR-SOC-002](lab-reports/SCR-SOC-002/README.md) | Production Firewall Telemetry & Security Event Correlation | Scoped original investigation documented December 14, 2026; not a simulation |
 
 ## Software Development Registry
 
@@ -195,7 +201,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.9 — December 12, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.10 — December 14, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
