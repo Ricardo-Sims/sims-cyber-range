@@ -1,0 +1,36 @@
+name: SCR HTTPS redirect retest
+on:
+  push:
+    branches: [audit/rem-004-https-retest]
+permissions: {}
+jobs:
+  redirect-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify public homepage transport
+        run: |
+          python3 - <<'PY'
+          import datetime, http.client, ssl, json
+          from urllib.parse import urlsplit
+          host = "simscyberrange.com"
+          out = {"utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          try:
+              c = http.client.HTTPConnection(host,timeout=12)
+              c.request("GET","/",headers={"User-Agent":"SCR-owner-redirect-retest/1.0"})
+              r=c.getresponse()
+              loc=urlsplit(r.getheader("Location") or "")
+              out["http_status"]=r.status
+              out["same_host_https_redirect"]=r.status in (301,302,303,307,308) and loc.scheme=="https" and loc.hostname==host and loc.path in ("","/")
+              c.close()
+              c=http.client.HTTPSConnection(host,timeout=12,context=ssl.create_default_context())
+              c.request("GET","/",headers={"User-Agent":"SCR-owner-redirect-retest/1.0"})
+              r=c.getresponse()
+              out["https_status"]=r.status
+              out["trusted_tls"]=True
+              c.close()
+          except Exception as e:
+              out["error"]=type(e).__name__
+          print(json.dumps(out,sort_keys=True))
+          assert out.get("same_host_https_redirect") and out.get("https_status")==200 and out.get("trusted_tls")
+          PY
