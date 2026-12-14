@@ -34,7 +34,21 @@ function recordPermission(log,region,before,requested,after,allowed){
  const first=appendEvent(log,{severity:"INFO",type:"PERMISSION_REQUEST",region,before,requested,effective:before,decision:"PENDING",requestId});
  return appendEvent(first,{severity:allowed?"INFO":"WARN",type:"POLICY_DECISION",region,before,requested,effective:after,decision:allowed?"ALLOW":"DENY",requestId});
 }
-if(typeof module==="object"&&module.exports)module.exports={initialRegions,permissions,applyRequest,evaluateAccess,createTelemetry,appendEvent,recordPermission};
+function detectAlerts(events,threshold=3){
+ if(!Number.isInteger(threshold)||threshold<2||threshold>10)throw new RangeError("Threshold must be an integer from 2 to 10");
+ const regions=["code","rodata","data","heap","stack"],groups=new Map(),seen=new Set(),alerts=[];
+ const validMask=/^[R-][W-][X-]$/;
+ for(const e of [...events].sort((a,b)=>a.id-b.id)){
+  if(e.type!=="POLICY_DECISION"||e.decision!=="DENY"||!regions.includes(e.region)||!Number.isSafeInteger(e.id)||!Number.isSafeInteger(e.requestId)||e.requestId<1||e.id<=e.requestId||!validMask.test(e.requested)||e.requested[1]!=="W"||e.requested[2]!=="X"||seen.has(e.requestId))continue;
+  seen.add(e.requestId);
+  alerts.push({rule:"BB-DET-001",severity:"MEDIUM",region:e.region,evidence:[e.id],requestIds:[e.requestId],explanation:"Simulated W^X denial: requested writable and executable permissions. A denied request alone does not establish compromise."});
+  if(!groups.has(e.region))groups.set(e.region,[]);
+  groups.get(e.region).push(e);
+ }
+ for(const [region,denials] of groups)if(denials.length>=threshold)alerts.push({rule:"BB-DET-002",severity:"HIGH",region,evidence:denials.map(e=>e.id),requestIds:denials.map(e=>e.requestId),explanation:denials.length+" distinct W^X denials for this region in retained telemetry; threshold "+threshold+". Review context; no compromise is established."});
+ return alerts;
+}
+if(typeof module==="object"&&module.exports)module.exports={initialRegions,permissions,applyRequest,evaluateAccess,createTelemetry,appendEvent,recordPermission,detectAlerts};
 if(typeof document!=="undefined"){
  const root=document.getElementById("bb-memory");
  if(root){
@@ -44,6 +58,22 @@ if(typeof document!=="undefined"){
   const current=root.querySelector("#bbm-current"),description=root.querySelector("#bbm-description"),status=root.querySelector("#bbm-status"),access=root.querySelector("#bbm-access");
   const active=()=>regions.find(r=>r.id===selected);
   const eventList=root.querySelector("#bbm-events"),eventCount=root.querySelector("#bbm-event-count");
+  const threshold=root.querySelector("#bbd-threshold"),alertList=root.querySelector("#bbd-alerts"),alertCount=root.querySelector("#bbd-count");
+  function renderAlerts(){
+   const alerts=detectAlerts(telemetry.events,Number(threshold.value));
+   alertList.replaceChildren();
+   const high=alerts.filter(a=>a.severity==="HIGH").length;
+   alertCount.textContent=alerts.length+" current matches · "+high+" high · "+(alerts.length-high)+" medium";
+   alerts.forEach(alert=>{
+    const item=document.createElement("li"),heading=document.createElement("strong"),body=document.createElement("span"),evidence=document.createElement("span");
+    item.dataset.severity=alert.severity;
+    heading.textContent=alert.severity+" | "+alert.rule+" | "+alert.region;
+    body.textContent=alert.explanation;
+    evidence.textContent="Decision events: "+alert.evidence.map(id=>"#"+id).join(", ")+" | Request IDs: "+alert.requestIds.map(id=>"#"+id).join(", ");
+    item.append(heading,body,evidence);alertList.append(item);
+   });
+  }
+  threshold.addEventListener("change",renderAlerts);
   function renderEvents(){
    eventList.replaceChildren();
    telemetry.events.forEach(event=>{
@@ -55,6 +85,7 @@ if(typeof document!=="undefined"){
    });
    eventCount.textContent=telemetry.events.length+" retained events · "+(telemetry.nextId-1)+" generated";
    eventList.scrollTop=eventList.scrollHeight;
+   renderAlerts();
   }
   function requested(){return controls.reduce((mask,input)=>mask|(input.checked?Number(input.dataset.bbmBit):0),0)}
   function syncControls(){controls.forEach(input=>input.checked=Boolean(active().mask&Number(input.dataset.bbmBit)))}
