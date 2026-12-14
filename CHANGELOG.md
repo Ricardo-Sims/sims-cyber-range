@@ -4,7 +4,8 @@
 
 - Added SCR-SOC-002, original AI-assisted firewall telemetry and event correlation research; 20 native event records analyzed, with privacy-preserving publication.
 - Documented Operation Perimeter transport changes and the retained automated availability failure; owner browser acceptance distinguished from independent testing.
-- Synchronized seven public page release versions and increased research investigation count to five; laboratory count unchanged. Original evidence retained privately. Live deployment and browser acceptance pending.
+- Synchronized seven public page release versions and increased research investigation count to five; laboratory count unchanged. Original evidence retained privately.
+- PR #11 merged; five required pre-merge and five post-merge CI jobs passed. Mobile acceptance passed (8/8; maintainer-reported) December 14, 2026. See [SCR-QA-004](lab-reports/SCR-QA-004/README.md). Independent deployment-log and cross-browser verification remain pending.
 
 ## v2.9 — December 12, 2026
 
