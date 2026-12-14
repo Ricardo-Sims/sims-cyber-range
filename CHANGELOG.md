@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.10 — December 14, 2026
+
+- Added SCR-SOC-002, original AI-assisted firewall telemetry and event correlation research; 20 native event records analyzed, with privacy-preserving publication.
+- Documented Operation Perimeter transport changes and the retained automated availability failure; owner browser acceptance distinguished from independent testing.
+- Synchronized seven public page release versions and increased research investigation count to five; laboratory count unchanged. Original evidence retained privately. Live deployment and browser acceptance pending.
+
 ## v2.9 — December 12, 2026
 
 - Aligned numbered section labels with the six homepage categories and assigned hierarchical subsection numbers to Cybersecurity, Research and About & Training.
