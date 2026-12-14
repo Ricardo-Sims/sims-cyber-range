@@ -1,0 +1,51 @@
+name: SCR TLS minimum retest
+on:
+  push:
+    branches: [audit/rem-005-tls-retest]
+permissions: {}
+jobs:
+  tls-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify public edge protocol policy
+        run: |
+          python3 - <<'PY'
+          import datetime, ssl, socket, http.client, json
+          from urllib.parse import urlsplit
+          host = "simscyberrange.com"
+          out = {"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"openssl":ssl.OPENSSL_VERSION,"protocols":{}}
+          for label, ver in [("1.0",ssl.TLSVersion.TLSv1),("1.1",ssl.TLSVersion.TLSv1_1),("1.2",ssl.TLSVersion.TLSv1_2),("1.3",ssl.TLSVersion.TLSv1_3)]:
+              try:
+                  ctx=ssl.create_default_context()
+                  ctx.minimum_version=ctx.maximum_version=ver
+                  if label in ("1.0","1.1"):
+                      ctx.set_ciphers("DEFAULT:@SECLEVEL=0")
+                  with socket.create_connection((host,443),timeout=10) as s:
+                      with ctx.wrap_socket(s,server_hostname=host) as t:
+                          out["protocols"][label]={"result":"accepted","negotiated":t.version()}
+              except ssl.SSLError as e:
+                  reason=e.reason or "unknown"
+                  out["protocols"][label]={"result":"rejected_protocol" if reason=="TLSV1_ALERT_PROTOCOL_VERSION" else "inconclusive","reason":reason}
+              except Exception as e:
+                  out["protocols"][label]={"result":"inconclusive","reason":type(e).__name__}
+          try:
+              c=http.client.HTTPConnection(host,timeout=10)
+              c.request("GET","/")
+              r=c.getresponse()
+              loc=urlsplit(r.getheader("Location") or "")
+              out["http_status"]=r.status
+              out["same_host_https_redirect"]=r.status in (301,302,303,307,308) and loc.scheme=="https" and loc.hostname==host and loc.path in ("","/")
+              c.close()
+              c=http.client.HTTPSConnection(host,timeout=10,context=ssl.create_default_context())
+              c.request("GET","/")
+              r=c.getresponse()
+              out["https_status"]=r.status
+              c.close()
+          except Exception as e:
+              out["http_error"]=type(e).__name__
+          print(json.dumps(out,sort_keys=True))
+          assert all(out["protocols"][v]["result"]=="rejected_protocol" for v in ("1.0","1.1"))
+          assert all(out["protocols"][v]["result"]=="accepted" for v in ("1.2","1.3"))
+          assert out.get("same_host_https_redirect") and out.get("https_status")==200
+          PY
