@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.14 — December 14, 2026 (candidate)
+
+- Introduces SCR-SW-002 Operation Blackbox, an AI-assisted interactive synthetic ELF64 header explorer on the existing Software page. No uploads, network calls or executable payloads in the tool.
+- Preserves the v2.13 design baseline and seven-page navigation; updates the software count and adds a concise homepage feature.
+- Core encoding/decoding fixture checks: 11/11 passed in the development runtime. Maintainer contribution, repository CI, mobile acceptance and deployment verification pending.
+
 ## v2.13 — December 14, 2026
 
 - Renamed About & Training to About & Experience across all seven pages, preserving the established visual design and navigation destinations. Reorganized the page around professional profile, journey, selected experience, philosophy and career objectives.
