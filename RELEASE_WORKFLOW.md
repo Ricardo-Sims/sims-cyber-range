@@ -25,3 +25,39 @@ For production branch changes, retain the active ruleset and five required CI jo
 ## Section numbering convention
 
 The homepage directory defines six ordered categories: 01 Cybersecurity, 02 Research, 03 Software, 04 Game Engineering, 05 Creative Projects, 06 About & Experience. A page with multiple numbered sections uses its category prefix followed by sequential subsection numbers (e.g., 02.1, 02.2); a single-section page uses its category number. Unnumbered descriptive labels remain unnumbered. The training registry belongs under Cybersecurity (01.3); About & Experience has five subsections (06.1–06.5). Project identifiers (SCR-*), evidence IDs and software versions are independent and must not be renumbered. If navigation or section structure changes, update the expected numbering sequences and regression fixtures together; run the validator before merging.
+
+
+## Maintainer-approved design baseline — v2.13 (December 14, 2026)
+
+The maintainer approved the visual direction and distinct page roles of portfolio v2.13. Use [PR #15](https://github.com/Ricardo-Sims/sims-cyber-range/pull/15) and [baseline commit](https://github.com/Ricardo-Sims/sims-cyber-range/tree/1ba8f8d56fee2039835d17cb68e4294fd2940375) as the reference for future 2.x updates. Preserve this baseline unless the maintainer explicitly approves a design change. A broader redesign is deferred for a future, separately approved v3.0 project; do not initiate it as part of routine publication.
+
+### Visual identity and layout
+
+- Preserve the dark navy background, mint-green accent, muted secondary text, current typography, panel borders, rounded cards, spacing and established responsive grid behavior in assets/site.css.
+- Maintain the seven-page architecture, shared uppercase desktop/mobile navigation, active-page indicator, breadcrumbs, release metadata, consistent footer and accessible landmarks.
+- Follow existing card patterns and alignment for new material. Prefer mobile-friendly stacking, readable text, consistent button sizing and adequate spacing; avoid horizontal overflow, crowded tags and long undifferentiated text blocks.
+- Do not introduce unsolicited colors, fonts, layout frameworks, decorative components, page categories, navigation changes or major restyling. Reuse the existing CSS and components. Targeted fixes for accessibility, responsiveness or defects are permitted through the normal reviewed release process.
+
+### Content ownership — avoid repetition
+
+| Page | Primary purpose |
+|---|---|
+| Home | Showcase work: concise introduction, accurate portfolio statistics, latest/featured releases and directory. Link to other pages rather than reproducing their contents. |
+| Cybersecurity | Laboratory archive, guided training, technical skills under development and training progress (01.3). Clearly label simulation and guided work. |
+| Research | Original defensive investigations and historical research, with evidence limitations and distinct investigation classifications. |
+| Software | Software projects, engineering milestones and validation. |
+| Game Engineering | Historical game development, community technology and server engineering. |
+| Creative Projects | Independent creative work. |
+| About & Experience | The person behind the work: professional profile, journey, selected technical experience, professional philosophy and career objectives (06.1–06.5). Keep SCR-IAM-001 here; link to training rather than duplicating the registry or laboratory listings. |
+
+Keep project details in their designated section; concise homepage teasers are allowed when useful, but do not reintroduce redundant profile, training or IAM blocks. Preserve historical classifications, confidentiality restrictions and existing report links. Do not add employer-specific or personal details without explicit permission.
+
+### Design-preservation acceptance gate (manual)
+
+For every public release, compare the proposed page structure and visual changes with the approved baseline. Record checks for desktop and mobile navigation, consistent spacing/card alignment, legibility, no overflow, working links, numbering and absence of unnecessary repeated content. Confirm that new material belongs on the correct page and that other pages have not been unintentionally restyled. Check the actual rendered site where possible; automated static validation does not establish visual quality. If a visual check cannot be performed, mark it pending and obtain maintainer acceptance before declaring the release fully verified.
+
+Documentation-only governance or acceptance-record updates that do not change public HTML, assets or displayed content do not require a portfolio version bump. They still use a reviewed pull request and the configured required CI checks.
+
+### Baseline evidence
+
+PR #15 was merged into main at 1ba8f8d56fee2039835d17cb68e4294fd2940375. All five required pre-merge and all five post-merge CI jobs passed. The maintainer expressed satisfaction with the appearance and approved preserving it. This qualitative design approval is not a substitute for the complete SCR-QA-007 mobile acceptance checklist; independent deployment/rendering verification and formal acceptance remain pending until documented.
