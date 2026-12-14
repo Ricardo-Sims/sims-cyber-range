@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.13 — December 14, 2026
+
+- Renamed About & Training to About & Experience across all seven pages, preserving the established visual design and navigation destinations. Reorganized the page around professional profile, journey, selected experience, philosophy and career objectives.
+- Moved the detailed training registry and technical development grid to Cybersecurity; removed the duplicate IAM homepage feature while retaining the case study, direct section link and disclosure limitations. Preserved existing laboratory and research counts, assets and historical fragment links.
+- Updated section numbering validator, regression fixtures and release workflow. v2.12 PR #14 merged; pre-merge checks and both post-merge workflows passed. Maintainer liked the visual design but reported overlapping content; full acceptance not recorded. v2.13 mobile/deployment verification pending (SCR-QA-007).
+
 ## v2.12 — December 14, 2026
 
 - Reorganized About & Training into analyst profile, professional experience, technical skills and grouped training registry; scoped responsive CSS and synchronized stylesheet cache version across seven pages. Navigation and other page content preserved.
