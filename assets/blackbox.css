@@ -29,3 +29,8 @@
 #blackbox .bbm-events strong{color:var(--accent)}
 #blackbox .bbm-events li[data-severity="WARN"] strong{color:#fbbf24}
 #blackbox .bbm-events:focus-visible{outline:2px solid var(--accent)}
+
+/* Module 004: explicit severity labels; scoped to Blackbox. */
+#blackbox #bbd-threshold{max-width:260px;margin-bottom:12px}
+#blackbox #bbd-alerts li[data-severity="HIGH"] strong{color:#fbbf24}
+#blackbox #bbd-alerts li[data-severity="MEDIUM"] strong{color:var(--accent)}
