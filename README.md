@@ -177,6 +177,7 @@ Unverified findings are not presented as established facts.
 - [x] Deploy public portfolio website
 - [x] Complete v2.7 mobile acceptance testing (6/6; maintainer-reported)
 - [x] Complete v2.9 mobile acceptance testing (8/8; maintainer-reported; [SCR-QA-003](lab-reports/SCR-QA-003/README.md))
+- [x] Complete v2.10 mobile acceptance testing (8/8; maintainer-reported; [SCR-QA-004](lab-reports/SCR-QA-004/README.md))
 - [x] Verify DNSSEC remediation
 - [x] Implement and verify production branch CI enforcement (SCR-WEB-GOV-001)
 - [ ] Complete remaining Operation Perimeter verification
@@ -218,3 +219,7 @@ On December 12, 2026, maintainer Ricardo Sims reported manual acceptance testing
 ## Mobile acceptance testing — SCR-QA-003
 
 Portfolio v2.9 was merged via PR #8 on December 12, 2026. All five required PR and all five post-merge CI jobs passed; the development branch was deleted. The maintainer reported eight of eight mobile acceptance checks passed with no issues. See [SCR-QA-003](lab-reports/SCR-QA-003/README.md) for the checklist, GitHub evidence and verification limits. Independent live deployment logs and cross-browser verification remain unavailable.
+
+## Mobile acceptance testing — SCR-QA-004
+
+Portfolio v2.10 merged via PR #11 on December 14, 2026. All five required pre-merge and all five post-merge CI checks passed. The maintainer reported eight of eight mobile acceptance checks passed. See [SCR-QA-004](lab-reports/SCR-QA-004/README.md) for the checklist, evidence and limitations. Independent deployment-log and cross-browser verification remain outstanding.
