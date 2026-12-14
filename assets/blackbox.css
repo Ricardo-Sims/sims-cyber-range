@@ -10,3 +10,13 @@
 #blackbox button{min-height:44px}
 #blackbox #bb-detail{min-height:5em;overflow-wrap:anywhere}
 #blackbox select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Blackbox module 002: local process map layout. */
+#blackbox .bbm-module{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+#blackbox .bbm-map{display:grid;gap:8px}
+#blackbox .bbm-map button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;min-width:0;background:var(--bg)}
+#blackbox .bbm-map small{display:block;color:var(--muted);font-family:monospace}
+#blackbox .bbm-perm{font:bold 16px monospace;flex-shrink:0}
+#blackbox .bbm-controls{border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;padding:12px;min-width:0}
+#blackbox .bbm-controls label{flex-direction:row;align-items:center;min-height:44px}
+#blackbox .bbm-controls input{accent-color:var(--accent);width:20px;height:20px}
