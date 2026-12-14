@@ -75,6 +75,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 | Project | Description | Version |
 |---|---|---|
 | [SCR-CRYPTO-001](SCR-CRYPTO-001/README.md) | Sims Secure Encryption Utility (SSEU) | v0.1.0 |
+| [SCR-SW-002](tools/blackbox/README.md) | Operation Blackbox — interactive synthetic ELF64 header explorer | v0.1.0 candidate |
 
 ### SCR-CRYPTO-001
 
@@ -212,7 +213,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.13 — December 14, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Proposed release on this branch: **v2.14 — December 14, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

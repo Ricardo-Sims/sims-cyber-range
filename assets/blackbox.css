@@ -1,0 +1,36 @@
+/* Operation Blackbox: scoped to Software page, reuses portfolio colors. */
+#blackbox .bb-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0}
+#blackbox label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:14px}
+#blackbox select{width:100%;min-height:44px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+#blackbox .bb-hex{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:clamp(11px,2.8vw,16px)/1.8 monospace}
+#blackbox .bb-row{display:grid;grid-template-columns:1.6fr repeat(8,1fr);gap:2px;text-align:center}
+#blackbox .bb-offset{color:var(--muted)}
+#blackbox .bb-selected{background:var(--accent);color:var(--bg);border-radius:3px;font-weight:700}
+#blackbox .bb-fields{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#blackbox button{min-height:44px}
+#blackbox #bb-detail{min-height:5em;overflow-wrap:anywhere}
+#blackbox select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Blackbox module 002: local process map layout. */
+#blackbox .bbm-module{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+#blackbox .bbm-map{display:grid;gap:8px}
+#blackbox .bbm-map button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;min-width:0;background:var(--bg)}
+#blackbox .bbm-map small{display:block;color:var(--muted);font-family:monospace}
+#blackbox .bbm-perm{font:bold 16px monospace;flex-shrink:0}
+#blackbox .bbm-controls{border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;padding:12px;min-width:0}
+#blackbox .bbm-controls label{flex-direction:row;align-items:center;min-height:44px}
+#blackbox .bbm-controls input{accent-color:var(--accent);width:20px;height:20px}
+
+/* Blackbox module 003: bounded chronological event console. */
+#blackbox .bbm-events{list-style:none;margin:12px 0;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;max-height:320px;overflow:auto}
+#blackbox .bbm-events li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#blackbox .bbm-events li:last-child{border:0}
+#blackbox .bbm-events strong,#blackbox .bbm-events span{display:block;font:12px/1.65 monospace}
+#blackbox .bbm-events strong{color:var(--accent)}
+#blackbox .bbm-events li[data-severity="WARN"] strong{color:#fbbf24}
+#blackbox .bbm-events:focus-visible{outline:2px solid var(--accent)}
+
+/* Module 004: explicit severity labels; scoped to Blackbox. */
+#blackbox #bbd-threshold{max-width:260px;margin-bottom:12px}
+#blackbox #bbd-alerts li[data-severity="HIGH"] strong{color:#fbbf24}
+#blackbox #bbd-alerts li[data-severity="MEDIUM"] strong{color:var(--accent)}
