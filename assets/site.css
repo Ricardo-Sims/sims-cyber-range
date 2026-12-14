@@ -27,3 +27,39 @@
 nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:center;flex-wrap:nowrap}.links a{font-size:12px;font-weight:650;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;padding:5px 0}.links a[aria-current=page]{color:var(--accent);font-weight:800}.links a:hover{color:var(--text);text-decoration:none}.stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.stats .panel{padding:18px}.research-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 24px}.research-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.research-grid>.panel{display:flex;flex-direction:column;min-width:0}.research-grid>.panel>p:not(.project-date){flex:1}.research-grid .report{margin-top:auto;font-weight:650;align-self:flex-start}.research-grid .id{letter-spacing:1px}section{scroll-margin-top:100px}
 @media(max-width:1020px){header{position:static}nav.wrap{display:block;padding:14px 0}nav>.links{display:none}.mobile-nav{display:block;margin-top:10px}.mobile-nav summary{cursor:pointer;color:var(--accent);font-size:12px;letter-spacing:.05em;font-weight:700}.mobile-nav .links{display:flex;align-items:flex-start;flex-direction:column;gap:6px;padding:12px 0}.research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{scroll-margin-top:20px}}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>.panel:last-child{grid-column:1/-1}.stats .panel{padding:14px}.grid.research-grid,.grid.research-stats{grid-template-columns:1fr}.research-stats{gap:10px}}
+
+/* v2.12: About & Training only — profile, experience and training hierarchy. */
+.about-page section{padding:22px 0}
+.about-page .eyebrow{margin-bottom:8px;letter-spacing:1.2px}
+.about-page section>h2{margin-bottom:14px}
+.about-profile{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.about-profile h2{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 8px}
+.about-role{color:var(--accent);font-size:14px;font-weight:650;margin:0 0 12px}
+.about-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.about-actions .btn{margin:0}
+.about-focus{border-left:1px solid var(--line);padding-left:24px;min-width:0}
+.about-focus h3{margin:0 0 12px}
+.about-focus dl{margin:0}
+.about-focus dt{font-size:12px;color:var(--muted);margin:12px 0 2px}
+.about-focus dd{margin:0;font-size:14px;font-weight:600}
+.about-experience{border-left:3px solid var(--accent)}
+.about-experience h3{font-size:clamp(21px,3vw,27px);margin:8px 0 4px}
+.about-experience .id{letter-spacing:.8px}
+.about-experience .btn{margin:0}
+.about-disclosure{font-size:13px;line-height:1.55;color:var(--muted);margin:16px 0 0}
+.about-skills{grid-template-columns:repeat(3,minmax(0,1fr))}
+.about-skills .panel h3,.about-training .panel h3{margin:0 0 10px}
+.about-skills .panel p{margin:0;font-size:14px}
+.about-training{grid-template-columns:repeat(3,minmax(0,1fr))}
+.about-training .panel{display:flex;flex-direction:column}
+.about-training ul{padding-left:19px;margin:0 0 12px;color:var(--muted);font-size:14px}
+.about-training li+li{margin-top:6px}
+.about-training a{margin-top:auto;font-size:14px;font-weight:650}
+.about-status{font-size:18px}
+.about-status.complete{color:var(--accent)}
+.about-status.active{color:#f5cb79}
+.about-status.planned{color:var(--text)}
+.about-ethics{margin-top:12px}
+.about-ethics h3{font-size:16px;margin:8px 0 4px}
+.about-ethics p{font-size:13px;margin:0 0 8px}
+@media(max-width:760px){.about-page section{padding:16px 0}.about-profile{grid-template-columns:minmax(0,1fr);gap:18px}.about-focus{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.about-actions .btn,.about-experience .btn{width:100%;text-align:center}.about-page .panel{padding:18px}.about-page .tags{margin:14px 0}.about-page section>h2{font-size:24px}}
