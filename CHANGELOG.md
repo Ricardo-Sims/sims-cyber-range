@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.12 — December 14, 2026
+
+- Reorganized About & Training into analyst profile, professional experience, technical skills and grouped training registry; scoped responsive CSS and synchronized stylesheet cache version across seven pages. Navigation and other page content preserved.
+- Added a fourth About subsection and regression test; preserved SCR-IAM-001 and its disclosure limitations, project counts and report links.
+- v2.11 PR #13 merged; five required pre-merge and both post-merge workflows passed. v2.11 mobile acceptance was not completed; maintainer reported dissatisfaction with About layout. Revised release mobile and deployment verification pending (SCR-QA-006).
+
 ## v2.11 — December 14, 2026
 
 - Added SCR-IAM-001, a sanitized AI-assisted retrospective of historical EdgeGamers identity and access management participation (2025); no new testing, proprietary evidence or unverified vulnerability claims.
