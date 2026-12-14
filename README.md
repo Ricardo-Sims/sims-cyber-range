@@ -131,6 +131,14 @@ These projects are creative learning experiments. No unverified performance metr
 
 This is a retrospective based on prior project discussions and reported testing, not an independent audit of original source code or CI logs. Build success is distinct from live deployment. No sole-authorship, production deployment or current availability claims are made. Private infrastructure details and proprietary source are intentionally omitted.
 
+## Professional Experience
+
+| Case study | Subject | Classification |
+|---|---|---|
+| [SCR-IAM-001](professional-experience/SCR-IAM-001/README.md) | EdgeGamers Organization — Identity and Access Management (2025) | Sanitized historical technical participation; not a lab or new security assessment |
+
+AI-assisted retrospective based on historical project discussions and maintainer recollection; proprietary evidence was not independently reviewed. No claim of sole authorship or verified security findings is made.
+
 ## Technical Skills and Tools
 
 | Technology | Application |
@@ -202,7 +210,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.10 — December 14, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.11 — December 14, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
