@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.11 — December 14, 2026
+
+- Added SCR-IAM-001, a sanitized AI-assisted retrospective of historical EdgeGamers identity and access management participation (2025); no new testing, proprietary evidence or unverified vulnerability claims.
+- Added professional experience to About & Training and the homepage; synchronized all seven public page versions, preserving navigation, section numbering, asset versions and laboratory/research counts.
+- Required CI, live deployment and SCR-QA-005 mobile acceptance verification to be recorded separately.
+
 ## v2.10 — December 14, 2026
 
 - Added SCR-SOC-002, original AI-assisted firewall telemetry and event correlation research; 20 native event records analyzed, with privacy-preserving publication.
