@@ -5,6 +5,7 @@
 - Introduces SCR-SW-002 Operation Blackbox, an AI-assisted interactive synthetic ELF64 header explorer on the existing Software page. No uploads, network calls or executable payloads in the tool.
 - Adds Module 002: simulated process memory map selected by the maintainer; separate effective/requested permissions, W^X rejection, and persistent Node regression tests. Development runtime 69/69 model checks passed; Node execution and browser acceptance pending.
 - Adds Module 003 under maintainer-approved ADR-002: correlated chronological permission requests and policy decisions, local bounded telemetry and regression tests. 43/43 development runtime checks passed; Node and browser verification pending.
+- Adds Module 004 (ADR-003): explainable synthetic W^X detections, configurable per-region denial threshold, correlated evidence and persistent regression tests. 22/22 rule checks passed in development; saved suite and browser verification pending.
 - Preserves the v2.13 design baseline and seven-page navigation; updates the software count and adds a concise homepage feature.
 - Core encoding/decoding fixture checks: 11/11 passed in the development runtime. Maintainer contribution, repository CI, mobile acceptance and deployment verification pending.
 
