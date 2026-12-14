@@ -69,7 +69,13 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(validate(self.root), [])
 
     def test_about_experience_numbering(self):
-        self.assertEqual(SECTION_NUMBERS["about.html"], ("06.1", "06.2", "06.3", "06.4"))
+        self.assertEqual(SECTION_NUMBERS["about.html"], ("06.1", "06.2", "06.3", "06.4", "06.5"))
         path = self.root / "about.html"
         path.write_text(path.read_text(encoding="utf-8").replace("06.4 /", "06.3 /"), encoding="utf-8")
         self.assertIn("about.html: inconsistent section numbering", validate(self.root))
+
+    def test_cybersecurity_training_numbering(self):
+        self.assertEqual(SECTION_NUMBERS["cybersecurity.html"], ("01.1", "01.2", "01.3"))
+        path = self.root / "cybersecurity.html"
+        path.write_text(path.read_text(encoding="utf-8").replace("01.3 /", "01.2 /"), encoding="utf-8")
+        self.assertIn("cybersecurity.html: inconsistent section numbering", validate(self.root))

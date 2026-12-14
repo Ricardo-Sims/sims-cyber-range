@@ -133,6 +133,8 @@ This is a retrospective based on prior project discussions and reported testing,
 
 ## Professional Experience
 
+[About & Experience](https://simscyberrange.com/about.html) presents the professional background and career objectives; [training and technical development](https://simscyberrange.com/cybersecurity.html#training) are maintained in the Cybersecurity section.
+
 | Case study | Subject | Classification |
 |---|---|---|
 | [SCR-IAM-001](professional-experience/SCR-IAM-001/README.md) | EdgeGamers Organization — Identity and Access Management (2025) | Sanitized historical technical participation; not a lab or new security assessment |
@@ -210,7 +212,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.12 — December 14, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.13 — December 14, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

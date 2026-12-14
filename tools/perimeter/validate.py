@@ -13,12 +13,12 @@ VERSION = re.compile(r"Portfolio v(\d+\.\d+)")
 # Ordered category and subsection prefixes for visible section labels.
 SECTION_NUMBERS = {
     "index.html": ("01", "02", "03", "04", "05", "06"),
-    "cybersecurity.html": ("01.1", "01.2"),
+    "cybersecurity.html": ("01.1", "01.2", "01.3"),
     "research.html": ("02.1", "02.2"),
     "software.html": ("03",),
     "game-development.html": ("04",),
     "creative.html": ("05",),
-    "about.html": ("06.1", "06.2", "06.3", "06.4"),
+    "about.html": ("06.1", "06.2", "06.3", "06.4", "06.5"),
 }
 NUMBERED_LABEL = re.compile(r'<div class="(?:eyebrow|id)">\s*(\d+(?:\.\d+)?)\s*/')
 
