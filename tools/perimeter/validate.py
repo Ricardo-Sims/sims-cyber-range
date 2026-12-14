@@ -18,7 +18,7 @@ SECTION_NUMBERS = {
     "software.html": ("03",),
     "game-development.html": ("04",),
     "creative.html": ("05",),
-    "about.html": ("06.1", "06.2", "06.3"),
+    "about.html": ("06.1", "06.2", "06.3", "06.4"),
 }
 NUMBERED_LABEL = re.compile(r'<div class="(?:eyebrow|id)">\s*(\d+(?:\.\d+)?)\s*/')
 

@@ -67,3 +67,9 @@ class ValidatorTests(unittest.TestCase):
     def test_unnumbered_labels_and_project_ids_allowed(self):
         self.change('<div class="eyebrow">Featured project</div><div class="id">SCR-SOC-001 / Simulation</div>')
         self.assertEqual(validate(self.root), [])
+
+    def test_about_experience_numbering(self):
+        self.assertEqual(SECTION_NUMBERS["about.html"], ("06.1", "06.2", "06.3", "06.4"))
+        path = self.root / "about.html"
+        path.write_text(path.read_text(encoding="utf-8").replace("06.4 /", "06.3 /"), encoding="utf-8")
+        self.assertIn("about.html: inconsistent section numbering", validate(self.root))
