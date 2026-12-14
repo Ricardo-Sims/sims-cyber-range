@@ -20,3 +20,12 @@
 #blackbox .bbm-controls{border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;padding:12px;min-width:0}
 #blackbox .bbm-controls label{flex-direction:row;align-items:center;min-height:44px}
 #blackbox .bbm-controls input{accent-color:var(--accent);width:20px;height:20px}
+
+/* Blackbox module 003: bounded chronological event console. */
+#blackbox .bbm-events{list-style:none;margin:12px 0;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;max-height:320px;overflow:auto}
+#blackbox .bbm-events li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#blackbox .bbm-events li:last-child{border:0}
+#blackbox .bbm-events strong,#blackbox .bbm-events span{display:block;font:12px/1.65 monospace}
+#blackbox .bbm-events strong{color:var(--accent)}
+#blackbox .bbm-events li[data-severity="WARN"] strong{color:#fbbf24}
+#blackbox .bbm-events:focus-visible{outline:2px solid var(--accent)}
