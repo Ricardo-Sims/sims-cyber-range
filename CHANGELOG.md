@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.14 — December 15, 2026
+
+- Reconciled the public Operation Perimeter research card and homepage highlight with the accepted scoped remediation in PR #18, including verified transport and browser controls, 8/8 maintainer-reported browser acceptance and explicitly deferred full script CSP enforcement.
+- Added a mandatory report-to-website publication and status synchronization gate to the release workflow; no duplicate investigation entry or changed investigation counts.
+- Synchronized seven page release versions/dates and the root registry; no CSS, JavaScript, navigation or layout changes. Required CI, live deployment checks and release-specific visual acceptance to be recorded separately.
+
 ## v2.13 — December 14, 2026
 
 - Renamed About & Training to About & Experience across all seven pages, preserving the established visual design and navigation destinations. Reorganized the page around professional profile, journey, selected experience, philosophy and career objectives.
