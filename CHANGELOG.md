@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.16 — December 15, 2026
+
+- Added SCR-SW-002 Operation Blackbox v0.1.0: Ghidra-informed synthetic memory permissions, heap lifecycle, explainable detection and chronological telemetry. Added scoped assets, model tests and evidence report.
+- Reconciled Software, homepage highlight and software count (2 to 3), root registry and seven release versions. Original research/lab counts and global design unchanged. Required checks and live/browser acceptance pending.
+
 ## v2.15 — December 15, 2026
 
 - Updated the homepage engineering highlight to Protected Release Engineering (Operation Perimeter CI), reflecting verified required checks and live publication validation from v2.14 / PR #19. Retained the original SSEU continuous integration milestone on the Software page.

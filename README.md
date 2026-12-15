@@ -75,6 +75,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 | Project | Description | Version |
 |---|---|---|
 | [SCR-CRYPTO-001](SCR-CRYPTO-001/README.md) | Sims Secure Encryption Utility (SSEU) | v0.1.0 |
+| [SCR-SW-002](tools/blackbox/README.md) | Operation Blackbox — synthetic memory and detection simulator | v0.1.0 |
 
 ### SCR-CRYPTO-001
 
@@ -104,6 +105,8 @@ Planned development:
 - [Operation Perimeter CI v1.0.0](tools/perimeter/README.md): AI-assisted Python validator and regression tests for static website integrity and selected security patterns. Required status-check enforcement implemented and tested December 12, 2026.
 
 ## Engineering Milestones
+
+- [Operation Blackbox v0.1.0](tools/blackbox/README.md): December 15, 2026. AI-guided benign PE static analysis and synthetic browser simulation. Required CI and browser acceptance tracked separately.
 
 - [Protected release engineering — Operation Perimeter CI](tools/perimeter/README.md): December 15, 2026. PR #19 passed all five required pre-merge and five post-merge jobs; seven live pages independently returned HTTP 200 and the expected release metadata. Static validation complements, rather than replaces, live and manual testing. [PR #19](https://github.com/Ricardo-Sims/sims-cyber-range/pull/19) · [Live verification](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49602658859).
 
@@ -215,7 +218,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.15 — December 15, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.16 — December 15, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

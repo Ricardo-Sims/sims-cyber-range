@@ -14,3 +14,5 @@ jobs:
         run: python3 -m unittest discover -s tools/perimeter -p 'test_*.py'
       - name: Validate website
         run: python3 tools/perimeter/validate.py
+      - name: Test Blackbox simulation model
+        run: node --test tools/blackbox/test_blackbox.cjs
