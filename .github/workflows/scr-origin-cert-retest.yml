@@ -1,0 +1,31 @@
+name: SCR origin certificate retest
+on:
+  push:
+    branches: [audit/rem-006-certificate-retest]
+permissions: {}
+jobs:
+  origin-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify certificate identity and trust
+        run: |
+          python3 - <<'PY'
+          import ssl, socket, json, datetime, hashlib
+          out={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"observations":[]}
+          context=ssl.create_default_context()
+          for host in ("simscyberrange.com","www.simscyberrange.com"):
+              for i in (108,109,110,111):
+                  row={"hostname":host,"endpoint":i}
+                  try:
+                      with socket.create_connection(("185.199.%d.153"%i,443),timeout=5) as s:
+                          with context.wrap_socket(s,server_hostname=host) as t:
+                              cert=t.getpeercert()
+                              row.update(result="trusted_hostname_valid",protocol=t.version(),expires=cert.get("notAfter"),fingerprint=hashlib.sha256(t.getpeercert(binary_form=True)).hexdigest())
+                  except ssl.SSLCertVerificationError as e:
+                      row.update(result="certificate_validation_failed",verify_code=e.verify_code)
+                  except Exception as e:
+                      row.update(result="inconclusive",error=type(e).__name__)
+                  out["observations"].append(row)
+          print(json.dumps(out,sort_keys=True))
+          PY
