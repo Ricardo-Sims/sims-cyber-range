@@ -30,3 +30,5 @@ jobs:
               out.append(row)
           print(json.dumps({"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"results":out}))
           PY
+
+# Second ordinary live observation following publication.
