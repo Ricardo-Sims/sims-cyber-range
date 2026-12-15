@@ -1,0 +1,28 @@
+name: SCR frame header regression
+on:
+  push:
+    branches: [audit/rem-009-frame-regression]
+permissions: {}
+jobs:
+  headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Observe production response controls
+        run: |
+          python3 - <<'PY'
+          import ssl,http.client,json,datetime
+          from urllib.parse import urlsplit
+          out={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"observations":[]}
+          for host,path in [("simscyberrange.com",p) for p in ["/","/research.html","/assets/site.css?v=2.12","/assets/site.js?v=2.4"]]+[("www.simscyberrange.com","/")]:
+              row={"host":host,"path":path}
+              try:
+                  c=http.client.HTTPSConnection(host,timeout=10,context=ssl.create_default_context())
+                  c.request("GET",path,headers={"User-Agent":"SCR-owner-header-verification/1.0"})
+                  r=c.getresponse()
+                  row.update(status=r.status,hsts=r.getheader("Strict-Transport-Security"),nosniff=r.getheader("X-Content-Type-Options"),frame=r.getheader("X-Frame-Options"),referrer=r.getheader("Referrer-Policy"),permissions=r.getheader("Permissions-Policy"),csp=r.getheader("Content-Security-Policy"),content_type=r.getheader("Content-Type"),challenge=r.getheader("cf-mitigated"),ray=r.getheader("CF-Ray"),location_host=urlsplit(r.getheader("Location") or "").hostname)
+                  c.close()
+              except Exception as e: row["error"]=type(e).__name__
+              out["observations"].append(row)
+          print(json.dumps(out,sort_keys=True))
+          PY
