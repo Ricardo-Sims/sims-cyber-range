@@ -2,7 +2,7 @@
 
 **Assessment date:** December 11, 2026  
 **Classification:** Original, AI-assisted, owner-authorized defensive security research  
-**Status:** Scoped passive and static review documented; DNSSEC and deployment governance verified; mobile acceptance passed; remaining security verification and remediation outstanding.
+**Status:** Current scoped remediation accepted December 15, 2026, with documented residual risks; comprehensive assessment remains open. See final regression and acceptance section below.
 
 ## Executive summary
 
@@ -83,3 +83,41 @@ See [SCR-SOC-002](../SCR-SOC-002/README.md) for the original firewall telemetry 
 ## Mobile acceptance testing — SCR-QA-004
 
 Portfolio v2.10 passed all five required pre-merge and all five post-merge CI checks. On December 14, 2026 the maintainer reported eight of eight mobile acceptance checks passed, including access to the new firewall report and updated assessment. See [SCR-QA-004](../SCR-QA-004/README.md). This release acceptance does not close the outstanding automated availability observation, origin certificate compatibility, header controls or remaining security verification. Independent deployment logs and cross-browser testing remain unverified; remediation stays paused.
+
+## Final scoped remediation and regression — December 14–15, 2026
+
+**Disposition:** Current owner-authorized hardening scope accepted with documented residual risks; comprehensive assessment remains open. This section supersedes earlier interim status statements, without removing historical failed observations. The portfolio remains v2.13; this is a documentation-only update.
+
+### Change register (SCR-WEB-REM-001)
+
+| Change | Control / outcome | Evidence |
+|---|---|---|
+| 001 | HTTP to HTTPS redirect enabled | [49328524127](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49328524127) |
+| 002 | Minimum edge TLS 1.2; original automated availability failure retained, later normal responses observed | [49329170731](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49329170731) |
+| 003 | Owner-authorized certificate provisioning remediation with temporary DNS-only configuration and restoration of proxying; eight hostname/trust failures before and eight successful handshakes after | [before](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49444582608), [after](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49446361557) |
+| 004 | Full (strict) configured by owner; six expected HTTPS/redirect responses and owner browser acceptance | [49446958694](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49446958694) |
+| 005 | HSTS and MIME-sniffing protection verified on five responses after initially unsaved configuration; owner browser acceptance passed | [initial](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49447856959), [retest](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49448136861) |
+| 006 | Framing protection verified on five responses; owner navigation acceptance | [49541620408](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49541620408) |
+| 007 | Referrer policy verified on five responses | [49542153568](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49542153568) |
+| 008 | Browser permissions policy verified on five responses | [49597852383](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49597852383) |
+| 009 | CSP report-only, browser compatibility investigation, partial enforcement and retained report-only policy | [initial](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49598423324), [dual policy](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49600346900) |
+| 010 | Final live regression and owner acceptance | [49601017345](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49601017345), [SCR-QA-005](../SCR-QA-005/README.md) |
+| 011 | Permanent sanitized supplemental documentation | This update |
+
+Changes were performed by the owner in the production dashboard; AI assistance supported configuration review, limited read-only verification and documentation. Initial diagnostic origin checks observed hostname mismatches; the later tests passed using normal trust and hostname validation. Full (strict) acceptance is supported by the owner's configuration and successful public responses; Cloudflare origin logs were not inspected. The original 403 result was not erased or retroactively passed.
+
+### Final evidence — REM-013-FINAL-001
+
+Independent runner observation at 2026-12-15T17:20:24.448106+00:00: [run 49601017345](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49601017345), job 152744026797, [source revision](https://github.com/Ricardo-Sims/sims-cyber-range/commit/c63266fb2fcf34415efb52471719bb815d76d834). Eleven HTTPS observations: seven primary pages and two shared assets HTTP 200, WWW root HTTP 301 to apex HTTPS, favicon HTTP 404. All eleven returned the five intended non-CSP headers and both intended CSP headers. Asset MIME types matched CSS and JavaScript. No challenge indication was observed. Both HTTP roots returned 301 to same-host HTTPS. TLS 1.0 and 1.1 received server protocol-version alerts; 1.2 and 1.3 negotiated successfully using default trust and hostname verification. The edge leaf expiry was March 10, 2027 at 13:30:05 UTC. This is a point-in-time observation, not an assertion-based comprehensive test suite; the favicon is not counted as a pass.
+
+Fresh Google DNS A and AAAA responses at 17:20:31 UTC returned Status=0, AD=true, and addresses consistent with restored edge proxying. Toolkit-reported response hashes: A `9406a04004786a7a7c112de8ea2a605786b19aa7ea476cc649adde1480f2db1c`; AAAA `2547fff08e8e9402ce499a375c7c4f1d215c11da246c3c05e5684d36bd326390`. This checks authenticated resolution, not fresh registry delegation or IPv6 transport connectivity. Temporary final diagnostic workflow removed in [cleanup commit](https://github.com/Ricardo-Sims/sims-cyber-range/commit/5b76c8eadac7e60f19597ded8983c00fb3bfeea5); no audit workflow was merged to production.
+
+### CSP engineering and residual risk
+
+Report-only browser testing identified edge-injected dependencies absent from repository HTML. The owner supplied console and served-source screenshots; a narrowly scoped analytics path adjustment resolved the initially observed external script violation. Subsequent inline-script warnings were consistent with edge-injected bot-detection code visible in the served HTML. The agreed deployment preserves bot protection and applies a compatible subset of CSP directives in enforcement mode while retaining a stricter report-only policy. No blanket inline-script or eval exemption was introduced. Full script enforcement is deferred; a clean console snapshot is not proof of permanent compatibility. No remote CSP reporting collector was configured. Header delivery was verified, not every browser-side enforcement behavior.
+
+### Acceptance and outstanding work
+
+The owner reported all eight SCR-QA-005 browser checks passed on December 15, 2026. Current scoped deployment is accepted; no further production configuration changes are required for this phase. Retain separate follow-up items: full script-policy compatibility, certificate renewal reliability, informational favicon 404 (owner later reported no visible error; independent request still returned 404), broader cross-browser and IPv6 transport testing, complete Git-history secret review, and private-ledger reconciliation. No comprehensive penetration test or overall security guarantee is claimed.
+
+The original E001–E031 ledger and previously described private archive were not available to inspect or amend during this closeout; earlier references are historical reported preservation, not newly verified custody. This public record is supplemental, excludes raw firewall events and private dashboard data, and links to independently retrieved run evidence. Prior private archive hashes/custody were not revalidated. No change to the approved visual baseline or portfolio release number is included.
