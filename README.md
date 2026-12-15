@@ -105,6 +105,8 @@ Planned development:
 
 ## Engineering Milestones
 
+- [Protected release engineering — Operation Perimeter CI](tools/perimeter/README.md): December 15, 2026. PR #19 passed all five required pre-merge and five post-merge jobs; seven live pages independently returned HTTP 200 and the expected release metadata. Static validation complements, rather than replaces, live and manual testing. [PR #19](https://github.com/Ricardo-Sims/sims-cyber-range/pull/19) · [Live verification](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49602658859).
+
 - [SCR-DEVSECOPS-001 — Continuous Integration Engineering](lab-reports/SCR-DEVSECOPS-001/README.md): Windows and Ubuntu CI with Python 3.12 and 3.13; four successful jobs; integrated through pull request #1.
 
 ## Digital Media & Creative Projects
@@ -213,7 +215,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.14 — December 15, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.15 — December 15, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
