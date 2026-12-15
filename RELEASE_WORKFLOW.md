@@ -3,7 +3,7 @@
 Apply this checklist to every portfolio release, including research, software and creative updates.
 
 1. Review original sources; classify each project as original evidence, historical report, or simulation. Redact private data; preserve actual investigation dates.
-2. Prepare the project report and update the root README registry.
+2. Prepare the project report and update the root README registry; apply the mandatory publication and status synchronization gate below before closing the work.
 3. Inventory every public HTML page (discover new pages rather than relying on the previous count). Inventory the current pages (currently index.html, cybersecurity.html, research.html, software.html, game-development.html, creative.html, about.html). Review shared uppercase navigation, mobile navigation, footer, accessibility, internal links and existing content.
 4. Update the homepage summaries and counts when applicable. Keep laboratory and real-world research counts distinct. Update relevant category pages; do not invent changes to unrelated projects.
 5. Increment the portfolio release version and synchronize release dates and version on all pages. Preserve project-specific dates. Change asset cache versions only when assets change.
@@ -56,8 +56,20 @@ Keep project details in their designated section; concise homepage teasers are a
 
 For every public release, compare the proposed page structure and visual changes with the approved baseline. Record checks for desktop and mobile navigation, consistent spacing/card alignment, legibility, no overflow, working links, numbering and absence of unnecessary repeated content. Confirm that new material belongs on the correct page and that other pages have not been unintentionally restyled. Check the actual rendered site where possible; automated static validation does not establish visual quality. If a visual check cannot be performed, mark it pending and obtain maintainer acceptance before declaring the release fully verified.
 
-Documentation-only governance or acceptance-record updates that do not change public HTML, assets or displayed content do not require a portfolio version bump. They still use a reviewed pull request and the configured required CI checks.
+Documentation-only governance or acceptance-record updates that do not change public HTML, assets or displayed content do not require a portfolio version bump, provided the mandatory publication and status synchronization gate confirms that public summaries are already accurate. They still use a reviewed pull request and the configured required CI checks.
 
 ### Baseline evidence
 
 PR #15 was merged into main at 1ba8f8d56fee2039835d17cb68e4294fd2940375. All five required pre-merge and all five post-merge CI jobs passed. The maintainer expressed satisfaction with the appearance and approved preserving it. This qualitative design approval is not a substitute for the complete SCR-QA-007 mobile acceptance checklist; independent deployment/rendering verification and formal acceptance remain pending until documented.
+
+## Mandatory publication and status synchronization gate (manual)
+
+Every completed project, lab, research investigation, remediation phase, or material status change must be reconciled with the public portfolio as part of the same closeout workflow, without requiring the maintainer to ask separately. Read this file and the latest report before modifying the repository.
+
+- Compare the canonical report and acceptance evidence against the root registry, relevant public category card, homepage highlights and counters, and any other displayed references. Update stale status, dates, descriptions, links and scope limitations. Do not count a remediation update as a new investigation or lab.
+- Publish a concise, sanitized summary on the correct public page and link to the detailed report. Preserve the approved visual baseline and unrelated content. If publication is inappropriate due to confidentiality, safety, or incomplete evidence, document the reason and mark it pending instead of disclosing private material.
+- A documentation-only update is permitted only after checking that no public-facing summary needs updating. A material change to project status (including a scoped remediation closure) is not exempt merely because its detailed report is Markdown. If HTML changes, synchronize the release version and date across all pages, update README and CHANGELOG, and run the established protected PR and deployment checks.
+- Before merge, explicitly record the report-to-website reconciliation, affected page/card, classification, dates, status, counts, link target and residual limitations. After merge, independently check the live page text and report link plus release consistency; distinguish HTTP checks from owner-reported visual acceptance. Never declare website publication verified from repository contents alone. If live deployment, required CI or visual acceptance is pending, report that status.
+- Do not create a second project entry for the same investigation or silently upgrade a scoped acceptance to a comprehensive security guarantee. Preserve original evidence and investigation dates.
+
+This gate is a mandatory human/AI-assisted workflow review, not an automated semantic CI assertion.
