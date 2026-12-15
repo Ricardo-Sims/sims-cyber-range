@@ -1,0 +1,32 @@
+name: SCR publication acceptance
+on:
+  push:
+    branches: [audit/rem-009-frame-regression]
+permissions: {}
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify public portfolio publication
+        run: |
+          python3 - <<'PY'
+          import ssl, http.client, json, datetime
+          pages=["/","/research.html","/cybersecurity.html","/software.html","/game-development.html","/creative.html","/about.html"]
+          out=[]
+          for path in pages:
+              row={"path":path}
+              try:
+                  c=http.client.HTTPSConnection("simscyberrange.com",timeout=10,context=ssl.create_default_context())
+                  c.request("GET",path,headers={"User-Agent":"SCR-owner-publication-verification/1.0"})
+                  r=c.getresponse()
+                  body=r.read(1000000).decode("utf-8","replace")
+                  row.update(status=r.status,version="Portfolio v2.15" in body,challenge=r.getheader("cf-mitigated"),hsts=r.getheader("Strict-Transport-Security"),frame=r.getheader("X-Frame-Options"),nosniff=r.getheader("X-Content-Type-Options"),csp_present=bool(r.getheader("Content-Security-Policy")))
+                  if path=="/": row.update(highlight="Protected Release Engineering" in body,section_link="software.html#perimeter-ci" in body,research_retained="research.html#perimeter" in body)
+                  if path=="/software.html": row.update(milestone="The v2.14 release passed five required pre-merge and five post-merge CI jobs" in body,evidence_link="actions/runs/49602658859" in body,prior_milestone="Continuous Integration Engineering" in body)
+                  if path=="/research.html": row.update(updated_summary="Remediation accepted December 15, 2026" in body,limitation="CSP partially enforced" in body,report_link="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/lab-reports/SCR-WEB-001/README.md" in body)
+                  c.close()
+              except Exception as e: row["error"]=type(e).__name__
+              out.append(row)
+          print(json.dumps({"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"results":out}))
+          PY
