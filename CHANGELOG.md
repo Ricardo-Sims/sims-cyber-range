@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.15 — December 15, 2026
+
+- Updated the homepage engineering highlight to Protected Release Engineering (Operation Perimeter CI), reflecting verified required checks and live publication validation from v2.14 / PR #19. Retained the original SSEU continuous integration milestone on the Software page.
+- Reconciled the Software card and repository engineering registry, with links to evidence. No new project or investigation counted; all seven release versions synchronized, with no visual redesign, asset or security configuration changes. Required CI, live deployment and release-specific visual acceptance to be verified separately.
+
 ## v2.14 — December 15, 2026
 
 - Reconciled the public Operation Perimeter research card and homepage highlight with the accepted scoped remediation in PR #18, including verified transport and browser controls, 8/8 maintainer-reported browser acceptance and explicitly deferred full script CSP enforcement.
