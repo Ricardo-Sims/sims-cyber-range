@@ -62,7 +62,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 | Investigation | Subject | Status |
 |---|---|---|
-| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Static/passive review documented; DNSSEC and deployment governance remediation verified; mobile acceptance passed; HTTPS redirection and edge minimum TLS verified; remaining verification open |
+| [SCR-WEB-001](lab-reports/SCR-WEB-001/README.md) | Operation Perimeter — owner-authorized website infrastructure and deployment assessment | Current scoped transport and browser hardening accepted December 15, 2026; partial CSP enforcement; residual verification documented |
 
 ## Original SOC Research
 
@@ -190,7 +190,8 @@ Unverified findings are not presented as established facts.
 - [x] Complete v2.10 mobile acceptance testing (8/8; maintainer-reported; [SCR-QA-004](lab-reports/SCR-QA-004/README.md))
 - [x] Verify DNSSEC remediation
 - [x] Implement and verify production branch CI enforcement (SCR-WEB-GOV-001)
-- [ ] Complete remaining Operation Perimeter verification
+- [x] Complete scoped Operation Perimeter remediation and final regression (December 15, 2026; residual risks documented)
+- [ ] Complete deferred Operation Perimeter verification (full script CSP, certificate renewal, broader testing and private-ledger reconciliation)
 - [x] Publish initial SOC investigation
 - [x] Publish cryptographic integrity laboratory
 - [x] Develop Python integrity verification module
@@ -233,3 +234,7 @@ Portfolio v2.9 was merged via PR #8 on December 12, 2026. All five required PR a
 ## Mobile acceptance testing — SCR-QA-004
 
 Portfolio v2.10 merged via PR #11 on December 14, 2026. All five required pre-merge and all five post-merge CI checks passed. The maintainer reported eight of eight mobile acceptance checks passed. See [SCR-QA-004](lab-reports/SCR-QA-004/README.md) for the checklist, evidence and limitations. Independent deployment-log and cross-browser verification remain outstanding.
+
+## Final browser acceptance — SCR-QA-005
+
+On December 15, 2026, the maintainer reported eight of eight browser acceptance checks passed on the v2.13 portfolio. Independent live transport and HTTP header observations support acceptance of the current scoped hardening work; full script enforcement and other residual risks remain documented. See [SCR-QA-005](lab-reports/SCR-QA-005/README.md) and [Operation Perimeter](lab-reports/SCR-WEB-001/README.md). This documentation-only follow-up preserves the approved portfolio design and version.
