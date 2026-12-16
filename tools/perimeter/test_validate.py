@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from validate import validate, PAGES, SECTION_NUMBERS
+from validate import validate, Page, PAGES, APPLICATIONS, SECTION_NUMBERS
 
 class ValidatorTests(unittest.TestCase):
     def setUp(self):
@@ -13,6 +13,9 @@ class ValidatorTests(unittest.TestCase):
             cls = "id" if name == "index.html" else "eyebrow"
             labels = "".join(f'<div class="{cls}">{n} / Section</div>' for n in SECTION_NUMBERS[name])
             (self.root / name).write_text(self.source + labels, encoding="utf-8")
+        self.app = self.root / APPLICATIONS[0]
+        self.app.parent.mkdir(parents=True)
+        self.app.write_text('<nav><a href="../software.html">Back</a></nav><main id="main"><section id="simulator"></section></main><footer>Portfolio v1.0</footer>', encoding="utf-8")
     def change(self, extra):
         path = self.root / "index.html"
         path.write_text(path.read_text(encoding="utf-8") + extra, encoding="utf-8")
@@ -79,3 +82,66 @@ class ValidatorTests(unittest.TestCase):
         path = self.root / "cybersecurity.html"
         path.write_text(path.read_text(encoding="utf-8").replace("01.3 /", "01.2 /"), encoding="utf-8")
         self.assertIn("cybersecurity.html: inconsistent section numbering", validate(self.root))
+
+    def test_application_directory_and_fragment(self):
+        self.change('<a href="blackbox/#simulator">Launch</a>')
+        self.assertEqual(validate(self.root), [])
+
+    def test_missing_application(self):
+        self.app.unlink()
+        self.assertIn("missing application page: blackbox/index.html", validate(self.root))
+
+    def test_nested_reference_relative_to_app(self):
+        (self.root / "assets").mkdir()
+        (self.root / "assets" / "app.js").write_text("// synthetic", encoding="utf-8")
+        self.app.write_text(self.app.read_text(encoding="utf-8") + '<script src="../assets/app.js"></script><a href="/index.html#main">Home</a>', encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
+
+    def test_missing_nested_asset(self):
+        self.app.write_text(self.app.read_text(encoding="utf-8") + '<script src="assets/app.js"></script>', encoding="utf-8")
+        self.assertIn("blackbox/index.html: missing or out-of-scope local reference", validate(self.root))
+
+    def test_invalid_nested_fragment(self):
+        self.change('<a href="blackbox/#missing">Launch</a>')
+        self.assertIn("index.html: missing local fragment", validate(self.root))
+
+    def test_nested_version_mismatch(self):
+        self.app.write_text(self.app.read_text(encoding="utf-8").replace("v1.0", "v2.0"), encoding="utf-8")
+        self.assertIn("inconsistent release versions", validate(self.root))
+
+    def test_invalid_nested_script(self):
+        self.app.write_text(self.app.read_text(encoding="utf-8") + '<script src="https://example.invalid/test.js"></script>', encoding="utf-8")
+        self.assertIn("blackbox/index.html: external script", validate(self.root))
+
+    def test_unregistered_public_page(self):
+        (self.root / 'unregistered.html').write_text(self.source, encoding='utf-8')
+        self.assertIn('unregistered.html: unregistered public page', validate(self.root))
+
+    def test_directory_without_index(self):
+        (self.root / "empty").mkdir()
+        self.change('<a href="empty/">Missing entrypoint</a>')
+        self.assertIn("index.html: missing or out-of-scope local reference", validate(self.root))
+
+
+class BlackboxRouteIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[2]
+        self.software = Page((self.root / "software.html").read_text(encoding="utf-8"))
+        self.workspace = Page((self.root / "blackbox" / "index.html").read_text(encoding="utf-8"))
+
+    def test_existing_card_anchor_and_launch(self):
+        self.assertIn("blackbox", self.software.ids)
+        self.assertIn("blackbox/", self.software.links)
+
+    def test_workspace_back_link_and_simulator_controls(self):
+        self.assertIn("../software.html#blackbox", self.workspace.links)
+        required = {"bb-map", "bb-region", "bb-R", "bb-W", "bb-X", "bb-apply",
+                    "bb-stage", "bb-bytes", "bb-next", "bb-threshold",
+                    "bb-denials", "bb-reset", "bb-status", "bb-events"}
+        self.assertTrue(required.issubset(self.workspace.ids))
+        self.assertFalse(required.intersection(self.software.ids))
+
+    def test_simulator_assets_only_loaded_in_workspace(self):
+        self.assertIn("../assets/blackbox-model.js?v=0.1.0", self.workspace.links)
+        self.assertIn("../assets/blackbox-ui.js?v=0.1.0", self.workspace.links)
+        self.assertFalse(any("assets/blackbox-" in link for link in self.software.links))

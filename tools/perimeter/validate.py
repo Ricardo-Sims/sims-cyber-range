@@ -7,6 +7,8 @@ from urllib.parse import urlsplit, unquote
 
 PAGES = ("index.html", "research.html", "software.html", "about.html",
          "creative.html", "cybersecurity.html", "game-development.html")
+APPLICATIONS = ("blackbox/index.html",)
+EXCLUDED_DIRS = {".git", "__pycache__", ".venv", "venv"}
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16})")
 VERSION = re.compile(r"Portfolio v(\d+\.\d+)")
 
@@ -57,24 +59,32 @@ class Page(HTMLParser):
 def validate(root):
     root = Path(root).resolve()
     issues, parsed, versions = [], {}, set()
-    for path in sorted(root.glob("*.html")):
+    for path in sorted(root.rglob("*.html")):
+        name = path.relative_to(root).as_posix()
+        if any(part in EXCLUDED_DIRS for part in path.relative_to(root).parts):
+            continue
         src = path.read_text(encoding="utf-8")
-        page = parsed[path.name] = Page(src)
-        expected = SECTION_NUMBERS.get(path.name)
+        page = parsed[name] = Page(src)
+        if name not in PAGES and name not in APPLICATIONS:
+            issues.append(f"{name}: unregistered public page")
+        expected = SECTION_NUMBERS.get(name)
         if expected is not None and tuple(NUMBERED_LABEL.findall(src)) != expected:
-            issues.append(f"{path.name}: inconsistent section numbering")
+            issues.append(f"{name}: inconsistent section numbering")
         versions.update(VERSION.findall(src))
         if len(VERSION.findall(src)) != 1:
-            issues.append(f"{path.name}: expected one release version")
+            issues.append(f"{name}: expected one release version")
         if "main" not in page.ids:
-            issues.append(f"{path.name}: missing main landmark ID")
-        issues.extend(f"{path.name}: {e}" for e in page.errors)
+            issues.append(f"{name}: missing main landmark ID")
+        issues.extend(f"{name}: {e}" for e in page.errors)
     for name in PAGES:
         if name not in parsed:
             issues.append(f"missing primary page: {name}")
+    for name in APPLICATIONS:
+        if name not in parsed:
+            issues.append(f"missing application page: {name}")
     if len(versions) != 1:
         issues.append("inconsistent release versions")
-    if len({tuple(p.nav) for p in parsed.values()}) != 1:
+    if len({tuple(parsed[name].nav) for name in PAGES if name in parsed}) != 1:
         issues.append("inconsistent navigation")
     for name, page in parsed.items():
         for value in page.links:
@@ -82,14 +92,23 @@ def validate(root):
             if u.scheme or u.netloc:
                 continue
             relative = unquote(u.path)
-            target = (root / relative.lstrip("/")).resolve() if relative else root / name
-            if not target.is_relative_to(root) or not target.exists():
+            source = root / name
+            if not relative:
+                target = source
+            elif relative.startswith("/"):
+                target = (root / relative.lstrip("/")).resolve()
+            else:
+                target = (source.parent / relative).resolve()
+            if target.is_dir() and target.is_relative_to(root):
+                target = (target / "index.html").resolve()
+            if not target.is_relative_to(root) or not target.is_file():
                 issues.append(f"{name}: missing or out-of-scope local reference")
-            elif u.fragment and target.name in parsed and target.parent == root:
-                if unquote(u.fragment) not in parsed[target.name].ids:
-                    issues.append(f"{name}: missing local fragment")
+                continue
+            target_name = target.relative_to(root).as_posix()
+            if u.fragment and target_name in parsed and unquote(u.fragment) not in parsed[target_name].ids:
+                issues.append(f"{name}: missing local fragment")
     for path in root.rglob("*"):
-        if any(p in {".git", "__pycache__", ".venv", "venv"} for p in path.relative_to(root).parts):
+        if any(p in EXCLUDED_DIRS for p in path.relative_to(root).parts):
             continue
         if not path.is_file() or path.is_symlink():
             continue

@@ -4,12 +4,12 @@ Apply this checklist to every portfolio release, including research, software an
 
 1. Review original sources; classify each project as original evidence, historical report, or simulation. Redact private data; preserve actual investigation dates.
 2. Prepare the project report and update the root README registry; apply the mandatory publication and status synchronization gate below before closing the work.
-3. Inventory every public HTML page (discover new pages rather than relying on the previous count). Inventory the current pages (currently index.html, cybersecurity.html, research.html, software.html, game-development.html, creative.html, about.html). Review shared uppercase navigation, mobile navigation, footer, accessibility, internal links and existing content.
+3. Inventory every public HTML page (discover new pages rather than relying on the previous count). Inventory the seven primary pages (currently index.html, cybersecurity.html, research.html, software.html, game-development.html, creative.html, about.html) and every standalone application route (currently blackbox/index.html). Review shared uppercase navigation, mobile navigation, footer, accessibility, internal links and existing content.
 4. Update the homepage summaries and counts when applicable. Keep laboratory and real-world research counts distinct. Update relevant category pages; do not invent changes to unrelated projects.
 5. Increment the portfolio release version and synchronize release dates and version on all pages. Preserve project-specific dates. Change asset cache versions only when assets change.
 6. Update CHANGELOG.md. Validate the full proposed release: report links, HTML structure, consistent metadata, responsive rendering and no private evidence. Record any checks not performed.
 7. Prefer a single atomic commit or reviewed pull request; preserve unrelated files. Check the branch head before publishing.
-8. Verify the GitHub Pages deployment and all seven live pages, including mobile layout and report links. If deployment or rendering cannot be verified, explicitly mark it pending rather than claiming success.
+8. Verify the GitHub Pages deployment and all primary and standalone application pages, including mobile layout, application launch/back links and report links. If deployment or rendering cannot be verified, explicitly mark it pending rather than claiming success.
 9. Report the version, commit, changed pages, checks and outstanding limitations.
 
 A release is not fully verified until deployment checks pass. This is a documented manual process; it is not an automated CI gate.
@@ -34,7 +34,7 @@ The maintainer approved the visual direction and distinct page roles of portfoli
 ### Visual identity and layout
 
 - Preserve the dark navy background, mint-green accent, muted secondary text, current typography, panel borders, rounded cards, spacing and established responsive grid behavior in assets/site.css.
-- Maintain the seven-page architecture, shared uppercase desktop/mobile navigation, active-page indicator, breadcrumbs, release metadata, consistent footer and accessible landmarks.
+- Maintain the seven primary portfolio pages, shared uppercase desktop/mobile navigation, active-page indicator, breadcrumbs, release metadata, consistent footer and accessible landmarks. Standalone application routes approved by the maintainer are separate from primary navigation.
 - Follow existing card patterns and alignment for new material. Prefer mobile-friendly stacking, readable text, consistent button sizing and adequate spacing; avoid horizontal overflow, crowded tags and long undifferentiated text blocks.
 - Do not introduce unsolicited colors, fonts, layout frameworks, decorative components, page categories, navigation changes or major restyling. Reuse the existing CSS and components. Targeted fixes for accessibility, responsiveness or defects are permitted through the normal reviewed release process.
 
@@ -73,3 +73,8 @@ Every completed project, lab, research investigation, remediation phase, or mate
 - Do not create a second project entry for the same investigation or silently upgrade a scoped acceptance to a comprehensive security guarantee. Preserve original evidence and investigation dates.
 
 This gate is a mandatory human/AI-assisted workflow review, not an automated semantic CI assertion.
+
+
+## Standalone application architecture — v2.17 (maintainer-approved December 15, 2026)
+
+Keep the Software page as a concise project directory. Larger interactive applications live at dedicated nested routes, with a direct launch link on their Software card, a back link to that card, inherited visual identity, accessible landmarks and synchronized portfolio metadata. Preserve existing card fragment links; application routes do not increase research/lab counts or add primary navigation categories. The first route is `blackbox/index.html` (`/blackbox/`). Atlas is a future proposal, not yet implemented. Register each new application in `APPLICATIONS` in `tools/perimeter/validate.py`; recursive page validation rejects unregistered HTML and checks nested paths, directory index targets, fragments, versions and defensive source patterns while enforcing shared navigation only on the seven primary pages. Test both valid and invalid nested links. Verify every application and existing deep link on mobile and desktop after deployment. No change to production security settings or third-party dependencies is required for this architecture.

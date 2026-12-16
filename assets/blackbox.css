@@ -1,2 +1,21 @@
 /* Scoped Operation Blackbox styles; shared portfolio design unchanged. */
 #blackbox .bb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}#blackbox .bb-panel{border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0;margin-top:12px}#blackbox pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:6px;color:var(--accent);font-size:14px}#blackbox fieldset{border:1px solid var(--line);margin:12px 0;padding:10px}#blackbox select{max-width:100%;font:inherit}#blackbox select:focus-visible,#blackbox input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#blackbox #bb-events{max-height:250px;overflow:auto;padding-left:24px;font:13px/1.7 monospace}#blackbox button:disabled{opacity:.6;cursor:default}@media(max-width:760px){#blackbox .bb-grid{grid-template-columns:1fr}}
+
+/* Standalone application shell: shared colors and type, more room for the simulator. */
+.bb-app-wrap,.bb-app .bb-app-nav{width:min(1440px,92%);margin:auto}
+.bb-app .bb-app-nav{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:16px 0}
+.bb-app .bb-back{font-size:14px;font-weight:650}
+.bb-app-heading{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:32px 0 8px}
+.bb-app-heading>div{min-width:0}
+.bb-app-heading h1{font-size:clamp(32px,5vw,54px);letter-spacing:-1px;margin:8px 0}
+.bb-app-heading p{margin:8px 0;max-width:720px}
+.bb-app-heading .btn{flex-shrink:0;margin:0}
+.bb-scope{border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel);font-size:14px;margin:12px 0 0}
+.bb-app #blackbox{padding:8px 0 20px;scroll-margin-top:24px}
+.bb-app #blackbox .bb-grid{align-items:stretch;margin-top:8px}
+.bb-app #blackbox .bb-panel{background:var(--panel);padding:20px}
+.bb-app #blackbox .bb-panel h2{font-size:20px;line-height:1.35;margin:0 0 14px}
+.bb-app #blackbox .bb-panel p{margin:12px 0 0}
+.bb-app #blackbox #bb-events{max-height:300px;overflow-wrap:anywhere}
+.bb-app .bb-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.bb-app .bb-app-nav{gap:8px;padding:12px 0}.bb-app-heading{display:block;padding:22px 0 8px}.bb-app-heading .btn{margin:8px 0 0}.bb-app #blackbox .bb-panel{padding:14px}.bb-app #blackbox .bb-grid{gap:0}.bb-app #blackbox button{min-height:44px}.bb-app #blackbox select{min-height:40px}.bb-app .bb-footer{display:block}.bb-app .bb-footer a{display:block;margin-top:8px}}
