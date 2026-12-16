@@ -3,7 +3,7 @@
 ## v2.16 — December 15, 2026
 
 - Added SCR-SW-002 Operation Blackbox v0.1.0: Ghidra-informed synthetic memory permissions, heap lifecycle, explainable detection and chronological telemetry. Added scoped assets, model tests and evidence report.
-- Reconciled Software, homepage highlight and software count (2 to 3), root registry and seven release versions. Original research/lab counts and global design unchanged. Required checks and live/browser acceptance pending.
+- Reconciled Software, homepage highlight and software count (2 to 3), root registry and seven release versions. Original research/lab counts and global design unchanged. PR #21 merged; all five pre-merge and five post-merge CI jobs passed. On December 15, 2026, all seven live pages rendered v2.16; desktop simulator behavior passed scoped checks and the maintainer reported 3/3 mobile acceptance checks passed. See [Blackbox release verification](tools/blackbox/README.md#validation-and-release).
 
 ## v2.15 — December 15, 2026
 

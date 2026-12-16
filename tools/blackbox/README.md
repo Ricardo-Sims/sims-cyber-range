@@ -23,4 +23,29 @@ Successful-path interpretation: size query -> allocation -> information request 
 - Implementation choice: browser-only JavaScript, scoped CSS, no backend, no real memory access, no uploads or third-party requests. Heap lifecycle is a separate synthetic successful-path model, not an OS implementation. BB-001 denies W+X; BB-002 alerts once when a configured denial count is reached after reset/configuration. Legitimate software can use W+X; policy alerts are not malware verdicts.
 
 ## Validation and release
-Model assertions exercised in the development environment; automated Node tests added to existing Perimeter CI. Required CI, live deployment, desktop/mobile browser and accessibility acceptance remain pending until verified. No raw evidence or binary published. Software project count increases from 2 to 3; lab and original research counts unchanged. Publication reconciliation: homepage engineering feature and software directory summary, Software card, root registry, changelog, seven synchronized release versions. No global redesign or production security changes.
+Model assertions exercised in the development environment; five automated Node regression tests were added to existing Perimeter CI. No raw evidence or binary published. Software project count increases from 2 to 3; lab and original research counts unchanged. Publication reconciliation: homepage engineering feature and software directory summary, Software card, root registry, changelog, seven synchronized release versions. No global redesign or production security changes.
+
+### v2.16 release verification — December 15, 2026
+
+Status: **Scoped release accepted.** [PR #21](https://github.com/Ricardo-Sims/sims-cyber-range/pull/21) merged into main at `70db3c1ea559a255e9794e6e463763ea08ebb776`. Verified GitHub Actions job results:
+
+| Check | Result | Evidence |
+|---|---|---|
+| Pre-merge website validation | Passed (1/1) | [Perimeter CI](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49615257464) |
+| Pre-merge cross-platform regression | Passed (4/4) | [SSEU CI](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49615257505) |
+| Post-merge website validation | Passed (1/1) | [Perimeter CI](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49615360707) |
+| Post-merge cross-platform regression | Passed (4/4) | [SSEU CI](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49615360661) |
+
+Independent AI-assisted live desktop Chrome browser observations (1363 CSS-pixel viewport):
+
+- All seven public pages rendered their expected titles, main headings, active navigation and v2.16 release footer dated December 15, 2026. No root horizontal overflow observed at the tested viewport.
+- Homepage displayed five published laboratories, five research investigations, three software projects and two creative projects. The Blackbox homepage feature link opened the Software page at the Blackbox section.
+- Blackbox report link resolved to this documented repository path; report content retrieved separately via GitHub.
+- Synthetic RX request allowed; simultaneous writable/executable permission request denied by BB-001. Three denials at default threshold generated one HIGH BB-002 alert in the observed run. Event IDs advanced chronologically.
+- Six heap stages observed: allocate (zero-filled), populate (synthetic bytes), validate, measure, zero, release (no allocated bytes and completion control disabled).
+- Changing threshold to 2 reset the denial count. Reset restored default threshold 3, zero denials, unallocated heap, baseline permissions and a fresh baseline event.
+- Desktop simulator panels, controls, telemetry and footer visually reviewed; no obvious clipping in the inspected view. Approved v2.13 visual identity preserved.
+
+Maintainer-reported mobile acceptance on December 15, 2026 (3/3): simulator fits phone screen; navigation works; controls and text are readable. This is owner-reported acceptance of Blackbox, not independently reproduced mobile-device testing of all seven pages.
+
+The public homepage and Software descriptions and counts matched the report, so this closeout is documentation-only; no public HTML, asset, project-count or v2.16 metadata change is warranted. No new lab or original research claim. Separate HTTP response-status/header checks, deployment system logs, all-page mobile and cross-browser testing, keyboard-only testing, formal accessibility conformance, and exhaustive failure-path testing were not performed in this closeout. Prior Operation Perimeter residual risks remain unchanged.
