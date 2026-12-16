@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Operation Binary Explorer — read-only synthetic Windows PE structure inspection.">
+<title>Operation Binary Explorer | Sims Cyber Range</title>
+<link rel="stylesheet" href="../assets/site.css?v=2.12">
+<link rel="stylesheet" href="../assets/binary-explorer.css?v=0.1.0">
+</head>
+<body class="be-app">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="be-wrap be-nav" aria-label="Application navigation"><a class="brand" href="../index.html">SCR // CYBER RANGE</a><a href="../software.html#binary-explorer">← Back to Software</a></nav></header>
+<main class="be-wrap" id="main">
+<div class="be-heading"><div><div class="id">SCR-SW-003 / v0.1.0</div><h1>Operation Binary Explorer</h1><p>Inspect Windows PE headers, section metadata and import descriptors directly from synthetic bytes.</p></div><a class="btn alt" href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/tools/binary-explorer/README.md">Engineering report</a></div>
+<p class="note">Read-only educational fixtures. No uploads, executable instructions, process inspection or malware execution.</p>
+<section class="be-controls panel" aria-label="Specimen settings"><label for="be-sample">Synthetic specimen</label><select id="be-sample"><option value="standard">Standard x64 header</option><option value="permissions">Writable + executable section</option><option value="truncated">Truncated header</option></select><p id="be-status" role="status" aria-live="polite">Loading parser…</p></section>
+<div class="be-grid">
+<section class="panel be-bytes"><h2>Hex viewer</h2><p>Choose a decoded field or section to highlight its original bytes.</p><p id="be-hex-label" role="status"></p><div id="be-hex" aria-label="Hexadecimal sample bytes"></div><div class="be-actions"><button type="button" id="be-prev">Previous bytes</button><button type="button" id="be-next">Next bytes</button></div></section>
+<section class="panel"><h2>Decoded headers</h2><div id="be-fields" class="be-list"></div></section>
+<section class="panel"><h2>Section table</h2><div id="be-sections" class="be-list"></div><p>R = read, W = write, X = execute. These are declared flags, not live memory permissions.</p></section>
+<section class="panel"><h2>Import directory</h2><div id="be-imports" class="be-list"></div><p>DLL descriptors only; function-level imports are outside this release.</p><h2>Defensive observations</h2><div id="be-findings"></div></section>
+</div>
+<noscript><p>JavaScript is required to inspect the built-in specimens. The engineering report is available without JavaScript.</p></noscript>
+</main>
+<footer><div class="be-wrap be-footer"><span>© 2026 Ricardo Sims · Portfolio v2.18 · Released December 16, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+<script src="../assets/binary-explorer-model.js?v=0.1.0" defer></script>
+<script src="../assets/binary-explorer-ui.js?v=0.1.0" defer></script>
+</body></html>
