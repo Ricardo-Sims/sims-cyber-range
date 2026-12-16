@@ -106,7 +106,7 @@ Planned development:
 
 ## Engineering Milestones
 
-- [Operation Blackbox v0.1.0](tools/blackbox/README.md): December 15, 2026. AI-guided benign PE static analysis and synthetic browser simulation. Required CI and browser acceptance tracked separately.
+- [Operation Blackbox v0.1.0](tools/blackbox/README.md): December 15, 2026. AI-guided benign PE static analysis and synthetic browser simulation. [PR #21](https://github.com/Ricardo-Sims/sims-cyber-range/pull/21) merged; five pre-merge and five post-merge CI jobs passed; all seven live pages showed v2.16, desktop simulator checks passed, and maintainer reported 3/3 mobile checks passed on December 15. Scope and limitations are recorded in the project report.
 
 - [Protected release engineering — Operation Perimeter CI](tools/perimeter/README.md): December 15, 2026. PR #19 passed all five required pre-merge and five post-merge jobs; seven live pages independently returned HTTP 200 and the expected release metadata. Static validation complements, rather than replaces, live and manual testing. [PR #19](https://github.com/Ricardo-Sims/sims-cyber-range/pull/19) · [Live verification](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49602658859).
 
