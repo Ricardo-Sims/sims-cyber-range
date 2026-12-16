@@ -4,7 +4,7 @@
 
 - Maintainer-approved standalone application architecture: move the existing Operation Blackbox simulator to `blackbox/index.html` (public `/blackbox/`) with shared design, compact application navigation and a direct back link. Keep the Software directory card, existing `software.html#blackbox` fragment, model, behavior and v0.1.0 software version.
 - Preserve seven primary portfolio pages, project counts and navigation; synchronize portfolio v2.17 metadata across all eight public HTML pages. Extend Perimeter CI to recursively validate standalone pages, directory index targets, relative assets and cross-page fragments; add nested-route regression tests.
-- No new external dependencies, production security changes or Atlas implementation. [PR #23](https://github.com/Ricardo-Sims/sims-cyber-range/pull/23) merged; five pre-merge and five post-merge CI jobs passed and [Pages deployment](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49694298532) succeeded. Independent desktop browser checks confirmed v2.17 on all eight pages, the standalone launch/back links, and unchanged simulator behaviors. Owner phone acceptance remains pending.
+- No new external dependencies, production security changes or Atlas implementation. [PR #23](https://github.com/Ricardo-Sims/sims-cyber-range/pull/23) merged; five pre-merge and five post-merge CI jobs passed and [Pages deployment](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49694298532) succeeded. Independent desktop browser checks confirmed v2.17 on all eight pages, the standalone launch/back links, and unchanged simulator behaviors. Maintainer-reported phone acceptance passed (4/4) on December 15, 2026.
 
 ## v2.16 — December 15, 2026
 
