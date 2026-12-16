@@ -75,7 +75,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 | Project | Description | Version |
 |---|---|---|
 | [SCR-CRYPTO-001](SCR-CRYPTO-001/README.md) | Sims Secure Encryption Utility (SSEU) | v0.1.0 |
-| [SCR-SW-002](tools/blackbox/README.md) | Operation Blackbox — synthetic memory and detection simulator | v0.1.0 |
+| [SCR-SW-002](tools/blackbox/README.md) | Operation Blackbox — synthetic memory and detection simulator ([Launch application](https://simscyberrange.com/blackbox/)) | v0.1.0 |
 
 ### SCR-CRYPTO-001
 
@@ -103,6 +103,10 @@ Planned development:
 ## Website Validation Software
 
 - [Operation Perimeter CI v1.0.0](tools/perimeter/README.md): AI-assisted Python validator and regression tests for static website integrity and selected security patterns. Required status-check enforcement implemented and tested December 12, 2026.
+
+## Application routes
+
+The seven primary portfolio pages retain their design and navigation. Larger interactive software is launched from the Software directory into dedicated workspaces. [Operation Blackbox](https://simscyberrange.com/blackbox/) is the first standalone application; its [existing Software card link](https://simscyberrange.com/software.html#blackbox) remains valid. The simulator model and educational scope are unchanged. Nested HTML, assets and fragments are covered by Perimeter CI. Release-specific deployment and visual acceptance must be verified after merge.
 
 ## Engineering Milestones
 
@@ -218,7 +222,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.16 — December 15, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.17 — December 15, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

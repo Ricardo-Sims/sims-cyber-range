@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.17 — December 15, 2026
+
+- Maintainer-approved standalone application architecture: move the existing Operation Blackbox simulator to `blackbox/index.html` (public `/blackbox/`) with shared design, compact application navigation and a direct back link. Keep the Software directory card, existing `software.html#blackbox` fragment, model, behavior and v0.1.0 software version.
+- Preserve seven primary portfolio pages, project counts and navigation; synchronize portfolio v2.17 metadata across all eight public HTML pages. Extend Perimeter CI to recursively validate standalone pages, directory index targets, relative assets and cross-page fragments; add nested-route regression tests.
+- No new external dependencies, production security changes or Atlas implementation. Required CI, live deployment and release-specific owner acceptance tracked separately.
+
 ## v2.16 — December 15, 2026
 
 - Added SCR-SW-002 Operation Blackbox v0.1.0: Ghidra-informed synthetic memory permissions, heap lifecycle, explainable detection and chronological telemetry. Added scoped assets, model tests and evidence report.

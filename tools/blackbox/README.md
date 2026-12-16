@@ -49,3 +49,8 @@ Independent AI-assisted live desktop Chrome browser observations (1363 CSS-pixel
 Maintainer-reported mobile acceptance on December 15, 2026 (3/3): simulator fits phone screen; navigation works; controls and text are readable. This is owner-reported acceptance of Blackbox, not independently reproduced mobile-device testing of all seven pages.
 
 The public homepage and Software descriptions and counts matched the report, so this closeout is documentation-only; no public HTML, asset, project-count or v2.16 metadata change is warranted. No new lab or original research claim. Separate HTTP response-status/header checks, deployment system logs, all-page mobile and cross-browser testing, keyboard-only testing, formal accessibility conformance, and exhaustive failure-path testing were not performed in this closeout. Prior Operation Perimeter residual risks remain unchanged.
+
+
+### Standalone application workspace — portfolio v2.17
+
+The maintainer approved relocating the existing Blackbox v0.1.0 interface to [a dedicated workspace](https://simscyberrange.com/blackbox/) rather than embedding it in the Software directory. The [original project card link](https://simscyberrange.com/software.html#blackbox) remains valid and provides a launch button and report link. All model/UI JavaScript, simulation behavior and scope remain unchanged; only presentation, routing and validator coverage change. This does not constitute a new investigation or increment the software project's count or version. Live route, simulator behavior and mobile acceptance for v2.17 must be verified separately from the v2.16 record above.
