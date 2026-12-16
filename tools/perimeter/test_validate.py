@@ -13,6 +13,10 @@ class ValidatorTests(unittest.TestCase):
             cls = "id" if name == "index.html" else "eyebrow"
             labels = "".join(f'<div class="{cls}">{n} / Section</div>' for n in SECTION_NUMBERS[name])
             (self.root / name).write_text(self.source + labels, encoding="utf-8")
+        for route in APPLICATIONS[1:]:
+            nested = self.root / route
+            nested.parent.mkdir(parents=True)
+            nested.write_text('<main id="main"></main><footer>Portfolio v1.0</footer>', encoding="utf-8")
         self.app = self.root / APPLICATIONS[0]
         self.app.parent.mkdir(parents=True)
         self.app.write_text('<nav><a href="../software.html">Back</a></nav><main id="main"><section id="simulator"></section></main><footer>Portfolio v1.0</footer>', encoding="utf-8")
@@ -145,3 +149,21 @@ class BlackboxRouteIntegrationTests(unittest.TestCase):
         self.assertIn("../assets/blackbox-model.js?v=0.1.0", self.workspace.links)
         self.assertIn("../assets/blackbox-ui.js?v=0.1.0", self.workspace.links)
         self.assertFalse(any("assets/blackbox-" in link for link in self.software.links))
+
+
+class BinaryExplorerRouteIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).resolve().parents[2]
+        self.software = Page((root / "software.html").read_text(encoding="utf-8"))
+        self.workspace = Page((root / "binary-explorer" / "index.html").read_text(encoding="utf-8"))
+
+    def test_card_launch_and_back(self):
+        self.assertIn("binary-explorer", self.software.ids)
+        self.assertIn("binary-explorer/", self.software.links)
+        self.assertIn("../software.html#binary-explorer", self.workspace.links)
+
+    def test_workspace_assets_and_controls(self):
+        self.assertIn("../assets/binary-explorer-model.js?v=0.1.0", self.workspace.links)
+        self.assertIn("../assets/binary-explorer-ui.js?v=0.1.0", self.workspace.links)
+        self.assertTrue({"be-sample", "be-hex", "be-status", "be-fields", "be-sections", "be-imports", "be-findings", "be-prev", "be-next"}.issubset(self.workspace.ids))
+        self.assertFalse(any("assets/binary-explorer-" in link for link in self.software.links))

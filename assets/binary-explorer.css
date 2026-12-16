@@ -1,0 +1,19 @@
+/* Scoped application layout; existing portfolio visual identity is unchanged. */
+.be-wrap{width:min(1300px,92%);margin:auto}
+.be-app .be-nav,.be-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.be-heading{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:30px 0 8px}
+.be-heading h1{font-size:clamp(32px,5vw,54px);letter-spacing:-1px;margin:8px 0}
+.be-heading p{margin:8px 0}.be-heading .btn{flex-shrink:0}
+.be-app .be-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px;margin:16px 0}
+.be-controls select{font:inherit;max-width:100%;min-height:44px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px}
+.be-controls p{flex-basis:100%;margin:0}
+.be-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.be-grid .panel{min-width:0;padding:18px}
+.be-grid h2{font-size:20px;margin:0 0 12px}.be-grid p{font-size:14px}
+.be-list{display:grid;gap:8px}.be-row{width:100%;display:grid;grid-template-columns:1fr auto;gap:3px 12px;text-align:left;min-height:44px;padding:10px;background:var(--bg)}
+.be-row strong,.be-row span{overflow-wrap:anywhere}.be-row span{color:var(--accent);text-align:right;font-family:monospace}.be-row small{grid-column:1/-1;color:var(--muted)}
+#be-hex{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.8 monospace;white-space:pre;overflow:auto}
+#be-hex span:first-child{color:var(--muted)}#be-hex .be-selected{color:#08201a;background:var(--accent);font-weight:bold}
+.be-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.be-actions button{min-height:44px}
+.be-app select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:760px){.be-heading{display:block;padding-top:22px}.be-grid{grid-template-columns:1fr}.be-app .be-nav{gap:8px;padding:12px 0}.be-grid .panel{padding:14px}.be-footer{display:block}.be-footer a{display:block;margin-top:8px}}

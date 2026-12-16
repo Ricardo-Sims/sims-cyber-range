@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.18 — December 16, 2026
+
+- Added SCR-SW-003 Operation Binary Explorer v0.1.0, based on maintainer-approved ADR-001 option B: functional read-only parsing of inert embedded PE-shaped fixtures, byte highlighting, section flag observations and DLL descriptor parsing. No uploads or execution.
+- Added dedicated application route, Software card, current engineering highlight and registry; software project count increased from three to four. Preserved seven primary pages, laboratory and research counts, and existing Blackbox workspace. Synchronized release metadata across nine pages and extended Perimeter CI. Pre-merge, post-merge, deployment and visual acceptance evidence to be recorded separately.
+
 ## v2.17 — December 15, 2026
 
 - Maintainer-approved standalone application architecture: move the existing Operation Blackbox simulator to `blackbox/index.html` (public `/blackbox/`) with shared design, compact application navigation and a direct back link. Keep the Software directory card, existing `software.html#blackbox` fragment, model, behavior and v0.1.0 software version.

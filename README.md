@@ -76,6 +76,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 |---|---|---|
 | [SCR-CRYPTO-001](SCR-CRYPTO-001/README.md) | Sims Secure Encryption Utility (SSEU) | v0.1.0 |
 | [SCR-SW-002](tools/blackbox/README.md) | Operation Blackbox — synthetic memory and detection simulator ([Launch application](https://simscyberrange.com/blackbox/)) | v0.1.0 |
+| [SCR-SW-003](tools/binary-explorer/README.md) | Operation Binary Explorer — synthetic PE static inspection ([Launch application](https://simscyberrange.com/binary-explorer/)) | v0.1.0 |
 
 ### SCR-CRYPTO-001
 
@@ -108,7 +109,11 @@ Planned development:
 
 The seven primary portfolio pages retain their design and navigation. Larger interactive software is launched from the Software directory into dedicated workspaces. [Operation Blackbox](https://simscyberrange.com/blackbox/) is the first standalone application; its [existing Software card link](https://simscyberrange.com/software.html#blackbox) remains valid. The simulator model and educational scope are unchanged. Nested HTML, assets and fragments are covered by Perimeter CI. [PR #23](https://github.com/Ricardo-Sims/sims-cyber-range/pull/23) merged; five pre-merge and five post-merge CI jobs passed and [Pages deployment](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49694298532) succeeded. Independent desktop browser checks confirmed v2.17 on all eight pages, the standalone launch/back links, and unchanged simulator behaviors. Maintainer-reported phone acceptance passed (4/4) on December 15, 2026. See the [verification record](tools/blackbox/README.md#standalone-application-workspace--portfolio-v217).
 
+[Operation Binary Explorer](https://simscyberrange.com/binary-explorer/) is a separate standalone workspace, launched from the [Software card](https://simscyberrange.com/software.html#binary-explorer). It parses inert synthetic specimens only; publication and acceptance checks follow the protected release workflow.
+
 ## Engineering Milestones
+
+- [Operation Binary Explorer v0.1.0](tools/binary-explorer/README.md): December 16, 2026. Maintainer-approved ADR-001 option B; AI-assisted implementation of byte-derived PE header, section and DLL descriptor inspection. Release verification pending.
 
 - [Operation Blackbox v0.1.0](tools/blackbox/README.md): December 15, 2026. AI-guided benign PE static analysis and synthetic browser simulation. [PR #21](https://github.com/Ricardo-Sims/sims-cyber-range/pull/21) merged; five pre-merge and five post-merge CI jobs passed; all seven live pages showed v2.16, desktop simulator checks passed, and maintainer reported 3/3 mobile checks passed on December 15. Scope and limitations are recorded in the project report.
 
@@ -222,7 +227,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.17 — December 15, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.18 — December 16, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
