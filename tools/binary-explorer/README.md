@@ -2,7 +2,8 @@
 
 **Classification:** AI-assisted defensive software engineering; synthetic artefacts, not live malware or independently authored research.  
 **Maintainer:** Ricardo Sims  
-**Decision date:** December 16, 2026
+**Decision date:** December 16, 2026  
+**Status:** Scoped v0.1.0 release accepted December 20, 2026; broader validation and future capabilities deferred.
 
 ## ADR-001 — Functional parser (accepted)
 
@@ -34,10 +35,49 @@ python -m unittest discover -s tools/perimeter -p 'test_*.py'
 python -m unittest discover -s SCR-CRYPTO-001 -p 'test_*.py'
 ```
 
-Local model tests: 16/16; existing Blackbox 5/5; Perimeter 31/31 and zero static validator issues; integrity tests 5/5. The local headless browser could not start because its Chromium executable was missing, so this does not establish visual or interactive browser acceptance. Protected CI, deployment, desktop and maintainer phone checks remain pending until recorded separately.
+Local model tests: 16/16; existing Blackbox 5/5; Perimeter 31/31 and zero static validator issues; integrity tests 5/5. The local headless browser could not start because its Chromium executable was missing, so this does not establish visual or interactive browser acceptance. Protected CI, deployment and scoped desktop/maintainer phone acceptance were subsequently verified as recorded below.
 
 ## Publication gate
 
-Proposed portfolio v2.18: one new software project (count 3 → 4), unchanged lab and research count (5 each), seven primary pages, nine total HTML routes. Software card `software.html#binary-explorer` links to `binary-explorer/` and this report; the application returns to the card. The homepage engineering milestone and software summary reference the project. Design and Blackbox implementation remain unchanged. Required checks must pass before production merge.
+Released portfolio v2.18: one new software project (count 3 → 4), unchanged lab and research count (5 each), seven primary pages, nine total HTML routes. Software card `software.html#binary-explorer` links to `binary-explorer/` and this report; the application returns to the card. The homepage engineering milestone and software summary reference the project. Design and Blackbox implementation remain unchanged. Required checks passed before production merge; see the release closeout below.
 
 Phone acceptance after deployment: launch and return links; standard sample and field-to-hex highlight; writable/executable review flag; malformed sample rejection and recovery; readable layout/no horizontal page overflow. Record maintainer-reported results separately from automated tests.
+
+## Release closeout — December 20, 2026
+
+**Disposition:** Scoped release accepted; no application or security-configuration changes required. The December 16 release date and v2.18 portfolio / v0.1.0 software versions are unchanged.
+
+### Automated evidence (independently checked against GitHub)
+
+- [PR #25](https://github.com/Ricardo-Sims/sims-cyber-range/pull/25) merged December 16 at `d87e1e7f26ede0ecc7719e325d6a05dcede88d0d`.
+- Pre-merge: five of five required jobs passed — [Perimeter](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49814114532) and [SSEU CI](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49814114597).
+- Post-merge: five of five jobs passed — [Perimeter](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49814223670) and [SSEU CI](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49814223552).
+- [GitHub Pages workflow](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49814221526) succeeded, including build, build status and deployment jobs.
+
+### Maintainer-reported mobile acceptance (December 20, 2026)
+
+The maintainer explicitly confirmed all five checklist items passed in the assessment conversation. These are owner-reported results, not an independently reproduced mobile test or a retained screenshot set.
+
+| Check | Result |
+|---|---|
+| Application loads normally and navigation works | Pass |
+| Standard x64 specimen decodes and field selection highlights its original bytes | Pass |
+| Writable + executable synthetic specimen produces the defensive review observation | Pass |
+| Truncated synthetic specimen is rejected and selecting the standard specimen restores normal operation | Pass |
+| Layout is readable without horizontal page overflow | Pass |
+
+**Result: 5/5 owner-reported checks passed.**
+
+### Independent scoped desktop browser verification (December 20, 2026)
+
+A live Chromium browser loaded the application at its public URL and displayed portfolio v2.18. The standard specimen parsed 1,536 bytes and three sections; choosing the PE header pointer updated the selected hex range. The alternate fixture produced the expected static review flag; the truncated fixture was rejected without partial analysis; returning to the standard restored the parsed result. The application-to-Software return link and Software-to-application launch link worked, and the Software card exposed the engineering report link.
+
+This verifies selected interactive behavior on one desktop browser, not exhaustive cross-browser, accessibility or responsive visual testing. No external file, process or real malware was handled. All specimens were inert embedded teaching fixtures.
+
+### Report-to-website reconciliation
+
+Reviewed the root README registry, Software card (`software.html#binary-explorer`), standalone application, and homepage engineering milestone. Public descriptions, release date, stable identifiers and report/application links already accurately describe the read-only synthetic release. Four software projects, five laboratories, five research investigations, seven primary pages and nine HTML routes remain unchanged. The Software card and application link/version were independently observed live; homepage/counters were checked in repository source, not re-rendered in this closeout. Root registry and changelog are updated with the acceptance result. No HTML, CSS, JavaScript, asset versions, security settings or application versions changed; no portfolio version bump is necessary under the documentation-only exception in the release workflow.
+
+### Residual limitations
+
+The earlier unavailable local headless browser is historical; scoped desktop behavior is now independently observed. Broader independent cross-browser/mobile visual and accessibility regression, full PE conformance and general file analysis remain outside this release. Deferred upload and runtime capabilities are not authorized or implemented. No claims regarding real malware, production penetration testing, or comprehensive security assurance follow from this release.

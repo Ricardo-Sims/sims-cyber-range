@@ -113,7 +113,7 @@ The seven primary portfolio pages retain their design and navigation. Larger int
 
 ## Engineering Milestones
 
-- [Operation Binary Explorer v0.1.0](tools/binary-explorer/README.md): December 16, 2026. Maintainer-approved ADR-001 option B; AI-assisted implementation of byte-derived PE header, section and DLL descriptor inspection. Release verification pending.
+- [Operation Binary Explorer v0.1.0](tools/binary-explorer/README.md): December 16, 2026. Maintainer-approved ADR-001 option B; AI-assisted implementation of byte-derived PE header, section and DLL descriptor inspection. Scoped release accepted December 20, 2026: five pre-merge and five post-merge CI jobs passed, Pages deployed, selected desktop behavior verified, and maintainer-reported mobile acceptance 5/5. Broader validation remains deferred.
 
 - [Operation Blackbox v0.1.0](tools/blackbox/README.md): December 15, 2026. AI-guided benign PE static analysis and synthetic browser simulation. [PR #21](https://github.com/Ricardo-Sims/sims-cyber-range/pull/21) merged; five pre-merge and five post-merge CI jobs passed; all seven live pages showed v2.16, desktop simulator checks passed, and maintainer reported 3/3 mobile checks passed on December 15. Scope and limitations are recorded in the project report.
 
