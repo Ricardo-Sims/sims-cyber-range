@@ -3,7 +3,7 @@
 ## v2.18 — December 16, 2026
 
 - Added SCR-SW-003 Operation Binary Explorer v0.1.0, based on maintainer-approved ADR-001 option B: functional read-only parsing of inert embedded PE-shaped fixtures, byte highlighting, section flag observations and DLL descriptor parsing. No uploads or execution.
-- Added dedicated application route, Software card, current engineering highlight and registry; software project count increased from three to four. Preserved seven primary pages, laboratory and research counts, and existing Blackbox workspace. Synchronized release metadata across nine pages and extended Perimeter CI. Pre-merge, post-merge, deployment and visual acceptance evidence to be recorded separately.
+- Added dedicated application route, Software card, current engineering highlight and registry; software project count increased from three to four. Preserved seven primary pages, laboratory and research counts, and existing Blackbox workspace. Synchronized release metadata across nine pages and extended Perimeter CI. [PR #25](https://github.com/Ricardo-Sims/sims-cyber-range/pull/25) merged; five required pre-merge and five post-merge CI jobs passed and [Pages deployment](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49814221526) succeeded. On December 20, 2026, scoped live desktop interaction checks and owner-reported phone acceptance (5/5) passed. See the [release closeout](tools/binary-explorer/README.md#release-closeout--december-20-2026) for evidence and limitations. Documentation only; no portfolio or application version bump.
 
 ## v2.17 — December 15, 2026
 
