@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.19 — December 21, 2026
+
+- Added SCR-WIN-001, Operation Blackbox: Investigating Windows Network Activity, an AI-guided original defensive investigation in an owner-controlled Windows 11 VM. Documented qualified SmartScreen and diagnostic activity dispositions, Sysmon collection and evidence limitations.
+- Added an Endpoint security research section and homepage research highlight, updated the research count from five to six, registered the public report and synchronized portfolio release metadata across all nine HTML pages. Existing software simulators, navigation, assets and software versions unchanged.
+
 ## v2.18 — December 16, 2026
 
 - Added SCR-SW-003 Operation Binary Explorer v0.1.0, based on maintainer-approved ADR-001 option B: functional read-only parsing of inert embedded PE-shaped fixtures, byte highlighting, section flag observations and DLL descriptor parsing. No uploads or execution.
