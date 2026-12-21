@@ -69,6 +69,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 | Investigation | Subject | Status |
 |---|---|---|
 | [SCR-SOC-002](lab-reports/SCR-SOC-002/README.md) | Production Firewall Telemetry & Security Event Correlation | Scoped original investigation documented December 14, 2026; not a simulation |
+| [SCR-WIN-001](lab-reports/SCR-WIN-001/README.md) | Operation Blackbox — Windows endpoint network telemetry (AI-guided original lab evidence) | Scoped triage December 21, 2026; likely benign (moderate confidence); verification limitations documented |
 
 ## Software Development Registry
 
@@ -227,7 +228,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.18 — December 16, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.19 — December 21, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
