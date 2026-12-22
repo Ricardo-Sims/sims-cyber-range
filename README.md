@@ -253,3 +253,19 @@ Portfolio v2.10 merged via PR #11 on December 14, 2026. All five required pre-me
 ## Final browser acceptance — SCR-QA-005
 
 On December 15, 2026, the maintainer reported eight of eight browser acceptance checks passed on the v2.13 portfolio. Independent live transport and HTTP header observations support acceptance of the current scoped hardening work; full script enforcement and other residual risks remain documented. See [SCR-QA-005](lab-reports/SCR-QA-005/README.md) and [Operation Perimeter](lab-reports/SCR-WEB-001/README.md). This documentation-only follow-up preserves the approved portfolio design and version.
+
+## Scoped release acceptance — portfolio v2.19
+
+**Disposition:** Scoped portfolio release accepted December 21, 2026. [PR #28](https://github.com/Ricardo-Sims/sims-cyber-range/pull/28) merged at `a0f5b77e4799bea3ed1abdd6f7dc170d5cbed190`. This is release acceptance, not closure of all SCR-WIN-001 research gaps or comprehensive security assurance.
+
+| Verification | Result / evidence |
+|---|---|
+| Required PR CI | 5/5 passed: [Perimeter](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/50868132547), [SSEU matrix](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/50868133267) |
+| Post-merge CI | 5/5 passed: [Perimeter](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/50868277814), [SSEU matrix](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/50868277981) |
+| Pages deployment | [Successful](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/50868275019) |
+| Independent scoped desktop browser observations | All seven primary pages and two standalone application routes loaded with v2.19 metadata. Homepage-to-research and both Software-to-application launch/back links worked. Blackbox heap allocation updated the simulated state and event feed; Binary Explorer rendered a standard fixture (1,536 bytes, three sections) and selecting the PE header pointer highlighted its four original bytes. |
+| Maintainer-reported mobile acceptance | 5/5 grouped checks passed, based on the maintainer's overall confirmation in response to the five-item checklist: homepage version, new research entry, report opening, both applications functioning, and navigation/mobile formatting. No failures reported. |
+
+**Publication reconciliation:** The live homepage and Research page show six investigations and the existing SCR-WIN-001 endpoint research entry, with the original investigation date of December 21, 2026, AI-guided original defensive lab classification, qualified likely-benign assessment and documented limitations. The live report link resolves to the canonical [SCR-WIN-001 report](lab-reports/SCR-WIN-001/README.md), whose contents were independently read from GitHub; the maintainer reported successful opening. The Software page and application routes retain SCR-SW-002 and SCR-SW-003 at v0.1.0. No duplicate investigation or project count, status correction, version increment, HTML or asset changes are needed.
+
+**Limitations:** The mobile results are maintainer-reported rather than independently reproduced. No device/browser-version details or screenshots were supplied; independent desktop checks were scoped to visible page content, links and selected interactions rather than exhaustive visual, accessibility or cross-browser regression. The earlier research limitations, clock synchronization and historical evidence gaps remain open. The documentation-only follow-up uses the protected release process.
