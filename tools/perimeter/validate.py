@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
 PAGES = ("index.html", "research.html", "software.html", "about.html",
-         "creative.html", "cybersecurity.html", "game-development.html")
+         "creative.html", "cybersecurity.html", "game-development.html", "intelligence.html")
 APPLICATIONS = ("blackbox/index.html", "binary-explorer/index.html")
 EXCLUDED_DIRS = {".git", "__pycache__", ".venv", "venv"}
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16})")
@@ -14,13 +14,14 @@ VERSION = re.compile(r"Portfolio v(\d+\.\d+)")
 
 # Ordered category and subsection prefixes for visible section labels.
 SECTION_NUMBERS = {
-    "index.html": ("01", "02", "03", "04", "05", "06"),
+    "index.html": ("01", "02", "03", "04", "05", "06", "07"),
     "cybersecurity.html": ("01.1", "01.2", "01.3"),
     "research.html": ("02.1", "02.2", "02.3"),
     "software.html": ("03",),
     "game-development.html": ("04",),
     "creative.html": ("05",),
     "about.html": ("06.1", "06.2", "06.3", "06.4", "06.5"),
+    "intelligence.html": ("07.1", "07.2", "07.3"),
 }
 NUMBERED_LABEL = re.compile(r'<div class="(?:eyebrow|id)">\s*(\d+(?:\.\d+)?)\s*/')
 

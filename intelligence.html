@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Operation Lighthouse — source-linked defensive threat intelligence and an archive of reviewed public briefings from Sims Cyber Range.">
+<title>Intelligence | Sims Cyber Range</title>
+<link rel="stylesheet" href="assets/site.css?v=2.20">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html">SCR // CYBER RANGE</a><div class="links"><a href="index.html">HOME</a><a href="cybersecurity.html">CYBERSECURITY</a><a href="research.html">RESEARCH</a><a href="software.html">SOFTWARE</a><a href="game-development.html">GAME ENGINEERING</a><a href="creative.html">CREATIVE PROJECTS</a><a href="about.html">ABOUT &amp; EXPERIENCE</a><a href="intelligence.html" aria-current="page">INTELLIGENCE</a></div><details class="mobile-nav"><summary>EXPLORE PORTFOLIO</summary><div class="links"><a href="index.html">HOME</a><a href="cybersecurity.html">CYBERSECURITY</a><a href="research.html">RESEARCH</a><a href="software.html">SOFTWARE</a><a href="game-development.html">GAME ENGINEERING</a><a href="creative.html">CREATIVE PROJECTS</a><a href="about.html">ABOUT &amp; EXPERIENCE</a><a href="intelligence.html" aria-current="page">INTELLIGENCE</a></div></details></nav></header>
+<main class="wrap lighthouse-page" id="main">
+  <div class="page-head">
+    <div class="crumb"><a href="index.html">Home</a> / Intelligence</div>
+    <div class="eyebrow">Defensive cyber threat intelligence</div>
+    <h1>Operation Lighthouse</h1>
+    <p>Evidence-driven threat briefings for defenders. We track public advisories, vulnerability disclosures and documented malware activity, then turn verified reporting into practical defensive recommendations.</p>
+    <p class="project-date">Portfolio release · December 23, 2026</p>
+    <a class="btn" href="#briefings">Browse briefings</a>
+    <a class="btn alt" href="#methodology">Reporting methodology</a>
+  </div>
+  <section id="briefings">
+    <div class="eyebrow">07.1 / Intelligence archive</div>
+    <h2>Public briefings</h2>
+    <div class="panel lighthouse-empty" id="archive-empty">
+      <h3>No published briefings yet</h3>
+      <p>Daily Lighthouse intelligence is reviewed before release. Approved, source-linked reports will appear here in date order. Private investigations and unreviewed drafts are never published automatically.</p>
+    </div>
+    <div class="lighthouse-controls" id="archive-controls" hidden>
+      <div><label for="archive-search">Search briefings</label><input id="archive-search" type="search" placeholder="Title, date, topic or keyword"></div>
+      <div><label for="archive-category">Category</label><select id="archive-category"><option value="all">All categories</option><option value="daily">Daily briefing</option><option value="vulnerability">Vulnerability watch</option><option value="malware">Malware intelligence</option><option value="advisory">Defensive advisory</option></select></div>
+    </div>
+    <p id="archive-count" role="status" hidden></p>
+    <div class="grid lighthouse-archive" id="archive-list">
+      <!-- Maintainer-approved public article cards only. See intelligence/README.md. -->
+    </div>
+  </section>
+  <section id="coverage">
+    <div class="eyebrow">07.2 / Intelligence coverage</div>
+    <h2>What we track</h2>
+    <div class="grid">
+      <article class="panel"><h3>Daily threat briefings</h3><p>Source-linked summaries of notable developments, what matters to defenders and what remains uncertain.</p></article>
+      <article class="panel"><h3>Vulnerability watch</h3><p>Affected products and versions, exploitation evidence, vendor fixes and mitigation priorities. Severity is not the same as exposure.</p></article>
+      <article class="panel"><h3>Malware intelligence</h3><p>Documented behavior, defensive telemetry and detection opportunities, with confidence and false-positive limitations.</p></article>
+      <article class="panel"><h3>Defensive advisories</h3><p>Practical actions for security teams: validate exposure, prioritize patching, review relevant logs and confirm remediation.</p></article>
+    </div>
+  </section>
+  <section id="methodology">
+    <div class="eyebrow">07.3 / Reporting standards</div>
+    <h2>From public sources to reviewed intelligence</h2>
+    <article class="panel">
+      <ol class="lighthouse-method">
+        <li><strong>Collect:</strong> consult official advisories, vendor notices and credible corroborating research.</li>
+        <li><strong>Verify:</strong> distinguish confirmed observations from claims, inferences and unknowns; record source and retrieval dates.</li>
+        <li><strong>Assess:</strong> explain affected technology, confidence, defensive implications and gaps.</li>
+        <li><strong>Review:</strong> remove sensitive material, validate citations and obtain maintainer approval for the exact public edition.</li>
+        <li><strong>Publish:</strong> submit the approved static report through the protected website release process.</li>
+      </ol>
+      <p class="note">An independent educational intelligence publication, not a real-time threat feed or a comprehensive security assessment. Source publication dates, reported activity dates and briefing dates are distinct.</p>
+    </article>
+    <h3 class="lighthouse-source-heading">Primary source directories</h3>
+    <ul class="lighthouse-sources">
+      <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA Known Exploited Vulnerabilities Catalog</a></li>
+      <li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA Cybersecurity Advisories</a></li>
+      <li><a href="https://nvd.nist.gov/vuln/search">NIST National Vulnerability Database</a></li>
+      <li><a href="https://msrc.microsoft.com/update-guide/">Microsoft Security Update Guide</a></li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.20 · Released December 23, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+<script src="assets/lighthouse.js?v=1.0" defer></script>
+</body>
+</html>

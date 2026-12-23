@@ -18,3 +18,5 @@ jobs:
         run: node --test tools/blackbox/test_blackbox.cjs
       - name: Test Binary Explorer parser
         run: node --test tools/binary-explorer/test_binary_explorer.cjs
+      - name: Test Lighthouse public archive
+        run: node --test tools/lighthouse/test_archive.cjs
