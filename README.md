@@ -73,7 +73,12 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 ## Threat Intelligence — Operation Lighthouse
 
-[Explore the Intelligence center](https://simscyberrange.com/intelligence.html). The static public archive is reserved for separately reviewed, source-linked defensive threat intelligence: daily briefings, vulnerability watch, malware intelligence and defensive advisories. No briefing is published as part of the initial infrastructure release. Private case records, unreviewed reports and automated publication are excluded. See the [editorial and archive workflow](intelligence/README.md). Intelligence briefings are not counted as original research investigations or simulated laboratories.
+[Explore the Intelligence center](https://simscyberrange.com/intelligence.html). The static public archive is reserved for separately reviewed, source-linked defensive threat intelligence: daily briefings, vulnerability watch, malware intelligence and defensive advisories. The initial infrastructure release v2.20 contained no reports. The inaugural reviewed edition is now available. Private case records, unreviewed reports and automated publication are excluded. See the [editorial and archive workflow](intelligence/README.md). Intelligence briefings are not counted as original research investigations or simulated laboratories.
+
+| Briefing | Publication | Topic |
+|---|---|---|
+| [SCR-LH-20261223](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261223.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261223.md)) | December 23, 2026 | Identity platforms, mobile security and holiday resilience — maintainer-approved public-source daily briefing. |
+
 
 ## Software Development Registry
 
@@ -232,7 +237,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.20 — December 23, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.21 — December 23, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

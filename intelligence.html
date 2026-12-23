@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Operation Lighthouse — source-linked defensive threat intelligence and an archive of reviewed public briefings from Sims Cyber Range.">
 <title>Intelligence | Sims Cyber Range</title>
-<link rel="stylesheet" href="assets/site.css?v=2.20">
+<link rel="stylesheet" href="assets/site.css?v=2.21">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html">SCR // CYBER RANGE</a><div class="links"><a href="index.html">HOME</a><a href="cybersecurity.html">CYBERSECURITY</a><a href="research.html">RESEARCH</a><a href="software.html">SOFTWARE</a><a href="game-development.html">GAME ENGINEERING</a><a href="creative.html">CREATIVE PROJECTS</a><a href="about.html">ABOUT &amp; EXPERIENCE</a><a href="intelligence.html" aria-current="page">INTELLIGENCE</a></div><details class="mobile-nav"><summary>EXPLORE PORTFOLIO</summary><div class="links"><a href="index.html">HOME</a><a href="cybersecurity.html">CYBERSECURITY</a><a href="research.html">RESEARCH</a><a href="software.html">SOFTWARE</a><a href="game-development.html">GAME ENGINEERING</a><a href="creative.html">CREATIVE PROJECTS</a><a href="about.html">ABOUT &amp; EXPERIENCE</a><a href="intelligence.html" aria-current="page">INTELLIGENCE</a></div></details></nav></header>
@@ -22,7 +22,7 @@
   <section id="briefings">
     <div class="eyebrow">07.1 / Intelligence archive</div>
     <h2>Public briefings</h2>
-    <div class="panel lighthouse-empty" id="archive-empty">
+    <div class="panel lighthouse-empty" id="archive-empty" hidden>
       <h3>No published briefings yet</h3>
       <p>Daily Lighthouse intelligence is reviewed before release. Approved, source-linked reports will appear here in date order. Private investigations and unreviewed drafts are never published automatically.</p>
     </div>
@@ -33,6 +33,14 @@
     <p id="archive-count" role="status" hidden></p>
     <div class="grid lighthouse-archive" id="archive-list">
       <!-- Maintainer-approved public article cards only. See intelligence/README.md. -->
+      <article class="panel" data-category="daily" id="SCR-LH-20261223">
+        <div class="id">SCR-LH-20261223 / Daily briefing</div>
+        <p class="project-date">Published · December 23, 2026</p>
+        <h3>Identity platforms, mobile security and holiday resilience</h3>
+        <p>ServiceNow CVE-2026-138442 and vendor-reported limited exploitation, Apple CVE-2026-145459 and possible targeted exploitation, plus CISA holiday preparedness guidance.</p>
+        <div class="tags"><span class="tag">ServiceNow</span><span class="tag">Apple</span><span class="tag">Operational readiness</span></div>
+        <a class="report" href="intelligence/briefings/SCR-LH-20261223.html">Read briefing →</a>
+      </article>
     </div>
   </section>
   <section id="coverage">
@@ -67,7 +75,7 @@
     </ul>
   </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.20 · Released December 23, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.21 · Released December 23, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
 <script src="assets/lighthouse.js?v=1.0" defer></script>
 </body>
 </html>

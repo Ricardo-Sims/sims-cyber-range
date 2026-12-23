@@ -1,6 +1,6 @@
 # Operation Lighthouse — public intelligence archive
 
-**Scope:** Source-linked, educational defensive cyber threat intelligence. Operation Lighthouse is not a live feed, scanner, threat-blocking service or replacement for an organization's own assessment. The initial release provides an archive framework; it has no approved published briefings.
+**Scope:** Source-linked, educational defensive cyber threat intelligence. Operation Lighthouse is not a live feed, scanner, threat-blocking service or replacement for an organization's own assessment. The initial v2.20 release provided an empty archive framework; v2.21 adds the inaugural approved daily briefing, SCR-LH-20261223.
 
 ## Editorial workflow
 
@@ -8,7 +8,7 @@
 2. Write a **separate sanitized public edition**. Exclude private case records, raw evidence, personal identifiers, unpublished indicators, credentials, sensitive operational details and exploit instructions.
 3. Include a stable briefing ID (e.g. `SCR-LH-YYYYMMDD`, with a suffix for subsequent editions), title, publication date, source publication/event dates, retrieval date, category, executive summary, verified findings, affected technology, exploitation status where verified, confidence rationale, limitations, defensive actions and direct source links. Label uncertain items as unknown; distinguish source reports and analyst inference.
 4. Obtain explicit maintainer approval for the exact report and public destination. A scheduled private briefing is not authorization to publish it.
-5. Add the approved Markdown report under `intelligence/briefings/` and its matching public article in `intelligence.html`. Add newest publication first. Use a stable report ID and date; link the detailed artifact; never silently overwrite a published assessment without a revision note. Add the `hidden` attribute to the empty-state panel when publishing the inaugural report so it remains available as a template without appearing to non-JavaScript readers. Maintain the archive count via the actual cards, not a manual statistic.
+5. Add the approved canonical Markdown report under `intelligence/briefings/`, a static HTML rendering of exactly the same approved public text, and its matching public article in `intelligence.html`. Link the HTML report from the card, preserve the Markdown source in the repository, and register each HTML report in `REPORTS` in `tools/perimeter/validate.py`. The report gets a direct back link to the archive and synchronized portfolio release footer. Add newest publication first. Use a stable report ID and date; link the detailed artifact; never silently overwrite a published assessment without a revision note. Add the `hidden` attribute to the empty-state panel when publishing the inaugural report so it remains available as a template without appearing to non-JavaScript readers. Maintain the archive count via the actual cards, not a manual statistic.
 6. Use the protected portfolio release workflow: version/date metadata, README and changelog, source/link and privacy checks, Perimeter tests, five required CI jobs, merge only after approval, deployment and mobile verification. No purported automation, private-to-public sync or draft export is permitted.
 
 ## Archive card format
@@ -21,7 +21,7 @@ The following is a markup template, not an actual briefing. Populate only after 
   <p class="project-date">Published · YYYY-MM-DD</p>
   <h3>Reviewed report title</h3>
   <p>Sanitized summary, with any material uncertainty preserved.</p>
-  <a class="report" href="intelligence/briefings/SCR-LH-YYYYMMDD.md">Read briefing</a>
+  <a class="report" href="intelligence/briefings/SCR-LH-YYYYMMDD.html">Read briefing</a>
 </article>
 ```
 

@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from validate import validate, Page, PAGES, APPLICATIONS, SECTION_NUMBERS
+from validate import validate, Page, PAGES, APPLICATIONS, REPORTS, SECTION_NUMBERS
 
 class ValidatorTests(unittest.TestCase):
     def setUp(self):
@@ -17,6 +17,11 @@ class ValidatorTests(unittest.TestCase):
             nested = self.root / route
             nested.parent.mkdir(parents=True)
             nested.write_text('<main id="main"></main><footer>Portfolio v1.0</footer>', encoding="utf-8")
+        for route in REPORTS:
+            nested = self.root / route
+            nested.parent.mkdir(parents=True, exist_ok=True)
+            nested.write_text('<main id="main"></main><footer>Portfolio v1.0</footer>', encoding="utf-8")
+            nested.with_suffix(".md").write_text("# Synthetic report", encoding="utf-8")
         self.app = self.root / APPLICATIONS[0]
         self.app.parent.mkdir(parents=True)
         self.app.write_text('<nav><a href="../software.html">Back</a></nav><main id="main"><section id="simulator"></section></main><footer>Portfolio v1.0</footer>', encoding="utf-8")
@@ -25,6 +30,14 @@ class ValidatorTests(unittest.TestCase):
         path.write_text(path.read_text(encoding="utf-8") + extra, encoding="utf-8")
     def test_valid(self):
         self.assertEqual(validate(self.root), [])
+    def test_missing_report(self):
+        (self.root / REPORTS[0]).unlink()
+        self.assertIn(f"missing report page: {REPORTS[0]}", validate(self.root))
+
+    def test_missing_canonical_report(self):
+        (self.root / REPORTS[0]).with_suffix(".md").unlink()
+        self.assertIn(f"{REPORTS[0]}: missing canonical Markdown report", validate(self.root))
+
     def test_missing_page(self):
         (self.root / "about.html").unlink()
         self.assertTrue(any("missing primary" in e for e in validate(self.root)))
@@ -187,3 +200,22 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
                          "archive-controls", "archive-count", "briefings", "methodology"}.issubset(self.lighthouse.ids))
         self.assertIn("assets/lighthouse.js?v=1.0", self.lighthouse.links)
         self.assertNotIn("assets/lighthouse.js?v=1.0", self.home.links)
+
+
+class LighthouseBriefingIntegrationTests(unittest.TestCase):
+    def test_report_route_and_canonical_artifact(self):
+        root = Path(__file__).resolve().parents[2]
+        archive = Page((root / "intelligence.html").read_text(encoding="utf-8"))
+        for route in REPORTS:
+            detail = Page((root / route).read_text(encoding="utf-8"))
+            self.assertIn(route, archive.links)
+            self.assertIn("../../intelligence.html#briefings", detail.links)
+            self.assertTrue((root / route).with_suffix(".md").is_file())
+            self.assertIn("main", detail.ids)
+
+    def test_inaugural_archive_card_is_disclosed(self):
+        root = Path(__file__).resolve().parents[2]
+        source = (root / "intelligence.html").read_text(encoding="utf-8")
+        self.assertIn('id="archive-empty" hidden', source)
+        self.assertIn('data-category="daily" id="SCR-LH-20261223"', source)
+        self.assertIn('Read briefing', source)
