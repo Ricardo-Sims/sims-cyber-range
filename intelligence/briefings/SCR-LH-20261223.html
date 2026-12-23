@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20261223 — Operation Lighthouse daily defensive threat intelligence briefing for December 23, 2026.">
+<title>SCR-LH-20261223 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.21">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20261223</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse--daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="identity-platforms-mobile-security-and-holiday-resilience">Identity platforms, mobile security and holiday resilience</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20261223</li>
+<li><strong>Edition date:</strong> December 23, 2026</li>
+<li><strong>Publication date:</strong> December 23, 2026</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Scope:</strong> Selected public defensive cybersecurity developments; sources reviewed December 23, 2026 (UTC).</li>
+<li><strong>Disposition:</strong> Maintainer-approved public edition. No private investigations or organizational exposure assessments are included.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p>Prioritize verification of ServiceNow patch status and review of any vendor notifications. Apple has released an update for supported iPhones and iPads following a report of possible targeted exploitation. Ahead of holiday staffing changes, verify that security escalation and recovery arrangements work without dependence on affected systems. These findings reflect distinct situations: vendor-confirmed limited exploitation, suspected targeted exploitation, and preparedness guidance—not three confirmed incidents.</p>
+<h2 id="1-servicenow-ai-platform--confirmed-limited-exploitation">1. ServiceNow AI Platform — confirmed limited exploitation</h2>
+<p><strong>Identifier:</strong> CVE-2026-138442 | <strong>Defensive priority:</strong> Urgent for affected deployments | <strong>Confidence:</strong> High in the vendor's documented disclosure; organization-specific exposure unknown.</p>
+<p>ServiceNow's CVE Numbering Authority (CNA) record describes a sandbox escape in its AI Platform that could allow unauthorized code execution. The vendor says it identified limited exploitation before deploying remediation, updated its hosted instances, supplied fixes to partners and self-hosted customers, and notified customers identified as affected. The CVE record was published December 17, 2026, and last updated December 23, 2026. [E001]</p>
+<ul>
+<li><strong>Severity:</strong> Vendor CVSS 4.0 base score 9.3 (critical); vector recorded in the published CVE record. This is technical severity, not proof of individual organizational risk.</li>
+<li><strong>Affected releases:</strong> The vendor record identifies earlier releases across the Yokohama, Zurich, Australia and Brazil families. Its patch thresholds include Yokohama Patch 13 Hot Fix 5a, Zurich Patch 10 Hot Fix 4b, Australia Patch 5 and Brazil Patch 1, alongside additional branch-specific thresholds. Match the exact release and hotfix to the advisory; these examples are not a universal minimum or complete upgrade matrix.</li>
+<li><strong>Exploitation status:</strong> Vendor-confirmed limited exploitation. CISA's enrichment in the published CVE record records KEV addition on December 22; the Canadian Centre for Cyber Security separately reports that catalog addition in its December 22 update. The live CISA catalog itself was not directly retrievable. [E001, E002]</li>
+</ul>
+<p><strong>Recommended defensive action</strong></p>
+<ol type="1">
+<li>Check authorized ServiceNow inventory, including precise patch/hotfix levels and hosting responsibility. Consult the vendor's latest release-specific remediation instructions rather than assuming a major release is sufficient.</li>
+<li>Apply the appropriate vendor update or obtain written confirmation that the hosted instance has been remediated.</li>
+<li>Review customer notifications and available administrative, authentication, script-execution and data-access audit records for activity inconsistent with normal operations. Treat anomalies as triage leads, not proof that this specific vulnerability was exploited.</li>
+<li>If compromise is indicated, initiate the organization's incident-response process and coordinate with ServiceNow. Verify installed release and preserve relevant logs. Patching alone is not evidence that any pre-remediation compromise was resolved.</li>
+</ol>
+<h2 id="2-apple-ios-and-ipados--possible-targeted-exploitation">2. Apple iOS and iPadOS — possible targeted exploitation</h2>
+<p><strong>Identifier:</strong> CVE-2026-145459 | <strong>Defensive priority:</strong> Prompt update for supported devices | <strong>Confidence:</strong> High in the patch advisory; exploitation details remain qualified.</p>
+<p>Apple released iOS 27.3.1 and iPadOS 27.3.1 on December 21, 2026. Its MobileBackup advisory describes a code-execution issue and says it received a report of possible exploitation against specifically targeted individuals on iOS versions before 27.3. That wording does not establish widespread exploitation or that all older devices were targeted. The published CNA record corroborates the identifier and fixed release. [E003, E004]</p>
+<ul>
+<li><strong>Affected technology:</strong> Apple lists iPhone 11 and later and eligible iPad models for the 27.3.1 update. The fix is documented for the applicable iOS and iPadOS 27.3.1 branches; users of older devices should consult Apple's product-specific update guidance.</li>
+<li><strong>Severity:</strong> No vendor CVSS score was available in the retrieved Apple materials.</li>
+<li><strong>KEV status:</strong> Unknown at retrieval; the live CISA catalog was inaccessible and no positive official KEV record for this identifier was independently verified.</li>
+</ul>
+<p><strong>Recommended defensive action</strong></p>
+<ol type="1">
+<li>Install the latest appropriate Apple security update through device settings or managed update controls.</li>
+<li>For managed fleets, confirm the resulting installed version and any devices awaiting deployment.</li>
+<li>Escalate credible targeted-compromise concerns through an established incident-response channel; avoid inferring infection solely from an older version or a device symptom.</li>
+</ol>
+<h2 id="3-holiday-operational-readiness--defensive-advisory">3. Holiday operational readiness — defensive advisory</h2>
+<p><strong>Source:</strong> CISA Emergency Services Sector Holiday 2026 Bulletin | <strong>Defensive priority:</strong> Before reduced holiday coverage | <strong>Confidence:</strong> High in the published guidance; no new incident asserted.</p>
+<p>CISA's December 2026 bulletin emphasizes continuity for emergency services when systems or communications become unavailable. Its recommendations include identifying essential systems, maintaining recoverable backups, preparing manual procedures, establishing response contacts and exercising contingencies. [E005]</p>
+<p>For security teams:</p>
+<ul>
+<li>Verify who owns alert triage and how urgent incidents will be escalated outside business hours.</li>
+<li>Confirm that crucial recovery data and emergency contacts remain accessible if production systems become unavailable.</li>
+<li>Review recovery priorities, restore-test evidence and alternative communications.</li>
+<li>Document any unresolved coverage or recovery gaps and assign an owner.</li>
+</ul>
+<h2 id="soc-action-summary">SOC action summary</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Priority</th>
+<th>Action</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 — If applicable</td>
+<td>Confirm ServiceNow release-specific remediation and review vendor notifications.</td>
+<td>Record actual patch/hotfix, hosting status and review disposition.</td>
+</tr>
+<tr class="even">
+<td>2 — If applicable</td>
+<td>Bring supported Apple devices to the latest applicable security release.</td>
+<td>Verify deployed versions through device or MDM inventory.</td>
+</tr>
+<tr class="odd">
+<td>3 — Before reduced coverage</td>
+<td>Review incident escalation and tested recovery arrangements.</td>
+<td>Confirm on-call coverage, recovery evidence and offline contacts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="timeline">Timeline</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Documented development</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>December 17</td>
+<td>ServiceNow CNA record published. [E001]</td>
+</tr>
+<tr class="even">
+<td>December 18</td>
+<td>Canadian Cyber Centre published its ServiceNow advisory. [E002]</td>
+</tr>
+<tr class="odd">
+<td>December 21</td>
+<td>Apple security update and its CNA record published. [E003, E004]</td>
+</tr>
+<tr class="even">
+<td>December 22</td>
+<td>CISA enrichment records ServiceNow KEV addition; Canadian advisory updated. [E001, E002]</td>
+</tr>
+<tr class="odd">
+<td>December 23</td>
+<td>ServiceNow CVE record updated; Lighthouse source review conducted. [E001]</td>
+</tr>
+</tbody>
+</table>
+<p>CISA's holiday bulletin identifies its publication month as December 2026; the exact issue date is not asserted here. Exploitation event dates are distinct from disclosure and catalog dates.</p>
+<h2 id="source-ledger">Source ledger</h2>
+<p>All sources reviewed December 23, 2026 (UTC); factual statements are paraphrased. The assessment and defensive action priorities are Lighthouse analysis, not vendor claims.</p>
+<ul>
+<li><strong>E001 — ServiceNow CNA CVE record with CISA ADP enrichment:</strong> <a href="https://cveawg.mitre.org/api/cve/CVE-2026-138442">CVE-2026-138442 record (official CVE Program API)</a>. Published Dec 17, record updated Dec 23; retrieved matching published record, including CNA severity, remediation statement and CISA's enrichment. <a href="https://support.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB3241765">Vendor advisory KB3241765</a> is linked by the record but displayed a loading screen in our retrieval.</li>
+<li><strong>E002 — Canadian Centre for Cyber Security:</strong> <a href="https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285">AV26-1285, Update 1</a>. Published Dec 18, updated Dec 22; retrieved full advisory, including patch-family details and KEV announcement.</li>
+<li><strong>E003 — Apple Product Security:</strong> <a href="https://support.apple.com/en-us/150281">Security content of iOS 27.3.1 and iPadOS 27.3.1</a>. Published Dec 21; retrieved full notice and MobileBackup section.</li>
+<li><strong>E004 — Apple CNA:</strong> <a href="https://www.cve.org/CVERecord?id=CVE-2026-145459">CVE-2026-145459</a>. Published and updated Dec 21 in the matching indexed official record. The interactive page required JavaScript and the alternate API was unavailable; Apple’s directly retrieved advisory is the primary evidence.</li>
+<li><strong>E005 — CISA:</strong> <a href="https://content.govdelivery.com/attachments/USDHSCISA/2026/12/08/file_attachments/3886467/ESS%20Holiday%20Bulletin%202026.pdf">Emergency Services Sector Holiday 2026 Bulletin</a>. Retrieved the December 2026 bulletin, including operational readiness and ransomware preparedness guidance.</li>
+</ul>
+<h2 id="limitations-and-methodology">Limitations and methodology</h2>
+<p>The briefing is a selective public-source review, not real-time monitoring or an exhaustive list of vulnerabilities. Direct NVD and CISA KEV catalog retrievals were unavailable; the ServiceNow KEV addition is supported by CISA enrichment in the CVE record and Canada's advisory, while the Apple KEV status remains unknown. No hands-on testing, identification of vulnerable organizations, private customer data, incident attribution or organization-specific exposure was assessed. No exploit code or private indicators are included.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20261223.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.21 · Released December 23, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>

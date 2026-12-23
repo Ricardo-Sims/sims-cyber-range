@@ -83,3 +83,23 @@ nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:ce
 .lighthouse-sources li+li{margin-top:8px}
 .lighthouse-source-heading{margin-top:24px}
 @media(max-width:760px){.lighthouse-controls{grid-template-columns:1fr}.lighthouse-page section{padding:18px 0}}
+
+/* v2.21: readable public intelligence reports; scoped to briefing pages. */
+.lighthouse-report{max-width:950px;padding-top:24px}
+.lighthouse-report .crumb{margin-bottom:16px}
+.lighthouse-document{padding:clamp(18px,4vw,42px)}
+.lighthouse-document h1{font-size:clamp(30px,4.5vw,46px);letter-spacing:-.8px;line-height:1.15;margin:0 0 14px}
+.lighthouse-document h2{font-size:clamp(22px,3vw,28px);line-height:1.25;margin:32px 0 12px}
+.lighthouse-document h1+h2{font-size:clamp(19px,2.5vw,24px);color:var(--muted);margin:0 0 22px}
+.lighthouse-document h3{margin:22px 0 10px}
+.lighthouse-document p,.lighthouse-document li{color:var(--muted)}
+.lighthouse-document strong{color:var(--text)}
+.lighthouse-document ul,.lighthouse-document ol{padding-left:22px}
+.lighthouse-document li+li{margin-top:8px}
+.lighthouse-document table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0 24px;table-layout:fixed}
+.lighthouse-document th,.lighthouse-document td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:10px;overflow-wrap:anywhere}
+.lighthouse-document th{background:var(--bg)}
+.lighthouse-document td{color:var(--muted)}
+.lighthouse-document hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.lighthouse-canonical{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:760px){.lighthouse-report{padding-top:16px}.lighthouse-document{padding:18px}.lighthouse-document table{display:block;overflow-x:auto;table-layout:auto}.lighthouse-document th,.lighthouse-document td{min-width:105px;padding:8px}.lighthouse-document h2{margin-top:26px}}

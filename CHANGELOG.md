@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.21 — December 23, 2026
+
+- Published the inaugural maintainer-approved Lighthouse daily briefing, SCR-LH-20261223, as canonical Markdown and a responsive standalone HTML report. Added the dated Intelligence archive card, activated local archive controls, and updated the homepage highlight. No private casebook or unapproved report included.
+- Synchronized release metadata across 11 HTML pages and updated Perimeter to register public briefing routes. Existing project counts, primary navigation and software versions are unchanged.
+
 ## v2.20 — December 23, 2026
 
 - Added the Operation Lighthouse Intelligence center as the eighth primary page, with a reviewed-publication archive, defensive coverage, source directories and reporting methodology. The archive starts empty; no private records or unapproved reports are included.

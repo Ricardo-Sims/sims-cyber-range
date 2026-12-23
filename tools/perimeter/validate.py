@@ -8,6 +8,7 @@ from urllib.parse import urlsplit, unquote
 PAGES = ("index.html", "research.html", "software.html", "about.html",
          "creative.html", "cybersecurity.html", "game-development.html", "intelligence.html")
 APPLICATIONS = ("blackbox/index.html", "binary-explorer/index.html")
+REPORTS = ("intelligence/briefings/SCR-LH-20261223.html",)
 EXCLUDED_DIRS = {".git", "__pycache__", ".venv", "venv"}
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16})")
 VERSION = re.compile(r"Portfolio v(\d+\.\d+)")
@@ -66,7 +67,7 @@ def validate(root):
             continue
         src = path.read_text(encoding="utf-8")
         page = parsed[name] = Page(src)
-        if name not in PAGES and name not in APPLICATIONS:
+        if name not in PAGES and name not in APPLICATIONS and name not in REPORTS:
             issues.append(f"{name}: unregistered public page")
         expected = SECTION_NUMBERS.get(name)
         if expected is not None and tuple(NUMBERED_LABEL.findall(src)) != expected:
@@ -83,6 +84,11 @@ def validate(root):
     for name in APPLICATIONS:
         if name not in parsed:
             issues.append(f"missing application page: {name}")
+    for name in REPORTS:
+        if name not in parsed:
+            issues.append(f"missing report page: {name}")
+        if not (root / name).with_suffix(".md").is_file():
+            issues.append(f"{name}: missing canonical Markdown report")
     if len(versions) != 1:
         issues.append("inconsistent release versions")
     if len({tuple(parsed[name].nav) for name in PAGES if name in parsed}) != 1:
