@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.20 — December 23, 2026
+
+- Added the Operation Lighthouse Intelligence center as the eighth primary page, with a reviewed-publication archive, defensive coverage, source directories and reporting methodology. The archive starts empty; no private records or unapproved reports are included.
+- Added shared desktop and mobile navigation, homepage directory entry and highlight, synchronized release metadata across ten HTML pages and updated Perimeter validation and archive regression tests. Existing projects, counts, report dates and application versions are unchanged.
+
 ## v2.19 — December 21, 2026
 
 - Added SCR-WIN-001, Operation Blackbox: Investigating Windows Network Activity, an AI-guided original defensive investigation in an owner-controlled Windows 11 VM. Documented qualified SmartScreen and diagnostic activity dispositions, Sysmon collection and evidence limitations.

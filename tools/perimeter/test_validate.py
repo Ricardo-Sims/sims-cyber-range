@@ -167,3 +167,23 @@ class BinaryExplorerRouteIntegrationTests(unittest.TestCase):
         self.assertIn("../assets/binary-explorer-ui.js?v=0.1.0", self.workspace.links)
         self.assertTrue({"be-sample", "be-hex", "be-status", "be-fields", "be-sections", "be-imports", "be-findings", "be-prev", "be-next"}.issubset(self.workspace.ids))
         self.assertFalse(any("assets/binary-explorer-" in link for link in self.software.links))
+
+
+class LighthouseRouteIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[2]
+        self.home = Page((self.root / "index.html").read_text(encoding="utf-8"))
+        self.lighthouse = Page((self.root / "intelligence.html").read_text(encoding="utf-8"))
+
+    def test_primary_navigation_and_home_entry(self):
+        self.assertIn("intelligence.html", PAGES)
+        for name in PAGES:
+            page = Page((self.root / name).read_text(encoding="utf-8"))
+            self.assertEqual(page.nav.count("intelligence.html"), 2, name)
+        self.assertGreaterEqual(self.home.links.count("intelligence.html"), 4)
+
+    def test_archive_controls_and_scoped_script(self):
+        self.assertTrue({"archive-list", "archive-search", "archive-category", "archive-empty",
+                         "archive-controls", "archive-count", "briefings", "methodology"}.issubset(self.lighthouse.ids))
+        self.assertIn("assets/lighthouse.js?v=1.0", self.lighthouse.links)
+        self.assertNotIn("assets/lighthouse.js?v=1.0", self.home.links)

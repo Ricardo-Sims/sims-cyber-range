@@ -63,3 +63,23 @@ nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:ce
 .about-ethics h3{font-size:16px;margin:8px 0 4px}
 .about-ethics p{font-size:13px;margin:0 0 8px}
 @media(max-width:760px){.about-page section{padding:16px 0}.about-profile{grid-template-columns:minmax(0,1fr);gap:18px}.about-focus{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.about-actions .btn,.about-experience .btn{width:100%;text-align:center}.about-page .panel{padding:18px}.about-page .tags{margin:14px 0}.about-page section>h2{font-size:24px}}
+
+/* v2.20: eight-page navigation and scoped Lighthouse archive. */
+@media(max-width:1250px){header:has(nav[aria-label="Main navigation"]){position:static}nav.wrap[aria-label="Main navigation"]{display:block;padding:14px 0}nav[aria-label="Main navigation"]>.links{display:none}nav[aria-label="Main navigation"] .mobile-nav{display:block;margin-top:10px}nav[aria-label="Main navigation"] .mobile-nav summary{cursor:pointer;color:var(--accent);font-size:12px;letter-spacing:.05em;font-weight:700}nav[aria-label="Main navigation"] .mobile-nav .links{display:flex;align-items:flex-start;flex-direction:column;gap:6px;padding:12px 0}}
+.lighthouse-page .page-head{padding-bottom:28px}
+.lighthouse-page .page-head .eyebrow{margin-top:16px}
+.lighthouse-page section{padding:25px 0}
+.lighthouse-page .panel h3{margin-top:0}
+.lighthouse-empty{border-left:3px solid var(--accent)}
+.lighthouse-empty p{margin-bottom:0}
+.lighthouse-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
+.lighthouse-controls label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.lighthouse-controls input,.lighthouse-controls select{width:100%;min-width:0;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:10px}
+.lighthouse-controls input:focus-visible,.lighthouse-controls select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lighthouse-method{padding-left:24px;margin:0 0 18px;color:var(--muted)}
+.lighthouse-method li+li{margin-top:8px}
+.lighthouse-method strong{color:var(--text)}
+.lighthouse-sources{padding-left:24px;overflow-wrap:anywhere}
+.lighthouse-sources li+li{margin-top:8px}
+.lighthouse-source-heading{margin-top:24px}
+@media(max-width:760px){.lighthouse-controls{grid-template-columns:1fr}.lighthouse-page section{padding:18px 0}}

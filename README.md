@@ -71,6 +71,10 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 | [SCR-SOC-002](lab-reports/SCR-SOC-002/README.md) | Production Firewall Telemetry & Security Event Correlation | Scoped original investigation documented December 14, 2026; not a simulation |
 | [SCR-WIN-001](lab-reports/SCR-WIN-001/README.md) | Operation Blackbox — Windows endpoint network telemetry (AI-guided original lab evidence) | Scoped triage December 21, 2026; likely benign (moderate confidence); verification limitations documented |
 
+## Threat Intelligence — Operation Lighthouse
+
+[Explore the Intelligence center](https://simscyberrange.com/intelligence.html). The static public archive is reserved for separately reviewed, source-linked defensive threat intelligence: daily briefings, vulnerability watch, malware intelligence and defensive advisories. No briefing is published as part of the initial infrastructure release. Private case records, unreviewed reports and automated publication are excluded. See the [editorial and archive workflow](intelligence/README.md). Intelligence briefings are not counted as original research investigations or simulated laboratories.
+
 ## Software Development Registry
 
 | Project | Description | Version |
@@ -108,7 +112,7 @@ Planned development:
 
 ## Application routes
 
-The seven primary portfolio pages retain their design and navigation. Larger interactive software is launched from the Software directory into dedicated workspaces. [Operation Blackbox](https://simscyberrange.com/blackbox/) is the first standalone application; its [existing Software card link](https://simscyberrange.com/software.html#blackbox) remains valid. The simulator model and educational scope are unchanged. Nested HTML, assets and fragments are covered by Perimeter CI. [PR #23](https://github.com/Ricardo-Sims/sims-cyber-range/pull/23) merged; five pre-merge and five post-merge CI jobs passed and [Pages deployment](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49694298532) succeeded. Independent desktop browser checks confirmed v2.17 on all eight pages, the standalone launch/back links, and unchanged simulator behaviors. Maintainer-reported phone acceptance passed (4/4) on December 15, 2026. See the [verification record](tools/blackbox/README.md#standalone-application-workspace--portfolio-v217).
+The eight primary portfolio pages retain their design and shared navigation, including Operation Lighthouse. Larger interactive software is launched from the Software directory into dedicated workspaces. [Operation Blackbox](https://simscyberrange.com/blackbox/) is the first standalone application; its [existing Software card link](https://simscyberrange.com/software.html#blackbox) remains valid. The simulator model and educational scope are unchanged. Nested HTML, assets and fragments are covered by Perimeter CI. [PR #23](https://github.com/Ricardo-Sims/sims-cyber-range/pull/23) merged; five pre-merge and five post-merge CI jobs passed and [Pages deployment](https://github.com/Ricardo-Sims/sims-cyber-range/actions/runs/49694298532) succeeded. Independent desktop browser checks confirmed v2.17 on all eight pages, the standalone launch/back links, and unchanged simulator behaviors. Maintainer-reported phone acceptance passed (4/4) on December 15, 2026. See the [verification record](tools/blackbox/README.md#standalone-application-workspace--portfolio-v217).
 
 [Operation Binary Explorer](https://simscyberrange.com/binary-explorer/) is a separate standalone workspace, launched from the [Software card](https://simscyberrange.com/software.html#binary-explorer). It parses inert synthetic specimens only; publication and acceptance checks follow the protected release workflow.
 
@@ -228,7 +232,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.19 — December 21, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.20 — December 23, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
