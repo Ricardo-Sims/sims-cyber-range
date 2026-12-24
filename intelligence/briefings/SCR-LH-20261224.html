@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20261224 — Operation Lighthouse daily defensive threat intelligence briefing for December 24, 2026.">
+<title>SCR-LH-20261224 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.21">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20261224</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse--daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="known-exploited-vulnerabilities-and-windows-backdoor-detection">Known exploited vulnerabilities and Windows backdoor detection</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20261224</li>
+<li><strong>Edition date:</strong> December 24, 2026</li>
+<li><strong>Publication date:</strong> December 24, 2026</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Scope:</strong> Selected public defensive cybersecurity developments, with sources reviewed December 24, 2026 (UTC).</li>
+<li><strong>Disposition:</strong> Maintainer-approved public edition. No private investigations or organizational exposure assessments are included.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p><strong>Elevated defensive priority.</strong> Four new CISA Known Exploited Vulnerabilities (KEV) additions on December 23 and one notable Windows malware advisory warrant attention. Prioritize patch verification and investigation of previously exposed systems.</p>
+<h2 id="1-vulnerability-intelligence">1. Vulnerability intelligence</h2>
+<h3 id="quantum-catdv-server">Quantum CatDV Server</h3>
+<p><strong>High priority — CVE-2026-156441 and CVE-2026-156442.</strong></p>
+<ul>
+<li><strong>Development:</strong> Both were added to CISA's KEV catalog on December 23, 2026. The CVE records were published December 21 and revised December 24.</li>
+<li><strong>Impact:</strong> Unauthorized administrative access and database security compromise.</li>
+<li><strong>Verified fix:</strong> CatDV Server 10.8.1 or later; the vendor documents the fix released December 4.</li>
+<li><strong>Confidence:</strong> High — vendor-confirmed exploitation and CISA corroboration.</li>
+<li><strong>Defensive action:</strong> Upgrade affected installations, audit administrative accounts and review historical server logs.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/kev-data">CISA KEV catalog official data mirror</a> (catalog version 2026.12.23, issued December 23); <a href="https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability">Quantum security advisory</a> (fix date December 4; the advisory's precise publication date was not established); official CVE records <a href="https://cveawg.mitre.org/api/cve/CVE-2026-156441">CVE-2026-156441</a> and <a href="https://cveawg.mitre.org/api/cve/CVE-2026-156442">CVE-2026-156442</a>.</p>
+<h3 id="movable-type">Movable Type</h3>
+<p><strong>High priority — CVE-2026-125615 and CVE-2026-144980.</strong></p>
+<ul>
+<li><strong>Development:</strong> Both were added to KEV on December 23, 2026; the latest vendor security release is dated December 22.</li>
+<li><strong>Impact:</strong> Operating system command execution and unauthorized information disclosure.</li>
+<li><strong>Verified fixes:</strong> Versions 9.3.3, 9.0.13 and 8.8.9 for the applicable supported release branches.</li>
+<li><strong>Confidence:</strong> High — CISA and vendor documentation agree.</li>
+<li><strong>Defensive action:</strong> Update affected installations and investigate suspicious web-server activity.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/kev-data">CISA KEV catalog official data mirror</a> (December 23); <a href="https://movabletype.org/news/2026/12/mt-933-released.html">Six Apart security release</a> (December 22); <a href="https://www.jpcert.or.jp/english/at/2026/at260036.html">JPCERT/CC advisory</a> (December 1, updated December 10); <a href="https://movabletype.org/news/2026/12/mt-932-released.html">earlier Six Apart security release</a> (December 1).</p>
+<h2 id="2-malware-intelligence">2. Malware intelligence</h2>
+<h3 id="deskrat-like-windows-backdoor">DeskRAT-like Windows backdoor</h3>
+<p>Bangladesh's national CIRT published an advisory on December 23, 2026 describing newer malware variants capable of remote access and document collection.</p>
+<ul>
+<li><strong>Confirmed:</strong> The advisory documents suspicious Windows shortcut files and abuse of legitimate Windows utilities.</li>
+<li><strong>Confidence:</strong> High for documented malware behavior; successful infections in the context examined by the advisory remain unconfirmed.</li>
+<li><strong>Defensive action:</strong> Review endpoint telemetry for unusual <code>mshta.exe</code> activity, unexpected process relationships and abnormal outbound connections. Treat individual signals as triage leads rather than proof of compromise.</li>
+<li><strong>ATT&amp;CK:</strong> <a href="https://attack.mitre.org/techniques/T1218/005/">T1218.005 — Mshta</a>.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.cirt.gov.bd/advisories/targeted-campaign-using-govt-lures-bd">BGD e-GOV CIRT malware advisory</a> (December 23, 2026).</p>
+<h2 id="3-ransomware-watch">3. Ransomware watch</h2>
+<p>No significant new ransomware-specific development was independently verified in the primary sources reviewed for this briefing. This is not a claim that no new ransomware activity occurred.</p>
+<p><strong>Standing defensive recommendation:</strong> Maintain isolated backups and monitor for abnormal bulk file modifications.</p>
+<h2 id="analyst-learning-takeaway">Analyst learning takeaway</h2>
+<p><strong>Patching is not the same as incident remediation.</strong> A security update closes a vulnerability, but it does not necessarily remove an attacker who previously compromised the system.</p>
+<ol type="1">
+<li>Identify exposure.</li>
+<li>Contain and investigate.</li>
+<li>Remediate and patch.</li>
+<li>Verify system integrity.</li>
+</ol>
+<h2 id="limitations-and-methodology">Limitations and methodology</h2>
+<p>CISA's official data mirror, vendor advisories and national CERT research were inspected on December 24, 2026. The canonical CISA catalog page and some NVD and CVE record pages were inaccessible; the official CISA data mirror and accessible primary advisories supported the findings. The date of a catalog addition is distinct from the date of disclosure or exploitation. Publication dates do not necessarily establish exact event times.</p>
+<p>Research was passive; no external systems were tested, and no persistent database was used. This selective public-source briefing is educational, not an exhaustive threat feed or an organization-specific security assessment.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20261224.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.22 · Released December 24, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>

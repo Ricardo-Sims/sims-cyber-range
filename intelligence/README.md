@@ -1,6 +1,6 @@
 # Operation Lighthouse — public intelligence archive
 
-**Scope:** Source-linked, educational defensive cyber threat intelligence. Operation Lighthouse is not a live feed, scanner, threat-blocking service or replacement for an organization's own assessment. The initial v2.20 release provided an empty archive framework; v2.21 adds the inaugural approved daily briefing, SCR-LH-20261223.
+**Scope:** Source-linked, educational defensive cyber threat intelligence. Operation Lighthouse is not a live feed, scanner, threat-blocking service or replacement for an organization's own assessment. The initial v2.20 release provided an empty archive framework; v2.21 added the inaugural approved daily briefing, SCR-LH-20261223; v2.22 adds SCR-LH-20261224.
 
 ## Editorial workflow
 

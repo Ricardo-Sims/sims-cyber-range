@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.22 — December 24, 2026
+
+- Published the maintainer-approved Lighthouse daily briefing, SCR-LH-20261224, as canonical Markdown and matching responsive HTML. Added the newest-first Intelligence archive card and homepage highlight; preserved the December 23 edition and all source limitations.
+- Synchronized 12 HTML pages and registered the new report route. Project counts, design, navigation, assets and software versions remain unchanged. No private casebook or unapproved material is included.
+
 ## v2.21 — December 23, 2026
 
 - Published the inaugural maintainer-approved Lighthouse daily briefing, SCR-LH-20261223, as canonical Markdown and a responsive standalone HTML report. Added the dated Intelligence archive card, activated local archive controls, and updated the homepage highlight. No private casebook or unapproved report included.
