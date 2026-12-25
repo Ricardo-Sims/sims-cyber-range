@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20261225 — Operation Lighthouse daily defensive threat intelligence briefing for December 25, 2026.">
+<title>SCR-LH-20261225 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.21">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20261225</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse-daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="software-supply-chain-security-and-vulnerability-watch">Software supply-chain security and vulnerability watch</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20261225</li>
+<li><strong>Edition date:</strong> December 25, 2026</li>
+<li><strong>Publication date:</strong> December 25, 2026</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Scope:</strong> Selected public defensive developments, with sources reviewed December 25, 2026 (UTC).</li>
+<li><strong>Disposition:</strong> Maintainer-approved public edition. No private investigations or organizational exposure assessments are included.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p><strong>Elevated defensive priority.</strong> Software supply-chain compromises are the principal concern, particularly for development environments and automated build pipelines. Four findings are prioritized; no new CISA KEV additions were verified in the retrieved catalog.</p>
+<h2 id="malware-and-supply-chain-intelligence">1. Malware and supply-chain intelligence</h2>
+<h3 id="adalflow-python-package-compromise">AdalFlow Python package compromise</h3>
+<p><strong>Critical defensive priority.</strong></p>
+<ul>
+<li><strong>Confirmed:</strong> Nine releases, versions 1.1.5–1.1.13, contained malware capable of stealing credentials and maintaining persistent access.</li>
+<li><strong>Latest update:</strong> December 25 — StepSecurity reports that PyPI removed the compromised packages.</li>
+<li><strong>Confidence:</strong> High — researchers verified the malicious files through static and runtime analysis.</li>
+<li><strong>Defensive action:</strong> Review dependency inventories, package caches and CI logs. Isolate environments that imported affected versions, rotate potentially exposed secrets from clean systems and rebuild compromised environments.</li>
+<li><strong>Limitation:</strong> The initial compromise mechanism remains unknown.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">StepSecurity research</a> (December 24, updated December 25, 2026).</p>
+<p><strong>ATT&amp;CK:</strong> <a href="https://attack.mitre.org/techniques/T1195/001/">T1195.001 — Compromise Software Dependencies and Development Tools</a>.</p>
+<h3 id="eclipse-adoptium-release-infrastructure-incident">Eclipse Adoptium release infrastructure incident</h3>
+<p><strong>High defensive priority.</strong></p>
+<ul>
+<li><strong>Confirmed:</strong> Researchers documented exposed CI/CD secrets and unauthorized changes to signed Java release metadata.</li>
+<li><strong>Confidence:</strong> High — independently documented by SafeDep and StepSecurity.</li>
+<li><strong>Unconfirmed:</strong> Modification of legitimate Java binaries themselves.</li>
+<li><strong>Defensive action:</strong> Review recent Java installations, verify artifact signatures against trusted references and temporarily defer downloads through affected distribution channels pending clearance.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://safedep.io/blog/adoptium-ci-secrets">SafeDep research</a> and <a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin">StepSecurity research</a> (December 24, 2026).</p>
+<h2 id="vulnerability-intelligence">2. Vulnerability intelligence</h2>
+<h3 id="grafana-cve-2026-142621">Grafana — CVE-2026-142621</h3>
+<p><strong>Critical — vendor CVSS v4.0 score 9.2.</strong> A memory corruption vulnerability could result in unauthorized code execution.</p>
+<ul>
+<li><strong>Disclosure:</strong> December 22.</li>
+<li><strong>New advisory:</strong> Canadian Centre for Cyber Security, December 24.</li>
+<li><strong>Confidence:</strong> High — vendor documentation and the official CVE record agree.</li>
+<li><strong>Defensive action:</strong> Update to the applicable corrected release. Disable SQL Expressions temporarily if immediate patching is unavailable.</li>
+<li><strong>Exploitation status:</strong> No confirmed exploitation identified; absent from the retrieved CISA KEV catalog. Absence does not prove that exploitation has not occurred.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://grafana.com/security/security-advisories/cve-2026-142621">Grafana advisory</a> (December 22, 2026); <a href="https://www.cyber.gc.ca/en/alerts-advisories/grafana-security-advisory-av26-1303">Canadian Cyber Centre AV26-1303</a> (December 24, 2026); <a href="https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/142xxx/CVE-2026-142621.json">official CVE record mirror</a> (published December 22, revised December 23, 2026).</p>
+<h3 id="papercut-ngmf-active-exploitation-reported">PaperCut NG/MF — active exploitation reported</h3>
+<p><strong>Urgent carryover.</strong> PaperCut reports ongoing exploitation involving multiple vulnerabilities.</p>
+<ul>
+<li><strong>Disclosure:</strong> December 24, shortly before the review window.</li>
+<li><strong>Patch:</strong> Versions 26.0.8 and 25.0.15 are scheduled for December 28 at 6:00 PM ET (23:00 UTC), but were not yet available at the time of this briefing.</li>
+<li><strong>Confidence:</strong> High for vendor-reported exploitation; technical details remain undisclosed.</li>
+<li><strong>Defensive action:</strong> Restrict internet exposure and investigate unexpected administrative accounts, configuration changes and abnormal outbound traffic.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">Official PaperCut security notice</a> (December 24, 2026).</p>
+<h2 id="ransomware-and-cisa-watch">3. Ransomware and CISA watch</h2>
+<p>No significant new ransomware-specific behavior was verified from the primary sources reviewed within the 24-hour window. This does not establish that no ransomware activity occurred.</p>
+<p><a href="https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json">CISA’s official KEV data mirror</a> remained at catalog version 2026.12.23, containing 1,867 vulnerabilities when checked on December 25.</p>
+<h2 id="limitations-and-methodology">Limitations and methodology</h2>
+<p>Direct CISA and NVD pages were inaccessible. Official data mirrors and accessible primary sources were used instead. Research was passive; no active probing was performed and no persistent database was configured. This is a selective public-source educational briefing, not an exhaustive threat feed or an organization-specific security assessment.</p>
+<h2 id="analyst-learning-takeaway">Analyst learning takeaway</h2>
+<p><strong>Trusted software is not automatically trustworthy.</strong> These incidents demonstrate why software supply-chain security requires multiple defensive controls:</p>
+<ol type="1">
+<li>Dependency inventory.</li>
+<li>Artifact integrity verification.</li>
+<li>Endpoint and CI/CD monitoring.</li>
+<li>Detection and incident response.</li>
+</ol>
+<p>For Security+ SY0-701 study, connect these incidents to supply-chain risk, integrity verification and defense in depth.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20261225.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.23 · Released December 25, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>
