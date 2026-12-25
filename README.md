@@ -77,6 +77,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 | Briefing | Publication | Topic |
 |---|---|---|
+| [SCR-LH-20261225](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261225.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261225.md)) | December 25, 2026 | Software supply-chain security and vulnerability watch — maintainer-approved public-source daily briefing. |
 | [SCR-LH-20261224](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261224.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261224.md)) | December 24, 2026 | Known exploited vulnerabilities and Windows backdoor detection — maintainer-approved public-source daily briefing. |
 | [SCR-LH-20261223](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261223.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261223.md)) | December 23, 2026 | Identity platforms, mobile security and holiday resilience — maintainer-approved public-source daily briefing. |
 
@@ -238,7 +239,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.22 — December 24, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.23 — December 25, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
