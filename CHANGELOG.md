@@ -1,5 +1,9 @@
 # Portfolio changelog
 
+## v2.25 — December 26, 2026
+
+- Corrected six stale portfolio release-date labels identified during v2.24 live acceptance; synchronized v2.25 footers across 14 HTML routes. Report content, publication dates, design, assets, project counts and application versions are unchanged.
+
 ## v2.24 — December 26, 2026
 
 - Published the maintainer-approved Lighthouse daily briefing, SCR-LH-20261226, as canonical Markdown and matching responsive HTML. Added the newest-first archive card and homepage highlight; retained previous editions and source limitations.
