@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.24 — December 26, 2026
+
+- Published the maintainer-approved Lighthouse daily briefing, SCR-LH-20261226, as canonical Markdown and matching responsive HTML. Added the newest-first archive card and homepage highlight; retained previous editions and source limitations.
+- Synchronized 14 HTML pages and registered the new report route. Preserved portfolio counts, design, navigation, assets and software versions; no private material is included.
+
 ## v2.23 — December 25, 2026
 
 - Published the maintainer-approved Lighthouse daily briefing, SCR-LH-20261225, as canonical Markdown and matching responsive HTML. Added the newest-first archive card and homepage highlight; retained previous editions and source limitations.
