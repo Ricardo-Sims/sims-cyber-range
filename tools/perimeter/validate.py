@@ -10,7 +10,8 @@ PAGES = ("index.html", "research.html", "software.html", "about.html",
 APPLICATIONS = ("blackbox/index.html", "binary-explorer/index.html")
 REPORTS = ("intelligence/briefings/SCR-LH-20261223.html",
            "intelligence/briefings/SCR-LH-20261224.html",
-           "intelligence/briefings/SCR-LH-20261225.html")
+           "intelligence/briefings/SCR-LH-20261225.html",
+           "intelligence/briefings/SCR-LH-20261226.html")
 EXCLUDED_DIRS = {".git", "__pycache__", ".venv", "venv"}
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16})")
 VERSION = re.compile(r"Portfolio v(\d+\.\d+)")

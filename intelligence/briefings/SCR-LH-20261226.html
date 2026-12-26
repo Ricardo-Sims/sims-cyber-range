@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20261226 — Operation Lighthouse daily defensive threat intelligence briefing for December 26, 2026.">
+<title>SCR-LH-20261226 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.21">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20261226</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse-daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="linux-supply-chain-backdoor-and-database-tls-security">Linux supply-chain backdoor and database TLS security</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20261226</li>
+<li><strong>Edition date:</strong> December 26, 2026</li>
+<li><strong>Publication date:</strong> December 26, 2026</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Scope:</strong> Selected public defensive developments, with sources reviewed December 26, 2026 (UTC).</li>
+<li><strong>Disposition:</strong> Maintainer-approved public edition. No private investigations or organizational exposure assessments are included.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p><strong>Elevated defensive priority.</strong> Two significant developments were verified: security updates for the Anacron Linux software supply-chain backdoor and disclosure of a PostgreSQL client library TLS validation flaw. No significant new ransomware-specific behavior was verified in the primary sources reviewed.</p>
+<h2 id="malware-and-software-supply-chain-intelligence">1. Malware and software supply-chain intelligence</h2>
+<h3 id="anacron-cve-2026-159651">Anacron — CVE-2026-159651</h3>
+<p><strong>High defensive priority — CVSS 7.0 (High; Ubuntu CVSS 3.x).</strong> Google Security researchers identified malicious code in the Linux Anacron scheduling utility that could permit unauthorized code execution with root privileges. The original disclosure was December 24; Canonical published an official security update December 25, 2026.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Distribution</th>
+<th>Verified status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ubuntu 26.10</td>
+<td>Fixed in 2.3-50ubuntu1.1</td>
+</tr>
+<tr class="even">
+<td>Ubuntu 24.04 LTS</td>
+<td>Not affected</td>
+</tr>
+<tr class="odd">
+<td>Debian 12/13</td>
+<td>Not affected</td>
+</tr>
+<tr class="even">
+<td>Debian Testing/Unstable</td>
+<td>Fixed in 2.3-53.1</td>
+</tr>
+<tr class="odd">
+<td>Kali Rolling</td>
+<td>Updated to 2.3-53.1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Confidence:</strong> High — corroborated by Canonical, Debian and Kali’s official package records. Actual exploitation remains unconfirmed.</li>
+<li><strong>Defensive action:</strong> Verify installed package versions, apply applicable updates and investigate unexpected privileged processes originating from scheduled jobs.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://ubuntu.com/security/notices/USN-9926-1">Canonical USN-9926-1</a> and <a href="https://ubuntu.com/security/CVE-2026-159651">Canonical CVE record</a> (December 25, 2026); <a href="https://security-tracker.debian.org/tracker/CVE-2026-159651">Debian Security Tracker</a> (reviewed December 26); <a href="https://pkg.kali.org/news/733449/anacron-23-531-imported-into-kali-rolling/">Kali Package Tracker</a> (December 25, 2026).</p>
+<p><strong>ATT&amp;CK:</strong> <a href="https://attack.mitre.org/techniques/T1195/002/">T1195.002 — Compromise Software Supply Chain</a>.</p>
+<h2 id="vulnerability-intelligence">2. Vulnerability intelligence</h2>
+<h3 id="pgx-cve-2026-160082">pgx — CVE-2026-160082</h3>
+<p><strong>High defensive priority.</strong> A vulnerability in the Go PostgreSQL client library can undermine verification of the database server’s identity in certain TLS configurations, potentially exposing database communications to interception.</p>
+<ul>
+<li><strong>Affected:</strong> pgx 5.0.0 through 5.13.0 under the affected TLS configuration.</li>
+<li><strong>Fixed:</strong> 5.14.0.</li>
+<li><strong>Severity:</strong> Maintainer CVSS 3.1 score 7.4 (High); VulnCheck CVSS 4.0 score 9.1 (Critical). These are distinct scoring versions, not independent evidence of exploitation.</li>
+<li><strong>Timeline:</strong> Patch released December 24; maintainer advisory published December 25; CVE advisory published December 26.</li>
+<li><strong>Confidence:</strong> High — the maintainer confirmed the vulnerability and documented the fix. No evidence of active exploitation was verified.</li>
+<li><strong>Defensive action:</strong> Review software dependencies, upgrade affected applications and validate database certificate verification.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx">pgx maintainer security advisory</a> (December 25, 2026); <a href="https://github.com/jackc/pgx/blob/master/CHANGELOG.md">pgx release changelog</a> (December 24 release); <a href="https://www.vulncheck.com/advisories/jackc-pgx-5.0.0-before-5.14.0-improper-certificate-host-validation-via-sslmode-verify-ca">VulnCheck advisory</a> (December 26, 2026).</p>
+<h2 id="ransomware-and-advisory-watch">3. Ransomware and advisory watch</h2>
+<p>No additional significant new ransomware-specific behavior was verified from the primary sources reviewed. This does not establish that no ransomware activity occurred.</p>
+<ul>
+<li><a href="https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json">CISA’s official KEV data mirror</a> — latest available catalog version 2026.12.23 as reviewed December 26.</li>
+<li><a href="https://cert.europa.eu/publications/security-advisories/2026">CERT-EU security advisories</a> — no newer published advisory verified in the review window.</li>
+<li><a href="https://cert.cyber.gouv.fr/avis/">CERT-FR advisories</a> — no newer advisory after December 24 verified.</li>
+</ul>
+<h2 id="limitations-and-methodology">Limitations and methodology</h2>
+<p>The direct CISA catalog and full NVD/CVE Program records could not be read. Current KEV membership for these findings therefore remains uncertain. Some sources provide calendar dates rather than precise publication timestamps; the exact 24-hour inclusion of those notices cannot be established. Research was passive; no active probing was performed and no persistent database was configured. This is a selective public-source educational briefing, not an exhaustive threat feed or an organization-specific security assessment.</p>
+<h2 id="analyst-learning-takeaway">Analyst learning takeaway</h2>
+<p><strong>Trusted software can still contain malicious code.</strong> The Anacron case demonstrates why software provenance and behavioral monitoring complement traditional vulnerability management. A compromised software package may be installed through a trusted channel yet enable unexpected privileged execution.</p>
+<p>A legitimate process name does not automatically establish legitimate behavior.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20261226.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.24 · Released December 26, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>
