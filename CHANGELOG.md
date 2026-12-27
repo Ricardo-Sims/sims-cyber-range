@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.30 — December 26, 2026
+
+- Renamed the Cybersecurity portfolio category to Labs & Training for clearer distinction from Research and Intelligence. Updated both navigation menus, homepage directory and CTA, page heading, title and breadcrumb. The existing cybersecurity.html URL, fragments, report content, counts, styles and category order remain unchanged.
+- Synchronized all 15 HTML release footers and the release documentation; added a regression check for consistent display labeling. No asset cache token change because assets are unchanged.
+
 ## v2.29 — December 26, 2026
 
 - Aligned Lighthouse introduction action buttons to equal full width on mobile only. Moved Intelligence directly after Research in both navigation menus and the homepage directory; moved the existing Lighthouse homepage highlight directly after the latest research update.

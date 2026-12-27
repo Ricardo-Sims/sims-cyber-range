@@ -202,6 +202,18 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
         self.assertLess(source.index(">Threat intelligence</div>"), source.index(">Latest laboratory</div>"))
         self.assertEqual(SECTION_NUMBERS["intelligence.html"], ("03.1", "03.2", "03.3"))
 
+    def test_labs_and_training_display_label(self):
+        for name in PAGES:
+            source = (self.root / name).read_text(encoding="utf-8")
+            self.assertEqual(source.count(">LABS &amp; TRAINING</a>"), 2, name)
+            self.assertNotIn(">CYBERSECURITY</a>", source, name)
+        home = (self.root / "index.html").read_text(encoding="utf-8")
+        self.assertIn("01 / Labs &amp; Training</div><h2>Labs &amp; Training</h2>", home)
+        self.assertIn('href="cybersecurity.html">Explore labs &amp; training</a>', home)
+        labs = (self.root / "cybersecurity.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Labs &amp; Training | Sims Cyber Range</title>", labs)
+        self.assertIn(" / Labs &amp; Training</div><h1>Labs &amp; Training</h1>", labs)
+
     def test_archive_controls_and_scoped_script(self):
         self.assertTrue({"archive-list", "archive-search", "archive-category", "archive-empty",
                          "archive-controls", "archive-count", "briefings", "methodology"}.issubset(self.lighthouse.ids))
