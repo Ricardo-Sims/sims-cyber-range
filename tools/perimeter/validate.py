@@ -12,6 +12,7 @@ REPORTS = ("intelligence/briefings/SCR-LH-20261223.html",
            "intelligence/briefings/SCR-LH-20261224.html",
            "intelligence/briefings/SCR-LH-20261225.html",
            "intelligence/briefings/SCR-LH-20261226.html",
+           "intelligence/briefings/SCR-LH-20261227.html",
            "research/reports/SCR-RES-20261226-001.html")
 EXCLUDED_DIRS = {".git", "__pycache__", ".venv", "venv"}
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16})")
