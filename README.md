@@ -166,7 +166,7 @@ This is a retrospective based on prior project discussions and reported testing,
 
 ## Professional Experience
 
-[About & Experience](https://simscyberrange.com/about.html) presents the professional background and career objectives; [training and technical development](https://simscyberrange.com/cybersecurity.html#training) are maintained in the Cybersecurity section.
+[About & Experience](https://simscyberrange.com/about.html) presents the professional background and career objectives; [training and technical development](https://simscyberrange.com/cybersecurity.html#training) are maintained in the Labs & Training section.
 
 | Case study | Subject | Classification |
 |---|---|---|
@@ -246,7 +246,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.29 — December 26, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.30 — December 26, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

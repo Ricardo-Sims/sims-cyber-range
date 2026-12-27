@@ -24,7 +24,7 @@ For production branch changes, retain the active ruleset and five required CI jo
 
 ## Section numbering convention
 
-The homepage directory defines seven ordered categories: 01 Cybersecurity, 02 Research, 03 Intelligence, 04 Software, 05 Game Engineering, 06 Creative Projects, 07 About & Experience. A page with multiple numbered sections uses its category prefix followed by sequential subsection numbers (e.g., 02.1, 02.2); a single-section page uses its category number. Unnumbered descriptive labels remain unnumbered. The training registry belongs under Cybersecurity (01.3); About & Experience has five subsections (07.1–07.5). Project identifiers (SCR-*), evidence IDs and software versions are independent and must not be renumbered. If navigation or section structure changes, update the expected numbering sequences and regression fixtures together; run the validator before merging.
+The homepage directory defines seven ordered categories: 01 Labs & Training, 02 Research, 03 Intelligence, 04 Software, 05 Game Engineering, 06 Creative Projects, 07 About & Experience. A page with multiple numbered sections uses its category prefix followed by sequential subsection numbers (e.g., 02.1, 02.2); a single-section page uses its category number. Unnumbered descriptive labels remain unnumbered. The training registry belongs under Labs & Training (01.3); About & Experience has five subsections (07.1–07.5). Project identifiers (SCR-*), evidence IDs and software versions are independent and must not be renumbered. If navigation or section structure changes, update the expected numbering sequences and regression fixtures together; run the validator before merging.
 
 
 ## Maintainer-approved design baseline — v2.13 (December 14, 2026)
@@ -43,7 +43,7 @@ The maintainer approved the visual direction and distinct page roles of portfoli
 | Page | Primary purpose |
 |---|---|
 | Home | Showcase work: concise introduction, accurate portfolio statistics, latest/featured releases and directory. Link to other pages rather than reproducing their contents. |
-| Cybersecurity | Laboratory archive, guided training, technical skills under development and training progress (01.3). Clearly label simulation and guided work. |
+| Labs & Training | Laboratory archive, guided training, technical skills under development and training progress (01.3). Clearly label simulation and guided work. |
 | Research | Original defensive investigations and historical research, with evidence limitations and distinct investigation classifications. |
 | Software | Software projects, engineering milestones and validation. |
 | Game Engineering | Historical game development, community technology and server engineering. |
