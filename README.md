@@ -81,7 +81,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 ## Threat Intelligence — Operation Lighthouse
 
-[Explore the Intelligence center](https://simscyberrange.com/intelligence.html). The static public archive is reserved for separately reviewed, source-linked defensive threat intelligence: daily briefings, vulnerability watch, malware intelligence and defensive advisories. The initial infrastructure release v2.20 contained no reports. Reviewed daily editions are now available. Private case records, unreviewed reports and automated publication are excluded. See the [editorial and archive workflow](intelligence/README.md). Intelligence briefings are not counted as original research investigations or simulated laboratories.
+[Explore the Intelligence center](https://simscyberrange.com/intelligence.html). The static public archive is reserved for separately reviewed, source-linked defensive threat intelligence: daily briefings, vulnerability watch, malware intelligence and defensive advisories. The initial infrastructure release v2.20 contained no reports. The latest three reviewed briefings are featured, and older editions are searchable below. Labs, Research and Intelligence share the same page layout. Private case records, unreviewed reports and automated publication are excluded. See the [editorial and archive workflow](intelligence/README.md). Intelligence briefings are not counted as original research investigations or simulated laboratories.
 
 | Briefing | Publication | Topic |
 |---|---|---|
@@ -248,7 +248,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.31 — December 26, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.32 — December 26, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

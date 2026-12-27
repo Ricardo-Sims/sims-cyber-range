@@ -66,9 +66,6 @@ nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:ce
 
 /* v2.20: eight-page navigation and scoped Lighthouse archive. */
 @media(max-width:1250px){header:has(nav[aria-label="Main navigation"]){position:static}nav.wrap[aria-label="Main navigation"]{display:block;padding:14px 0}nav[aria-label="Main navigation"]>.links{display:none}nav[aria-label="Main navigation"] .mobile-nav{display:block;margin-top:10px}nav[aria-label="Main navigation"] .mobile-nav summary{cursor:pointer;color:var(--accent);font-size:12px;letter-spacing:.05em;font-weight:700}nav[aria-label="Main navigation"] .mobile-nav .links{display:flex;align-items:flex-start;flex-direction:column;gap:6px;padding:12px 0}}
-.lighthouse-page .page-head{padding-bottom:28px}
-.lighthouse-page .page-head .eyebrow{margin-top:16px}
-.lighthouse-page section{padding:25px 0}
 .lighthouse-page .panel h3{margin-top:0}
 .lighthouse-empty{border-left:3px solid var(--accent)}
 .lighthouse-empty p{margin-bottom:0}
@@ -82,7 +79,7 @@ nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:ce
 .lighthouse-sources{padding-left:24px;overflow-wrap:anywhere}
 .lighthouse-sources li+li{margin-top:8px}
 .lighthouse-source-heading{margin-top:24px}
-@media(max-width:760px){.lighthouse-controls{grid-template-columns:1fr}.lighthouse-page section{padding:18px 0}}
+@media(max-width:760px){.lighthouse-controls{grid-template-columns:1fr}}
 
 /* v2.21: readable public intelligence reports; scoped to briefing pages. */
 .lighthouse-report{max-width:950px;padding-top:24px}
@@ -111,11 +108,26 @@ nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:ce
 .research-archive>.panel>.report{margin-top:auto;align-self:flex-start}
 @media(max-width:760px){.research-grid article[id],.research-archive article[id]{scroll-margin-top:20px}}
 
-/* Lighthouse introduction: align stacked mobile actions without changing desktop or other pages. */
-@media(max-width:760px){.lighthouse-page .page-head > .btn{width:100%;margin:10px 0 0;text-align:center}}
-
 /* Labs & Training follows Research card and archive patterns; training remains separate. */
 .labs-page .labs-training-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
-.labs-page .research-grid .panel h3{margin-top:0}
 .labs-page #iot{scroll-margin-top:100px}
-@media(max-width:760px){.labs-page .page-head > .btn{width:100%;margin:10px 0 0;text-align:center}.labs-page .grid.labs-training-summary{grid-template-columns:1fr}.labs-page #iot{scroll-margin-top:20px}}
+@media(max-width:760px){.labs-page .grid.labs-training-summary{grid-template-columns:1fr}.labs-page #iot{scroll-margin-top:20px}}
+
+/* v2.32: shared technical archive layout — labs, research and intelligence. */
+.technical-page .page-head{padding-bottom:20px}
+.technical-page .page-head>p{margin-bottom:16px}
+.technical-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.technical-actions>.btn{margin:0;min-height:48px;text-align:center}
+.technical-page section{padding:25px 0}
+.technical-page .page-head+section{padding-top:10px}
+.technical-page .research-grid .panel h3{margin-top:0}
+.technical-page .research-stats{margin:12px 0 16px;gap:10px}
+@media(max-width:760px){
+  .technical-page .page-head{padding-bottom:14px}
+  .technical-actions{flex-direction:column;align-items:stretch}
+  .technical-actions>.btn{width:100%}
+  .technical-page section{padding:18px 0}
+  .technical-page .page-head+section{padding-top:10px}
+  .technical-page .grid.research-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .technical-page .research-stats>.panel:last-child{grid-column:1/-1}
+}

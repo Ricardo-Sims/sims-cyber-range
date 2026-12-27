@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.32 — December 26, 2026
+
+- Unified the Labs & Training, Research and Intelligence introduction, two equal-width mobile actions, three featured report cards, searchable earlier reports and bottom supplementary sections. Removed redundant release dates and the Intelligence hero label; shortened introductions. Moved Research statistics and classification guidance below its archive.
+- Featured the three latest approved Lighthouse briefings and retained the earlier edition in the searchable archive. Kept the existing Research highlights, all five laboratory reports, seven research investigations, four briefings, stable IDs, report URLs, evidence qualifications and footer release metadata.
+- Updated editorial and protected publication workflows, regression checks and the stylesheet cache token across all 15 routes. No report bodies, private records, security settings or application versions changed.
+
 ## v2.31 — December 26, 2026
 
 - Matched Labs & Training to the existing Research and Intelligence presentation: three most recent featured laboratory cards, searchable earlier reports, and concise separate training progress. Preserved all five lab report classifications, completion dates, summaries, tags, links and legacy anchors.
