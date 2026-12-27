@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.27 — December 26, 2026
+
+- Reorganized Research into three featured investigations (Glasshouse, Blackbox and Perimeter) and a compact, searchable four-report archive. Added keyword and category filters, result counts and expandable summaries using the existing Intelligence archive behavior. Preserved all seven reports, source qualifications, counts and deep links.
+- Synchronized 15 HTML routes and shared asset cache versions. No report body, evidence record, publication date, security configuration or standalone application version changed.
+
 ## v2.26 — December 26, 2026
 
 - Published the maintainer-approved Operation Glasshouse report (SCR-RES-20261226-001) and added the independent public-source SaaS investigation to Research, the homepage feature and root registry. Research count increased from six to seven; laboratory and intelligence counts unchanged.

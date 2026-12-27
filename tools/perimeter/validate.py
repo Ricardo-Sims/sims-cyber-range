@@ -21,7 +21,7 @@ VERSION = re.compile(r"Portfolio v(\d+\.\d+)")
 SECTION_NUMBERS = {
     "index.html": ("01", "02", "03", "04", "05", "06", "07"),
     "cybersecurity.html": ("01.1", "01.2", "01.3"),
-    "research.html": ("02.1", "02.2", "02.3", "02.4"),
+    "research.html": ("02.1", "02.2"),
     "software.html": ("03",),
     "game-development.html": ("04",),
     "creative.html": ("05",),

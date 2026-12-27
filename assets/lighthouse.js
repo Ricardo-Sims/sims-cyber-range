@@ -8,6 +8,7 @@
   const search = document.getElementById('archive-search');
   const category = document.getElementById('archive-category');
   if (!list || !controls || !count || !search || !category) return;
+  const label = list.dataset?.archiveLabel || 'briefings';
   const cards = Array.from(list.querySelectorAll('article[data-category]'));
   if (!cards.length) return;
   if (empty) empty.hidden = true;
@@ -23,8 +24,8 @@
       card.hidden = !matches;
       if (matches) visible += 1;
     }
-    count.textContent = visible === 0 ? 'No matching briefings.' :
-      visible + ' of ' + cards.length + ' briefings';
+    count.textContent = visible === 0 ? 'No matching ' + label + '.' :
+      visible + ' of ' + cards.length + ' ' + label;
   }
   search.addEventListener('input', filter);
   category.addEventListener('change', filter);

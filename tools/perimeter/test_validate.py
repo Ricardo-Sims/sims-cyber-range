@@ -198,8 +198,27 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
     def test_archive_controls_and_scoped_script(self):
         self.assertTrue({"archive-list", "archive-search", "archive-category", "archive-empty",
                          "archive-controls", "archive-count", "briefings", "methodology"}.issubset(self.lighthouse.ids))
-        self.assertIn("assets/lighthouse.js?v=1.0", self.lighthouse.links)
-        self.assertNotIn("assets/lighthouse.js?v=1.0", self.home.links)
+        self.assertIn("assets/lighthouse.js?v=1.1", self.lighthouse.links)
+        self.assertNotIn("assets/lighthouse.js?v=1.1", self.home.links)
+
+
+    def test_research_featured_and_archive(self):
+        source = (self.root / "research.html").read_text(encoding="utf-8")
+        research = Page(source)
+        self.assertTrue({"featured-investigations", "research-archive", "archive-list",
+                         "archive-search", "archive-category", "archive-controls", "archive-count",
+                         "glasshouse", "blackbox-telemetry", "perimeter", "firewall", "iot"}.issubset(research.ids))
+        featured, archive = source.split('<section id="research-archive">', 1)
+        self.assertEqual(featured.count('<article class="panel"'), 3)
+        self.assertEqual(archive.count('class="panel research-archive-row"'), 4)
+        self.assertEqual(archive.count('data-category="iot"'), 3)
+        self.assertEqual(archive.count('data-category="firewall"'), 1)
+        self.assertEqual(archive.count('<details class="research-archive-details">'), 4)
+        self.assertIn('data-archive-label="investigations"', archive)
+        self.assertIn("assets/lighthouse.js?v=1.1", research.links)
+        for case in ("SCR-WEB-001", "SCR-SOC-002", "SCR-IOT-001", "SCR-IOT-002", "SCR-IOT-003", "SCR-WIN-001"):
+            self.assertIn("https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/lab-reports/" + case + "/README.md", research.links)
+        self.assertIn("research/reports/SCR-RES-20261226-001.html", research.links)
 
 
 class LighthouseBriefingIntegrationTests(unittest.TestCase):
