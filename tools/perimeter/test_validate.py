@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -200,7 +201,7 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
         self.assertLess(source.index("02 / Research"), source.index("03 / Intelligence"))
         self.assertLess(source.index("03 / Intelligence"), source.index("04 / Software"))
         self.assertLess(source.index(">Threat intelligence</div>"), source.index(">Latest laboratory</div>"))
-        self.assertEqual(SECTION_NUMBERS["intelligence.html"], ("03.1", "03.2", "03.3"))
+        self.assertEqual(SECTION_NUMBERS["intelligence.html"], ("03.1", "03.2", "03.3", "03.4"))
 
     def test_labs_and_training_display_label(self):
         for name in PAGES:
@@ -250,6 +251,49 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
         self.assertNotIn("<li>SOC investigation</li>", training)
         self.assertNotIn(">Featured investigation</div>", (self.root / "index.html").read_text(encoding="utf-8"))
         self.assertEqual(SECTION_NUMBERS["cybersecurity.html"], ("01.1", "01.2", "01.3"))
+
+    def test_shared_technical_layout(self):
+        layouts = (
+            ("cybersecurity.html", "labs", "lab-archive", "training"),
+            ("research.html", "featured-investigations", "research-archive", "research-scope"),
+            ("intelligence.html", "featured-briefings", "briefings", "coverage"),
+        )
+        for name, highlights, archive, supplement in layouts:
+            with self.subTest(page=name):
+                source = (self.root / name).read_text(encoding="utf-8")
+                main = source.split("<main ", 1)[1].split("</main>", 1)[0]
+                self.assertIn("technical-page", main.split(">", 1)[0])
+                hero, content = main.split('<section id="' + highlights + '">', 1)
+                self.assertNotIn("Portfolio release", hero)
+                self.assertNotIn('class="eyebrow"', hero)
+                self.assertNotIn("research-stats", hero)
+                self.assertIn('class="technical-actions"', hero)
+                self.assertEqual(hero.count('class="btn"'), 1)
+                self.assertEqual(hero.count('class="btn alt"'), 1)
+                self.assertIn('class="btn" href="#' + archive + '"', hero)
+                featured, rest = content.split('<section id="' + archive + '">', 1)
+                older, bottom = rest.split('<section id="' + supplement + '">', 1)
+                self.assertIn('class="grid research-grid"', featured)
+                self.assertEqual(featured.count("<article "), 3)
+                self.assertIn('class="grid lighthouse-archive research-archive"', older)
+                self.assertIn('placeholder="Title, case ID, date or keyword"', older)
+                self.assertEqual(main.count('id="archive-list"'), 1)
+                self.assertNotIn('id="archive-list"', bottom)
+                if name == "research.html":
+                    self.assertIn("research-stats", bottom)
+                    self.assertEqual(SECTION_NUMBERS[name], ("02.1", "02.2", "02.3"))
+
+    def test_lighthouse_featured_and_older_briefings(self):
+        source = (self.root / "intelligence.html").read_text(encoding="utf-8")
+        featured, later = source.split('<section id="briefings">', 1)
+        archive, _ = later.split('<section id="coverage">', 1)
+        for part, expected in ((featured, ["20261226", "20261225", "20261224"]),
+                               (archive, ["20261223"])):
+            self.assertEqual(re.findall(r'id="SCR-LH-(\d{8})"', part), expected)
+            for date in expected:
+                self.assertEqual(source.count(f'id="SCR-LH-{date}"'), 1)
+                self.assertEqual(source.count(f'href="intelligence/briefings/SCR-LH-{date}.html"'), 1)
+        self.assertIn('data-archive-label="briefings"', archive)
 
     def test_research_featured_and_archive(self):
         source = (self.root / "research.html").read_text(encoding="utf-8")

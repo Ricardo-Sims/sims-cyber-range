@@ -21,12 +21,12 @@ VERSION = re.compile(r"Portfolio v(\d+\.\d+)")
 SECTION_NUMBERS = {
     "index.html": ("01", "02", "03", "04", "05", "06", "07"),
     "cybersecurity.html": ("01.1", "01.2", "01.3"),
-    "research.html": ("02.1", "02.2"),
+    "research.html": ("02.1", "02.2", "02.3"),
     "software.html": ("04",),
     "game-development.html": ("05",),
     "creative.html": ("06",),
     "about.html": ("07.1", "07.2", "07.3", "07.4", "07.5"),
-    "intelligence.html": ("03.1", "03.2", "03.3"),
+    "intelligence.html": ("03.1", "03.2", "03.3", "03.4"),
 }
 NUMBERED_LABEL = re.compile(r'<div class="(?:eyebrow|id)">\s*(\d+(?:\.\d+)?)\s*/')
 
