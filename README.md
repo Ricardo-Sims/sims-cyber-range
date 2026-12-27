@@ -35,6 +35,8 @@ secure software development, and professional technical documentation.
 
 ## Laboratory Registry
 
+[Explore Labs & Training](https://simscyberrange.com/cybersecurity.html): newest three featured laboratories, searchable earlier laboratory reports, and a separate dated public training summary. See the [publication workflow](RELEASE_WORKFLOW.md#labs--training-publication-and-archive-workflow).
+
 | Laboratory | Subject | Status |
 |---|---|---|
 | [SCR-SOC-001](lab-reports/SCR-SOC-001/README.md) | Ransomware Investigation | Completed |
@@ -246,7 +248,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.30 — December 26, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.31 — December 26, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

@@ -221,6 +221,36 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
         self.assertNotIn("assets/lighthouse.js?v=1.1", self.home.links)
 
 
+    def test_labs_featured_archive_and_training(self):
+        source = (self.root / "cybersecurity.html").read_text(encoding="utf-8")
+        labs = Page(source)
+        self.assertTrue({"labs", "lab-archive", "training", "skills", "iot", "dfir",
+                         "authentication", "malware", "integrity", "ransomware", "archive-list",
+                         "archive-search", "archive-category", "archive-controls",
+                         "archive-count"}.issubset(labs.ids))
+        featured, rest = source.split('<section id="lab-archive">', 1)
+        archive, training = rest.split('<section id="training">', 1)
+        self.assertEqual(featured.count('class="panel lab"'), 3)
+        self.assertEqual(archive.count('class="panel lab"'), 2)
+        expected_featured = ("SCR-MAL-001", "SCR-SEC-LAB-002", "SCR-DFIR-001")
+        expected_archived = ("SCR-SEC-LAB-001", "SCR-SOC-001")
+        for content, expected in ((featured, expected_featured), (archive, expected_archived)):
+            indices = [content.index(">" + case + " /") for case in expected]
+            self.assertEqual(indices, sorted(indices))
+        for case in expected_featured + expected_archived:
+            self.assertEqual(source.count(">" + case + " /"), 1)
+            url = "https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/lab-reports/" + case + "/README.md"
+            self.assertEqual(labs.links.count(url), 1, case)
+        self.assertIn('class="grid lighthouse-archive research-archive"', archive)
+        self.assertIn('data-archive-label="laboratories"', archive)
+        self.assertIn("assets/lighthouse.js?v=1.1", labs.links)
+        self.assertIn('href="#lab-archive">Browse laboratories</a>', featured)
+        self.assertNotIn('data-filter=', source)
+        self.assertIn('href="research.html#iot"', training)
+        self.assertNotIn("<li>SOC investigation</li>", training)
+        self.assertNotIn(">Featured investigation</div>", (self.root / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(SECTION_NUMBERS["cybersecurity.html"], ("01.1", "01.2", "01.3"))
+
     def test_research_featured_and_archive(self):
         source = (self.root / "research.html").read_text(encoding="utf-8")
         research = Page(source)
