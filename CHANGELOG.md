@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.28 — December 26, 2026
+
+- Matched the Research archive to the existing Intelligence page flow after maintainer mobile feedback. The three featured investigations remain first; the searchable public archive below uses full report cards with dates, summaries, tags and report links at the bottom instead of compact disclosure rows. Added the primary Browse investigations button at the end of the Research introduction.
+- Preserved all seven reports, URLs, case IDs, evidence limitations, dates, counts and search behavior. Synchronized 15 HTML routes and stylesheet cache version. No report text, private evidence, security settings or unrelated page layout changed.
+
 ## v2.27 — December 26, 2026
 
 - Reorganized Research into three featured investigations (Glasshouse, Blackbox and Perimeter) and a compact, searchable four-report archive. Added keyword and category filters, result counts and expandable summaries using the existing Intelligence archive behavior. Preserved all seven reports, source qualifications, counts and deep links.

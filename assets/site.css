@@ -104,19 +104,9 @@ nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:ce
 .lighthouse-canonical{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:760px){.lighthouse-report{padding-top:16px}.lighthouse-document{padding:18px}.lighthouse-document table{display:block;overflow-x:auto;table-layout:auto}.lighthouse-document th,.lighthouse-document td{min-width:105px;padding:8px}.lighthouse-document h2{margin-top:26px}}
 
-/* Research archive: shared Lighthouse controls, compact report disclosures. */
-.research-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.research-section-head h2{margin:0}
-.research-grid article[id],.research-archive-row[id]{scroll-margin-top:100px}
-.research-archive-list{display:grid;gap:10px}
-.research-archive-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 20px;padding:17px 20px}
-.research-archive-summary{min-width:0}
-.research-archive-summary h3{font-size:18px;margin:6px 0}
-.research-archive-summary .project-date{margin:0}
-.research-archive-row .report{font-weight:650}
-.research-archive-details{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;color:var(--muted)}
-.research-archive-details summary{cursor:pointer;color:var(--accent);font-size:14px;width:fit-content}
-.research-archive-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.research-archive-details p{margin:12px 0}
-.research-archive-details .tags{margin:10px 0 0}
-@media(max-width:760px){.research-archive-row{grid-template-columns:minmax(0,1fr);padding:14px}.research-grid article[id],.research-archive-row[id]{scroll-margin-top:20px}}
+/* Research uses the same full-card archive pattern as Intelligence. */
+.research-grid article[id],.research-archive article[id]{scroll-margin-top:100px}
+.research-archive>.panel{display:flex;flex-direction:column;min-width:0}
+.research-archive>.panel h3{margin-top:0}
+.research-archive>.panel>.report{margin-top:auto;align-self:flex-start}
+@media(max-width:760px){.research-grid article[id],.research-archive article[id]{scroll-margin-top:20px}}

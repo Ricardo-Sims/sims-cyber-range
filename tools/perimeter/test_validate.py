@@ -210,10 +210,16 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
                          "glasshouse", "blackbox-telemetry", "perimeter", "firewall", "iot"}.issubset(research.ids))
         featured, archive = source.split('<section id="research-archive">', 1)
         self.assertEqual(featured.count('<article class="panel"'), 3)
-        self.assertEqual(archive.count('class="panel research-archive-row"'), 4)
+        self.assertEqual(archive.count('<article class="panel" data-category='), 4)
         self.assertEqual(archive.count('data-category="iot"'), 3)
         self.assertEqual(archive.count('data-category="firewall"'), 1)
-        self.assertEqual(archive.count('<details class="research-archive-details">'), 4)
+        self.assertIn('class="grid lighthouse-archive research-archive"', archive)
+        self.assertIn('<a class="btn" href="#research-archive">Browse investigations</a>', featured)
+        for card in archive.split('<article class="panel" data-category=')[1:]:
+            contents = card.split('</article>', 1)[0]
+            self.assertTrue(contents.rstrip().endswith('</a>'))
+            self.assertLess(contents.index('class="project-date"'), contents.index('<h3>'))
+            self.assertLess(contents.index('class="tags"'), contents.index('class="report"'))
         self.assertIn('data-archive-label="investigations"', archive)
         self.assertIn("assets/lighthouse.js?v=1.1", research.links)
         for case in ("SCR-WEB-001", "SCR-SOC-002", "SCR-IOT-001", "SCR-IOT-002", "SCR-IOT-003", "SCR-WIN-001"):
