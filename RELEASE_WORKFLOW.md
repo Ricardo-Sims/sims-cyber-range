@@ -43,7 +43,7 @@ The maintainer approved the visual direction and distinct page roles of portfoli
 | Page | Primary purpose |
 |---|---|
 | Home | Showcase work: concise introduction, accurate portfolio statistics, latest/featured releases and directory. Link to other pages rather than reproducing their contents. |
-| Labs & Training | Laboratory archive, guided training, technical skills under development and training progress (01.3). Clearly label simulation and guided work. |
+| Labs & Training | Three latest published labs (01.1), searchable earlier lab reports (01.2), public training progress and technical skills (01.3). Clearly label simulation and guided work. |
 | Research | Original defensive investigations and historical research, with evidence limitations and distinct investigation classifications. |
 | Software | Software projects, engineering milestones and validation. |
 | Game Engineering | Historical game development, community technology and server engineering. |
@@ -52,6 +52,16 @@ The maintainer approved the visual direction and distinct page roles of portfoli
 | About & Experience | The person behind the work: professional profile, journey, selected technical experience, professional philosophy and career objectives (07.1–07.5). Keep SCR-IAM-001 here; link to training rather than duplicating the registry or laboratory listings. |
 
 Keep project details in their designated section; concise homepage teasers are allowed when useful, but do not reintroduce redundant profile, training or IAM blocks. Preserve historical classifications, confidentiality restrictions and existing report links. Do not add employer-specific or personal details without explicit permission.
+
+### Labs & Training publication and archive workflow
+
+Apply the same reviewed publication and presentation pattern used by Research and Intelligence. For each completed laboratory or approved public training update:
+
+1. Retain the original lab report, stable SCR identifier, classification (simulation, AI-guided or hands-on as supported), actual completion date, evidence limitations, tags and canonical link. Reconcile the root Laboratory Registry and homepage published-laboratory count only when a genuinely new report is published. Research investigations, software projects and intelligence briefings are not laboratories.
+2. Place the latest three published laboratory reports in the featured section (01.1), newest first, using completion date and stable ordering for ties. Put all remaining reports in the searchable earlier-laboratory archive (01.2), newest first. Each report appears exactly once in the page body. Preserve every existing URL and fragment even when a report moves between sections. Use the shared archive keyword/category/count behavior and direct report links; expose all report cards when JavaScript is unavailable.
+3. Maintain a concise, dated public training summary and skills registry (01.3). Reference the laboratory archive rather than repeating its report list; link to Research, Software and Intelligence for work owned by those pages. Do not publish private Security+ Academy assessment registers, evidence, scores or current progress from private sources without separate sanitized-content approval. Existing published classifications, assessments and limitations stay intact; do not imply certification or independent proficiency.
+4. Keep the homepage to one current highlight per technical category plus the directory and accurate counts; do not replicate report cards or detailed training registries on other pages. Update the canonical owning page rather than duplicating a status update. Preserve meaningful cross-links and old fragment targets.
+5. Apply the normal protected release gates, including all five required CI checks, exact report-ID/count/link reconciliation, archive search/category/reset/no-results checks, desktop/mobile layout verification and live deployment checks. Record any visual or deployment limitation separately.
 
 ### Design-preservation acceptance gate (manual)
 

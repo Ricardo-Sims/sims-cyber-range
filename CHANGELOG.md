@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.31 — December 26, 2026
+
+- Matched Labs & Training to the existing Research and Intelligence presentation: three most recent featured laboratory cards, searchable earlier reports, and concise separate training progress. Preserved all five lab report classifications, completion dates, summaries, tags, links and legacy anchors.
+- Removed redundant homepage lab spotlight, repeated training lab list and separate Research promo; simplified cross-links and overlapping introductory copy on Home, Research, About and Creative. Retained the planned constrained cryptography demonstration on its owning Software card. Preserve unique evidence, learning scope, current statuses and qualifications.
+- Documented the ongoing Labs & Training publication/archive workflow and single-owner content rules. Synchronized 15 HTML footers and stylesheet cache token; no report bodies, private evidence, counts, app versions or security settings changed.
+
 ## v2.30 — December 26, 2026
 
 - Renamed the Cybersecurity portfolio category to Labs & Training for clearer distinction from Research and Intelligence. Updated both navigation menus, homepage directory and CTA, page heading, title and breadcrumb. The existing cybersecurity.html URL, fragments, report content, counts, styles and category order remain unchanged.

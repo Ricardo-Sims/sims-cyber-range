@@ -113,3 +113,9 @@ nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:ce
 
 /* Lighthouse introduction: align stacked mobile actions without changing desktop or other pages. */
 @media(max-width:760px){.lighthouse-page .page-head > .btn{width:100%;margin:10px 0 0;text-align:center}}
+
+/* Labs & Training follows Research card and archive patterns; training remains separate. */
+.labs-page .labs-training-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.labs-page .research-grid .panel h3{margin-top:0}
+.labs-page #iot{scroll-margin-top:100px}
+@media(max-width:760px){.labs-page .page-head > .btn{width:100%;margin:10px 0 0;text-align:center}.labs-page .grid.labs-training-summary{grid-template-columns:1fr}.labs-page #iot{scroll-margin-top:20px}}
