@@ -110,3 +110,6 @@ nav.wrap{gap:16px;flex-wrap:nowrap}.links{gap:clamp(8px,1vw,15px);align-items:ce
 .research-archive>.panel h3{margin-top:0}
 .research-archive>.panel>.report{margin-top:auto;align-self:flex-start}
 @media(max-width:760px){.research-grid article[id],.research-archive article[id]{scroll-margin-top:20px}}
+
+/* Lighthouse introduction: align stacked mobile actions without changing desktop or other pages. */
+@media(max-width:760px){.lighthouse-page .page-head > .btn{width:100%;margin:10px 0 0;text-align:center}}

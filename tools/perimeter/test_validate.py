@@ -76,7 +76,7 @@ class ValidatorTests(unittest.TestCase):
 
     def test_missing_subsection_number(self):
         path = self.root / "about.html"
-        path.write_text(path.read_text(encoding="utf-8").replace("06.2 /", "Unnumbered"), encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace("07.2 /", "Unnumbered"), encoding="utf-8")
         self.assertIn("about.html: inconsistent section numbering", validate(self.root))
 
     def test_duplicate_directory_number(self):
@@ -89,9 +89,9 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(validate(self.root), [])
 
     def test_about_experience_numbering(self):
-        self.assertEqual(SECTION_NUMBERS["about.html"], ("06.1", "06.2", "06.3", "06.4", "06.5"))
+        self.assertEqual(SECTION_NUMBERS["about.html"], ("07.1", "07.2", "07.3", "07.4", "07.5"))
         path = self.root / "about.html"
-        path.write_text(path.read_text(encoding="utf-8").replace("06.4 /", "06.3 /"), encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace("07.4 /", "07.3 /"), encoding="utf-8")
         self.assertIn("about.html: inconsistent section numbering", validate(self.root))
 
     def test_cybersecurity_training_numbering(self):
@@ -192,8 +192,15 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
         self.assertIn("intelligence.html", PAGES)
         for name in PAGES:
             page = Page((self.root / name).read_text(encoding="utf-8"))
-            self.assertEqual(page.nav.count("intelligence.html"), 2, name)
+            expected = ["index.html", "cybersecurity.html", "research.html", "intelligence.html",
+                        "software.html", "game-development.html", "creative.html", "about.html"]
+            self.assertEqual(page.nav, ["index.html"] + expected * 2, name)
         self.assertGreaterEqual(self.home.links.count("intelligence.html"), 4)
+        source = (self.root / "index.html").read_text(encoding="utf-8")
+        self.assertLess(source.index("02 / Research"), source.index("03 / Intelligence"))
+        self.assertLess(source.index("03 / Intelligence"), source.index("04 / Software"))
+        self.assertLess(source.index(">Threat intelligence</div>"), source.index(">Latest laboratory</div>"))
+        self.assertEqual(SECTION_NUMBERS["intelligence.html"], ("03.1", "03.2", "03.3"))
 
     def test_archive_controls_and_scoped_script(self):
         self.assertTrue({"archive-list", "archive-search", "archive-category", "archive-empty",

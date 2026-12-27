@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.29 — December 26, 2026
+
+- Aligned Lighthouse introduction action buttons to equal full width on mobile only. Moved Intelligence directly after Research in both navigation menus and the homepage directory; moved the existing Lighthouse homepage highlight directly after the latest research update.
+- Synchronized category/subsection labels, release metadata, cache token and navigation regression expectations. Preserved all project IDs, reports, content, links, counts, desktop button styling and security settings.
+
 ## v2.28 — December 26, 2026
 
 - Matched the Research archive to the existing Intelligence page flow after maintainer mobile feedback. The three featured investigations remain first; the searchable public archive below uses full report cards with dates, summaries, tags and report links at the bottom instead of compact disclosure rows. Added the primary Browse investigations button at the end of the Research introduction.
