@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.26 — December 26, 2026
+
+- Published the maintainer-approved Operation Glasshouse report (SCR-RES-20261226-001) and added the independent public-source SaaS investigation to Research, the homepage feature and root registry. Research count increased from six to seven; laboratory and intelligence counts unchanged.
+- Added a matching responsive HTML report and canonical Markdown; synchronized 15 HTML routes and updated Perimeter route and section-number expectations. No private evidence, production security settings, navigation categories, shared assets or standalone application versions changed.
+
 ## v2.25 — December 26, 2026
 
 - Corrected six stale portfolio release-date labels identified during v2.24 live acceptance; synchronized v2.25 footers across 14 HTML routes. Report content, publication dates, design, assets, project counts and application versions are unchanged.

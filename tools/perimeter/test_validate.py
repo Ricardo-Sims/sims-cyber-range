@@ -208,8 +208,14 @@ class LighthouseBriefingIntegrationTests(unittest.TestCase):
         archive = Page((root / "intelligence.html").read_text(encoding="utf-8"))
         for route in REPORTS:
             detail = Page((root / route).read_text(encoding="utf-8"))
-            self.assertIn(route, archive.links)
-            self.assertIn("../../intelligence.html#briefings", detail.links)
+            if route.startswith("research/"):
+                research = Page((root / "research.html").read_text(encoding="utf-8"))
+                self.assertIn(route, research.links)
+                self.assertIn("../../research.html#glasshouse", detail.links)
+                self.assertIn("glasshouse", research.ids)
+            else:
+                self.assertIn(route, archive.links)
+                self.assertIn("../../intelligence.html#briefings", detail.links)
             self.assertTrue((root / route).with_suffix(".md").is_file())
             self.assertIn("main", detail.ids)
 
