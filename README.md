@@ -71,6 +71,12 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 | [SCR-SOC-002](lab-reports/SCR-SOC-002/README.md) | Production Firewall Telemetry & Security Event Correlation | Scoped original investigation documented December 14, 2026; not a simulation |
 | [SCR-WIN-001](lab-reports/SCR-WIN-001/README.md) | Operation Blackbox — Windows endpoint network telemetry (AI-guided original lab evidence) | Scoped triage December 21, 2026; likely benign (moderate confidence); verification limitations documented |
 
+## Public-source SaaS Security Research
+
+| Investigation | Subject | Status |
+|---|---|---|
+| [SCR-RES-20261226-001](research/reports/SCR-RES-20261226-001.md) ([public report](https://simscyberrange.com/research/reports/SCR-RES-20261226-001.html)) | Operation Glasshouse — Vagaro breach, credential exposure and cryptographic key management | Published December 26, 2026; regulatory-source analysis; actual decryption and intrusion method unverified |
+
 ## Threat Intelligence — Operation Lighthouse
 
 [Explore the Intelligence center](https://simscyberrange.com/intelligence.html). The static public archive is reserved for separately reviewed, source-linked defensive threat intelligence: daily briefings, vulnerability watch, malware intelligence and defensive advisories. The initial infrastructure release v2.20 contained no reports. Reviewed daily editions are now available. Private case records, unreviewed reports and automated publication are excluded. See the [editorial and archive workflow](intelligence/README.md). Intelligence briefings are not counted as original research investigations or simulated laboratories.
@@ -240,7 +246,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.25 — December 26, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.26 — December 26, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

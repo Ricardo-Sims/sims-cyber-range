@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Operation Glasshouse — independent defensive research into the Vagaro data breach, credential storage and key management.">
+<title>Operation Glasshouse | Sims Cyber Range</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.21">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Research report navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../research.html#glasshouse">← Back to Research</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../research.html">Research</a> / SCR-RES-20261226-001</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-glasshouse">Operation Glasshouse</h1>
+<h2
+id="credential-exposure-and-cryptographic-key-management-in-the-vagaro-data-breach">Credential
+exposure and cryptographic key management in the Vagaro data breach</h2>
+<p><strong>Sims Cyber Range | Independent defensive
+research</strong></p>
+<p><strong>Case:</strong> SCR-RES-20261226-001 |
+<strong>Version:</strong> 1.0 | <strong>As of:</strong> December 26,
+2026 (ET)</p>
+<p><strong>Publication date:</strong> December 26, 2026</p>
+<h3 id="executive-summary">Executive summary</h3>
+<p>On October 23, 2026, Vagaro, Inc., a booking and business-management
+service used by salons, spas, fitness studios and other businesses,
+detected unauthorized network activity. The company reports that
+automated AI-enabled tools were used to access account information. Its
+investigation concluded December 7. The Washington regulatory filing
+dated December 21 contains a material detail beyond the consumer notice:
+encrypted account passwords and a file containing a key capable of
+decrypting stored passwords were obtained. Vagaro says it is treating
+passwords as readable as a precaution, while reporting no identified
+evidence of decryption, use or other misuse at the time of that filing.
+[1–3]</p>
+<p>The Delaware government's machine-readable breach record lists
+16,880,667 total affected individuals and 100,788 Delaware residents;
+the Washington filing lists approximately 71,910 Washington residents.
+These state figures are subsets, not additional victims. Neither the
+nationwide count nor the affected-account categories establish how many
+passwords were taken, decrypted or abused. [2,4]</p>
+<p>The central defensive lesson is that encryption alone is not a
+sufficient safeguard for authentication credentials if the relevant
+decryption key is also exposed. The incident highlights
+password-verifier design, key isolation, least privilege, identity
+monitoring, incident response and downstream vendor risk. Root cause and
+specific AI capabilities remain undisclosed. This report is a
+public-source analysis, not an independent forensic examination of
+Vagaro systems or a finding of legal liability.</p>
+<h3 id="1-scope-and-methodology">1. Scope and methodology</h3>
+<p>This research examined publicly accessible corporate disclosures,
+regulator-hosted filings and authoritative authentication guidance. It
+compared the public explanation with a more technically specific
+regulatory submission, checked official affected-population data and
+assessed defensive implications against NIST and OWASP guidance.</p>
+<p>No active scanning, probing, account access, vulnerability testing,
+credential collection, leaked-data retrieval, or attempted decryption
+was performed. No individual customer information is included. No
+inference about a specific salon or spa's relationship with Vagaro is
+made.</p>
+<p>Evidence terminology: <strong>observed</strong> means the source
+itself was inspected; <strong>reported</strong> means a statement made
+by the company or regulator record, rather than direct forensic proof;
+<strong>inferred</strong> means an analytical conclusion conditional on
+available evidence. Confidence describes evidentiary quality, not
+mathematical probability.</p>
+<h3 id="2-incident-chronology">2. Incident chronology</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Date (2026)</th>
+<th>Documented event</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>October 23</td>
+<td>Vagaro reports detection, containment and commencement of
+investigation; Washington letter reports unauthorized access that
+day.</td>
+<td>[1,2,3]</td>
+</tr>
+<tr class="even">
+<td>December 7</td>
+<td>Investigation concludes; Washington letter reports discovery of
+compromise of the decryption-key file and determination of Washington
+impact.</td>
+<td>[2,3]</td>
+</tr>
+<tr class="odd">
+<td>December 18</td>
+<td>Company support notice displays this update date.</td>
+<td>[1]</td>
+</tr>
+<tr class="even">
+<td>December 21</td>
+<td>Washington regulator letter dated; company indicates notifications
+to affected Washington residents planned December 21–30.</td>
+<td>[2]</td>
+</tr>
+<tr class="odd">
+<td>December 22</td>
+<td>Delaware dataset records notice date.</td>
+<td>[4]</td>
+</tr>
+<tr class="even">
+<td>December 26</td>
+<td>Public sources reviewed by Sims Cyber Range.</td>
+<td>Research record</td>
+</tr>
+</tbody>
+</table>
+<p>Elapsed times: October 23 to December 7 = 45 calendar days; October
+23 to December 21 = 59 days; December 7 to December 21 = 14 days. These
+measure intervals between disclosed milestones, not established dwell
+time or statutory compliance. Determining legal obligations would
+require a jurisdiction-specific analysis of notice triggers, exceptions,
+facts and applicable law; this research makes no such determination.</p>
+<h3 id="3-verified-exposure-and-population">3. Verified exposure and
+population</h3>
+<p>The Delaware record provides an exact total of 16,880,667 and
+identifies 100,788 Delaware residents. Washington's letter identifies
+about 71,910 residents. As subsets of the reported total, these numbers
+must not be added together. The total is a reported affected population,
+not a count of stolen database rows, successfully decrypted passwords or
+confirmed account takeovers. [2,4]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Data class</th>
+<th>Evidence status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Name, username, email, date of birth</td>
+<td>Company reports acquired or potentially acquired; categories may
+vary by account. [1–3]</td>
+</tr>
+<tr class="even">
+<td>Vagaro login credentials</td>
+<td>Company reports exposure; Washington letter specifies encrypted
+passwords and associated key file. [2,3]</td>
+</tr>
+<tr class="odd">
+<td>Card and bank numbers, government identification numbers</td>
+<td>Company reports excluded. [1–3]</td>
+</tr>
+<tr class="even">
+<td>Appointment notes, forms, other records</td>
+<td>Company public notice reports excluded. [1]</td>
+</tr>
+<tr class="odd">
+<td>Session tokens, MFA seeds, recovery information</td>
+<td>Not established by reviewed records.</td>
+</tr>
+<tr class="even">
+<td>Actual password decryption, downstream identity fraud</td>
+<td>No identified evidence reported by company at time of disclosure;
+independent verification unavailable. [2]</td>
+</tr>
+</tbody>
+</table>
+<p>The scope spans customers, business owners and employees, suggesting
+several distinct authorization and business-impact profiles. That does
+not establish the compromise of any particular business or tenant. A
+unified platform can concentrate identity risk even when business
+transactions and appointment records remain outside a disclosed
+incident.</p>
+<h3 id="4-credential-storage-and-cryptographic-design">4. Credential
+storage and cryptographic design</h3>
+<p><strong>Finding G-01 — Company-reported exposure of both encrypted
+account passwords and decryption material (high confidence in
+disclosure; internal implementation unknown).</strong> The Washington
+filing dated December 21 reports that encrypted passwords were part of
+account information accessed and a file holding the relevant key was
+obtained. [2] The consumer letter and public notice use the broader
+category of credentials without describing the encoding or key. [1,3]
+Different levels of detail are not inherently contradictory.</p>
+<p>A secure authentication workflow normally does not need to recover
+the original password. During enrollment, a dedicated password-hashing
+function processes the password with a unique random salt and a
+configured cost; the verifier stores the resulting value plus salt and
+algorithm parameters. During authentication, the submitted input is
+processed under equivalent parameters and compared with the stored
+verifier. A suitable adaptive scheme deliberately increases the expense
+of offline guessing. A hash is not decryptable, although weak passwords
+can still be guessed. [5,6]</p>
+<p>Conceptual comparison (not a reconstruction of Vagaro's
+architecture):</p>
+<pre><code>Reversible storage:  password -&gt; encryption -&gt; ciphertext
+                     ciphertext + applicable key -&gt; recoverable password
+
+Verifier storage:    password + unique salt -&gt; slow password KDF -&gt; verifier
+                     submitted password -&gt; same KDF -&gt; compare result
+
+Defense in depth:    independent access boundaries + hardware-protected secret
+                     + auditing + rotation + constrained service identity</code></pre>
+<p>Hashing is not a substitute for encryption of data that must be
+recoverable, such as contact details. Conversely, general-purpose
+encryption or a fast hash such as raw SHA-256 is not an appropriate sole
+password verifier. OWASP favors a dedicated adaptive password-hashing
+scheme, with Argon2id as its preferred option where appropriate;
+regulated environments may require approved alternatives. NIST SP
+800-63B-4 specifies salted, cost-adjusted password hashing, and
+recommends an additional protected secret held separately when used.
+[5,6]</p>
+<p>The Washington disclosure supports an inference that at least some
+stored password material was recoverable with a key. It does not
+establish the encryption algorithm, key size, storage environment, exact
+application workflow, how many accounts used that design, or whether all
+password verifiers were reversibly encrypted. For example, a legacy
+subsystem, migration export, backup or separate credential store might
+contain reversible material while a primary verifier uses a hash. None
+of these alternatives is confirmed.</p>
+<p>A general encryption-at-rest control may protect snapshots or storage
+media while leaving data accessible to an authorized service identity;
+key-management systems must also enforce access controls around decrypt
+operations. Key rotation reduces future exposure, but cannot make
+previously copied plaintext or ciphertext-and-key combinations
+disappear. Consequently, incident response should consider credential
+invalidation, session revocation, recovery channels and legacy backup
+access rather than treating a key replacement as sufficient.</p>
+<h3 id="5-ai-claim-and-threat-intelligence-limits">5. AI claim and
+threat intelligence limits</h3>
+<p><strong>Finding G-02 — AI-enabled automation reported; technique
+undetermined.</strong> The company says automated tools with AI
+capabilities were involved. [1,2,3] Such wording does not establish a
+model name, autonomous compromise, a zero-day, an application
+vulnerability, social engineering, or a particular initial-access
+mechanism. No supporting logs, tool artifacts, technical indicators, or
+independent attribution are available from the reviewed materials.</p>
+<p>AI may assist a human-directed workflow, provide automation of
+routine operations, or perform analysis; those are general
+possibilities, not findings about this event. Conventional defensive
+controls remain essential regardless of the tooling. No CVE, attacker
+group, IP address, exploit path or ATT&amp;CK technique is asserted. No
+operational indicators were collected or tested.</p>
+<h3 id="6-defensive-risk-assessment">6. Defensive risk assessment</h3>
+<p><strong>Priority concern: account identity and credential
+reuse.</strong> Potentially readable passwords can increase account
+takeover risk, particularly where users reuse secrets across unrelated
+services. An exposed email or username combined with basic identity
+information can make impersonation or breach-themed phishing more
+convincing. This is a conditional impact assessment, not evidence of
+active attacks against affected individuals.</p>
+<p><strong>Business account exposure:</strong> If a compromised
+credential belongs to a privileged business or employee account, the
+potential consequences may differ from those of a consumer account.
+Authorization scope, tenant boundaries, payment permissions, account
+recovery controls and active session policy determine real impact. No
+compromise of appointment or financial records is claimed.</p>
+<p><strong>MFA limitations:</strong> Vagaro reports requiring two-factor
+authentication for new logins. [1–3] That is a useful mitigation for
+password-only misuse, but the sources do not establish the second-factor
+implementation, pre-existing session invalidation, recovery enforcement
+or treatment of other applications sharing the password.
+Phishing-resistant authenticators and distinct recovery safeguards
+provide stronger assurance where supported.</p>
+<h3 id="7-defensive-recommendations-and-verification">7. Defensive
+recommendations and verification</h3>
+<p>The following are general recommendations, not claims of observed
+deficiencies beyond the reported incident.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Priority</th>
+<th>Control</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Immediate</td>
+<td>Affected users change the Vagaro password through the official app
+or manually entered website; replace reused passwords on other services,
+starting with email and critical accounts.</td>
+<td>Confirm unique credentials, MFA enrollment and review recent account
+activity.</td>
+</tr>
+<tr class="even">
+<td>Immediate</td>
+<td>Service operator evaluate forced resets and invalidate potentially
+exposed sessions or persistent tokens; protect recovery processes.</td>
+<td>Reconcile affected identities against reset and revocation records;
+test recovery only in an authorized environment.</td>
+</tr>
+<tr class="odd">
+<td>Immediate</td>
+<td>Contain compromised cryptographic material, revoke or rotate
+applicable keys, investigate historical access and isolate credential
+stores from unrelated principals.</td>
+<td>Inspect key inventory, audited access records, policy enforcement
+and rotation coverage.</td>
+</tr>
+<tr class="even">
+<td>Near term</td>
+<td>Design password verification around adaptive salted hashing; migrate
+any recoverable verifier material where feasible, including backups and
+legacy paths.</td>
+<td>Review schema and approved architecture; verify with synthetic
+identities and code/configuration review under authorization.</td>
+</tr>
+<tr class="odd">
+<td>Near term</td>
+<td>Apply least privilege, short-lived workloads and non-exportable or
+hardware-protected keys where feasible; constrain and audit
+cryptographic operations.</td>
+<td>Confirm separation of duties, denied unauthorized operations,
+alerting and audit retention in owned environments.</td>
+</tr>
+<tr class="even">
+<td>Near term</td>
+<td>Use risk-aware authentication, phishing-resistant MFA where
+supported and hardened recovery.</td>
+<td>Validate that authentication policies apply to relevant user roles
+and channels.</td>
+</tr>
+<tr class="odd">
+<td>Continuing</td>
+<td>Maintain vendor incident playbooks and tabletop exercises for
+identity-service compromise.</td>
+<td>Document notification deadlines with counsel, ownership, escalation,
+impact mapping and post-incident improvements.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-soc-detection-and-investigative-requirements">8. SOC detection
+and investigative requirements</h3>
+<p>A defensive team analyzing an authorized incident would need identity
+provider sign-in events, authentication outcomes, MFA and recovery
+changes, session issuance and revocation, application/service identity
+audit trails, database access logs, cryptographic-service operation
+logs, and data-loss monitoring. Correlate account-level activity with
+known administrative events and normal business behavior.</p>
+<p>Typical high-level detection opportunities include unusual volumes of
+failed or successful sign-ins, unexpected changes to recovery settings
+or MFA, anomalous use of privileged identities, exceptional bulk data
+access and cryptographic operations outside expected service baselines.
+Alerting must be calibrated to known legitimate operations such as
+scheduled backups or business-wide resets. A signal should trigger
+analyst validation, not automatic attribution or a declaration of
+compromise. Relevant evidence should be retained without passwords,
+tokens, or unnecessary personal information.</p>
+<p>No actual telemetry is available to Sims Cyber Range. These are
+recommended investigative controls and not observations about
+Vagaro.</p>
+<h3 id="9-intelligence-gaps-and-alternatives">9. Intelligence gaps and
+alternatives</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Total affected population</td>
+<td>COMPLETE — official Delaware machine-readable row inspected.</td>
+</tr>
+<tr class="even">
+<td>Washington population and key exposure</td>
+<td>COMPLETE — page 1 of regulator-hosted submission letter visually
+inspected; verified as company statements, not underlying forensic
+evidence.</td>
+</tr>
+<tr class="odd">
+<td>Specific consumer notification</td>
+<td>PARTIAL — public template reviewed; original headers and delivery
+authenticity not independently audited.</td>
+</tr>
+<tr class="even">
+<td>Exact password architecture, cryptographic implementation, affected
+password count</td>
+<td>UNKNOWN — no technical forensic report or configuration
+available.</td>
+</tr>
+<tr class="odd">
+<td>Specific AI tool, entry vector, adversary identity, data
+exfiltration mechanism</td>
+<td>UNKNOWN — company description insufficient.</td>
+</tr>
+<tr class="even">
+<td>Subsequent abuse, full remediation, regulatory findings</td>
+<td>UNKNOWN — not independently established.</td>
+</tr>
+</tbody>
+</table>
+<p>An alternative explanation for the key disclosure is a legacy or
+auxiliary recoverable credential store rather than application-wide
+password encryption. Another is that the key only applies to a subset of
+stored material. No evidence resolves the scope today. The
+primary-source count is a reported affected population that may be
+revised. A regulatory submission is evidence of company reporting; it
+does not constitute independent adjudication.</p>
+<h3 id="10-conclusion">10. Conclusion</h3>
+<p>Vagaro's Washington filing supplies the decisive technical detail
+that a generic account-credential notification does not. Exposure of
+recoverable password material together with decryption key material
+raises a distinct risk from the compromise of properly salted password
+verifiers. The broader lesson is not that encryption is inherently weak,
+but that authentication architecture and cryptographic boundaries must
+be designed to withstand compromise of individual components.</p>
+<p>The available documents substantiate the incident, the reported
+population and the company's stated response. They do not identify an
+initial exploit, prove passwords were decrypted, or demonstrate a
+specific AI attack technique. The defensible conclusion is therefore a
+conditional architectural risk analysis grounded in direct disclosures
+and modern password-storage guidance.</p>
+<h3 id="sources-accessed-december-26-2026-et">Sources (accessed December
+26, 2026 ET)</h3>
+<ol type="1">
+<li>Vagaro Support, <em>Security Notice: What to Know About a Recent
+Vagaro Data Breach</em>, page updated December 18, 2026. <a
+href="https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach">https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach</a></li>
+<li>Vagaro regulatory submission to Office of Washington Attorney
+General, December 21, 2026, page 1, PDF BreachA44621. <a
+href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf</a>
+; official index: <a
+href="https://www.atg.wa.gov/vagaro">https://www.atg.wa.gov/vagaro</a></li>
+<li>Vagaro consumer notice template, hosted by Delaware Department of
+Justice, December 2026, page 1. <a
+href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Vagaro-Individual-Notice-Template.pdf">https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Vagaro-Individual-Notice-Template.pdf</a></li>
+<li>Delaware government, breach dataset dir6-wx8v, Vagaro row, notice
+date December 22, 2026. <a
+href="https://data.delaware.gov/resource/dir6-wx8v.json?$q=vagaro">https://data.delaware.gov/resource/dir6-wx8v.json?$q=vagaro</a></li>
+<li>NIST SP 800-63B-4, section 3.1.1.2, password verifier requirements.
+<a
+href="https://pages.nist.gov/800-63-4/sp800-63b.html">https://pages.nist.gov/800-63-4/sp800-63b.html</a></li>
+<li>OWASP Password Storage Cheat Sheet, introduction and hashing versus
+encryption. <a
+href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html</a></li>
+</ol>
+<p><strong>Publication note:</strong> Independent defensive research
+based on public disclosures; confidential and personal evidence is
+excluded.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/research/reports/SCR-RES-20261226-001.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.26 · Released December 26, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>
