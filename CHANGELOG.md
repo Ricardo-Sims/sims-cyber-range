@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.33 — December 27, 2026
+
+- Added Lighthouse daily briefing SCR-LH-20261227 as canonical Markdown and matching responsive HTML: Blackboard LMS incident, Anacron CVE revision and Nodemailer update. Preserved evidence limitations and bounded ransomware observation.
+- Featured the three latest briefings and moved December 24 to the earlier archive without changing its card or link. Updated the homepage intelligence highlight, root registry and release metadata; preserved five laboratory reports, seven research investigations, application and asset versions, and all earlier report bodies.
+
 ## v2.32 — December 26, 2026
 
 - Unified the Labs & Training, Research and Intelligence introduction, two equal-width mobile actions, three featured report cards, searchable earlier reports and bottom supplementary sections. Removed redundant release dates and the Intelligence hero label; shortened introductions. Moved Research statistics and classification guidance below its archive.

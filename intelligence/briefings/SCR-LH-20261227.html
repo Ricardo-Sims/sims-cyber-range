@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20261227 — Operation Lighthouse daily defensive threat intelligence briefing for December 27, 2026.">
+<title>SCR-LH-20261227 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.32">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20261227</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse-daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="blackboard-security-incident-linux-backdoor-follow-up-and-nodemailer-security-update">Blackboard security incident, Linux backdoor follow-up and Nodemailer security update</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20261227</li>
+<li><strong>Edition date:</strong> December 27, 2026</li>
+<li><strong>Publication date:</strong> December 27, 2026</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Scope:</strong> Selected public defensive developments, with sources reviewed December 27, 2026 (UTC).</li>
+<li><strong>Disposition:</strong> Public-source educational edition. No private investigations or organizational exposure assessments are included.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p><strong>Elevated defensive priority.</strong> Blackboard’s ongoing security incident and a new Nodemailer security release warrant review by affected organizations. An updated Anacron CVE record provides a follow-up to the <a href="SCR-LH-20261226.html">December 26 briefing</a>, not a newly discovered backdoor. No significant new ransomware behavior was verified from the primary research sources reviewed.</p>
+<h2 id="incident-intelligence-blackboard-lms">1. Incident intelligence — Blackboard LMS</h2>
+<p><strong>High defensive priority for affected organizations.</strong> Blackboard took its learning management platform offline while investigating a security incident on December 26. Its 4:24 p.m. EST update estimated at least another 24 hours for restoration; a 4:48 p.m. EST update clarified the affected regional services, rather than reporting an expanded outage. Boston University independently reported service unavailability.</p>
+<ul>
+<li><strong>Confidence:</strong> High — direct vendor confirmation and corroboration of service disruption by a customer.</li>
+<li><strong>Unknown:</strong> Initial access, data exfiltration, ransomware involvement and actual restoration time.</li>
+<li><strong>Defensive action:</strong> Preserve relevant authentication and integration logs, review anomalous account activity, and follow official vendor incident communications. Treat these as precautionary activities, not indicators of confirmed intrusion into a customer’s systems.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://status.blackboard.com/incidents/c35ypdd8l8zq">Blackboard incident report</a> (December 26, 2026; last retrieved update 4:48 p.m. EST); <a href="https://www.bu.edu/tech/2026/12/26/blackboard-is-down/">Boston University IT</a> (December 26, 2026).</p>
+<h2 id="malware-and-software-supply-chain-follow-up">2. Malware and software supply-chain follow-up</h2>
+<h3 id="anacron-cve-2026-159651">Anacron — CVE-2026-159651</h3>
+<p><strong>High severity — CVSS 3.1: 7.0 (MITRE CNA).</strong> The CVE Program record, originally published December 24 and revised December 26, explicitly records the fixed Ubuntu package. Malicious code embedded in Anacron could allow local privilege escalation to root. The vendor patch was previously published December 25; this is a record-revision follow-up, not a new patch or new exploitation claim.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Distribution</th>
+<th>Verified status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ubuntu 26.10</td>
+<td>Fixed in 2.3-50ubuntu1.1</td>
+</tr>
+<tr class="even">
+<td>Debian testing/unstable</td>
+<td>Fixed in 2.3-53.1</td>
+</tr>
+<tr class="odd">
+<td>Ubuntu 24.04 LTS</td>
+<td>Not affected</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Confidence:</strong> High — CVE Program, Canonical and Debian records agree on the relevant fixes.</li>
+<li><strong>Unknown:</strong> Confirmed exploitation in production; current CISA KEV membership was not verified.</li>
+<li><strong>Defensive action:</strong> Verify installed package versions and installation history, apply the applicable update, and review unexpected privileged activity related to scheduled jobs.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/159xxx/CVE-2026-159651.json">CVE Program official record mirror</a> (published December 24; revised December 26, 2026); <a href="https://ubuntu.com/security/notices/USN-9926-1">Canonical USN-9926-1</a> and <a href="https://ubuntu.com/security/CVE-2026-159651">Canonical CVE record</a> (December 25); <a href="https://security-tracker.debian.org/tracker/CVE-2026-159651">Debian Security Tracker</a> (reviewed December 27).</p>
+<p><strong>ATT&amp;CK:</strong> <a href="https://attack.mitre.org/techniques/T1195/002/">T1195.002 — Compromise Software Supply Chain</a> is a conceptual mapping, not attribution or proof of subsequent compromise.</p>
+<h2 id="vulnerability-intelligence-nodemailer">3. Vulnerability intelligence — Nodemailer</h2>
+<h3 id="ghsa-7pv9-32cg-2c45">GHSA-7pv9-32cg-2c45</h3>
+<p><strong>High severity — CVSS 3.1: 8.1 (maintainer advisory).</strong> A newly disclosed flaw in the Node.js email library may permit unauthorized command execution in applications that accept untrusted mail-server connection configurations. The maintainer published the advisory and release on December 26.</p>
+<ul>
+<li><strong>Affected:</strong> Versions 3.0.0 through 11.3.0 under the affected configuration.</li>
+<li><strong>Fixed:</strong> Version 11.3.1.</li>
+<li><strong>Confidence:</strong> High — the maintainer advisory and release documentation confirm the fix.</li>
+<li><strong>Unknown:</strong> Active exploitation; no CVE ID was listed in the reviewed advisory.</li>
+<li><strong>Defensive action:</strong> Update affected dependencies, restrict untrusted mail configuration, and review unexpected child-process activity from Node.js applications. Confirm the deployed dependency version after updating.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://github.com/nodemailer/nodemailer/security/advisories/GHSA-7pv9-32cg-2c45">Nodemailer maintainer advisory</a> and <a href="https://github.com/nodemailer/nodemailer/releases/tag/v11.3.1">v11.3.1 release</a> (December 26, 2026).</p>
+<h2 id="ransomware-and-advisory-watch">4. Ransomware and advisory watch</h2>
+<p>No significant new ransomware-specific behavior was verified from the primary research sources reviewed. This does not establish that no ransomware activity occurred.</p>
+<ul>
+<li><a href="https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json">CISA official KEV data mirror</a> — latest retrieved catalog version 2026.12.23.</li>
+<li><a href="https://cert.cyber.gouv.fr/">CERT-FR advisories</a> — no newer advisory verified on the reviewed index after December 24.</li>
+<li>Public defensive research searches did not establish a new ransomware-specific finding in the reporting window.</li>
+</ul>
+<h2 id="limitations-and-methodology">Limitations and methodology</h2>
+<p>Direct CISA and NVD retrieval was limited; the CVE Program website did not render the record, but its official repository mirror was readable. Current KEV membership remains unverified. The review covers a selected set of public sources; calendar-only publication dates do not establish precise inclusion in the last 24 hours. No active probing, contact with targets, private evidence collection or persistent database configuration was performed. This is not an exhaustive threat feed or organization-specific security assessment.</p>
+<h2 id="analyst-learning-takeaway">Analyst learning takeaway</h2>
+<p><strong>Patching is not the same as remediation.</strong> A security update removes the vulnerable code, but it cannot establish whether the system was compromised before the fix. Review historical telemetry, assess potential impact, and verify recovery where incident evidence warrants it.</p>
+<p>Prevent → Detect → Contain → Recover → Verify.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20261227.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.33 · Released December 27, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>
