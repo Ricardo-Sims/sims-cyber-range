@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.34 — December 28, 2026
+
+- Added Lighthouse daily briefing SCR-LH-20261228 with canonical Markdown and matching responsive HTML: HaloPSA emergency patch rollout, Python supply-chain malware and PaperCut remediation watch. Preserved the morning evidence boundaries and ransomware uncertainty.
+- Featured the three latest briefings, moved December 25 into the earlier archive without changing its card or link, and updated the homepage highlight, root registry and release metadata. Preserved all earlier report bodies, laboratory and research counts, and software and asset versions.
+
 ## v2.33 — December 27, 2026
 
 - Added Lighthouse daily briefing SCR-LH-20261227 as canonical Markdown and matching responsive HTML: Blackboard LMS incident, Anacron CVE revision and Nodemailer update. Preserved evidence limitations and bounded ransomware observation.

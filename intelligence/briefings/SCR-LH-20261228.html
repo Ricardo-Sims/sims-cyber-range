@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20261228 — Operation Lighthouse daily defensive threat intelligence briefing for December 28, 2026.">
+<title>SCR-LH-20261228 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.32">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20261228</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse-daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="halopsa-emergency-patch-python-supply-chain-malware-and-papercut-update-watch">HaloPSA emergency patch, Python supply-chain malware and PaperCut update watch</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20261228</li>
+<li><strong>Edition date:</strong> December 28, 2026</li>
+<li><strong>Publication date:</strong> December 28, 2026</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Scope:</strong> Selected public defensive developments reviewed December 28, 2026 (morning edition).</li>
+<li><strong>Disposition:</strong> Public-source educational edition. No private investigations or organizational exposure assessments are included.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p><strong>Elevated defensive priority.</strong> A newly disclosed HaloPSA vulnerability prompted an emergency service shutdown and patch rollout. A malicious Python package illustrates the risk of untrusted dependencies. PaperCut’s upcoming security release remains a remediation watch item, not a new disclosure. No significant new ransomware-specific behavior was verified in the sources reviewed.</p>
+<h2 id="vulnerability-intelligence-halopsa">1. Vulnerability intelligence — HaloPSA</h2>
+<p><strong>Urgent remediation for affected deployments.</strong> A publicly disclosed vulnerability chain on December 27 could permit unauthorized execution with system-level privileges. The vendor reported successful patching of hosted instances and availability of updated files for self-hosted customers in its December 28, 06:25 UTC update. Its 10:20 UTC update said that hosted instances remained online while monitoring continued.</p>
+<ul>
+<li><strong>Confidence:</strong> High — the vendor’s incident updates confirm the remediation rollout, and Huntress independently reviewed the publicly documented vulnerability.</li>
+<li><strong>Unknown:</strong> Full affected-version range, exact fixed build, CVE identifier and broader exploitation status. Huntress reported no observed exploitation in its monitored environments; that does not establish absence elsewhere.</li>
+<li><strong>Defensive action:</strong> Keep affected self-hosted services offline until the vendor’s appropriate fixed release is installed and verified. Preserve and inspect IIS, application, identity and endpoint telemetry for unexpected administrative or process activity. Investigate any evidence of compromise separately from patch verification.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306">Halo incident report</a> (December 27–28, 2026; morning updates reviewed December 28); <a href="https://www.huntress.com/blog/halo2shell-halopsa">Huntress defensive research</a> (December 27, 2026).</p>
+<h2 id="malware-intelligence-python-software-supply-chain">2. Malware intelligence — Python software supply chain</h2>
+<h3 id="mal-2026-22380-ghsa-9fg5-6w64-94mv">MAL-2026-22380 / GHSA-9fg5-6w64-94mv</h3>
+<p>The OpenSSF malware advisory identifies the PyPI package <code>tg-rizzu-sync</code>, version 0.1.0, as containing information-stealing code that can execute during installation. Reported behavior includes collecting sensitive files and environment variables. No patched version is listed.</p>
+<ul>
+<li><strong>Confidence:</strong> High for the advisory’s reported malicious behavior — the OpenSSF record includes findings from Amazon Inspector and an independent researcher.</li>
+<li><strong>Unknown:</strong> The number of affected installations and whether any particular environment experienced data exposure.</li>
+<li><strong>Defensive action:</strong> Review approved dependency inventories, lockfiles and package installation history. If execution is suspected, isolate the affected system, preserve relevant telemetry and rotate potentially exposed credentials from a trusted device. Remove the package and validate recovery; removal alone does not establish that a system is clean.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://osv.dev/vulnerability/MAL-2026-22380">OpenSSF advisory via OSV</a> (published December 27, 2026, 20:05 UTC; modified 21:15 UTC); <a href="https://github.com/advisories/GHSA-9fg5-6w64-94mv">GitHub Advisory Database</a> (published and revised December 27).</p>
+<h2 id="remediation-watch-papercut-ngmf">3. Remediation watch — PaperCut NG/MF</h2>
+<p><strong>Carried forward from the December 25 briefing; not a new disclosure.</strong> PaperCut’s December 24 advisory reported targeted exploitation of internet-reachable servers and scheduled new security releases for December 28 at 23:00 UTC (6:00 p.m. EST).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Morning status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Planned versions</td>
+<td>26.0.8 and 25.0.15</td>
+</tr>
+<tr class="even">
+<td>Availability</td>
+<td>Not yet verified</td>
+</tr>
+<tr class="odd">
+<td>Exploitation</td>
+<td>Vendor-reported</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Confidence:</strong> High for the published release schedule and mitigation guidance. The underlying attack telemetry has not been independently verified.</li>
+<li><strong>Defensive action:</strong> Restrict internet access to affected services, review for evidence of compromise, and prepare a maintenance window. Confirm release availability, install the applicable update and verify the deployed version.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">PaperCut security advance notice</a> (last revised December 24, 2026).</p>
+<h2 id="ransomware-and-advisory-watch">4. Ransomware and advisory watch</h2>
+<p>No significant new ransomware-specific behavior was verified from the primary research sources reviewed. This does not establish that no ransomware activity occurred.</p>
+<p>The <a href="https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json">CISA official KEV data mirror</a> returned catalog version 2026.12.23, released December 23. No newer addition was identified in that retrieved snapshot. Current additions beyond that snapshot remain unverified.</p>
+<h2 id="limitations-and-methodology">Limitations and methodology</h2>
+<p>This edition reflects the morning evidence available on December 28. Direct CISA advisory and KEV pages were inaccessible; the official KEV mirror was readable. Halo’s incident page and Huntress research were retrieved during the morning research, but direct retrieval was unavailable on the subsequent publication-preparation recheck. No later Halo status is asserted. The review is selective, not an exhaustive threat feed or organization-specific security assessment. No active probing, contact with targets, private evidence collection, or persistent database configuration was performed.</p>
+<h2 id="analyst-learning-takeaway">Analyst learning takeaway</h2>
+<p><strong>Patching is not incident eradication.</strong> A security update closes a weakness; it cannot prove that prior compromise has been removed.</p>
+<p>Contain and preserve evidence → Investigate and eradicate → Patch, recover and validate.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20261228.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.34 · Released December 28, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>
