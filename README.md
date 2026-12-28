@@ -85,6 +85,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 | Briefing | Publication | Topic |
 |---|---|---|
+| [SCR-LH-20261228](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261228.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261228.md)) | December 28, 2026 | HaloPSA emergency patch, Python supply-chain malware and PaperCut update watch — public-source daily briefing. |
 | [SCR-LH-20261227](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261227.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261227.md)) | December 27, 2026 | Blackboard security incident, Linux backdoor follow-up and Nodemailer security update — public-source daily briefing. |
 | [SCR-LH-20261226](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261226.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261226.md)) | December 26, 2026 | Linux supply-chain backdoor and database TLS security — maintainer-approved public-source daily briefing. |
 | [SCR-LH-20261225](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261225.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261225.md)) | December 25, 2026 | Software supply-chain security and vulnerability watch — maintainer-approved public-source daily briefing. |
@@ -249,7 +250,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.33 — December 27, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.34 — December 28, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 
