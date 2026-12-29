@@ -226,15 +226,15 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
         source = (self.root / "cybersecurity.html").read_text(encoding="utf-8")
         labs = Page(source)
         self.assertTrue({"labs", "lab-archive", "training", "skills", "iot", "dfir",
-                         "authentication", "malware", "integrity", "ransomware", "archive-list",
+                         "authentication", "malware", "integrity", "ransomware", "watchtower", "archive-list",
                          "archive-search", "archive-category", "archive-controls",
                          "archive-count"}.issubset(labs.ids))
         featured, rest = source.split('<section id="lab-archive">', 1)
         archive, training = rest.split('<section id="training">', 1)
         self.assertEqual(featured.count('class="panel lab"'), 3)
-        self.assertEqual(archive.count('class="panel lab"'), 2)
-        expected_featured = ("SCR-MAL-001", "SCR-SEC-LAB-002", "SCR-DFIR-001")
-        expected_archived = ("SCR-SEC-LAB-001", "SCR-SOC-001")
+        self.assertEqual(archive.count('class="panel lab"'), 3)
+        expected_featured = ("SCR-BBX-003", "SCR-MAL-001", "SCR-SEC-LAB-002")
+        expected_archived = ("SCR-DFIR-001", "SCR-SEC-LAB-001", "SCR-SOC-001")
         for content, expected in ((featured, expected_featured), (archive, expected_archived)):
             indices = [content.index(">" + case + " /") for case in expected]
             self.assertEqual(indices, sorted(indices))
@@ -242,6 +242,8 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
             self.assertEqual(source.count(">" + case + " /"), 1)
             url = "https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/lab-reports/" + case + "/README.md"
             self.assertEqual(labs.links.count(url), 1, case)
+        self.assertIn('<strong>06</strong><span>Published laboratories</span>', (self.root / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("cybersecurity.html#watchtower", self.home.links)
         self.assertIn('class="grid lighthouse-archive research-archive"', archive)
         self.assertIn('data-archive-label="laboratories"', archive)
         self.assertIn("assets/lighthouse.js?v=1.1", labs.links)

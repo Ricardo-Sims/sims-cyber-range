@@ -71,23 +71,27 @@ test('research archive searches case IDs, hidden summary text and category, then
 });
 
 test('laboratory archive matches case ID, date and keyword, category and reset', () => {
-  const cards = [card('integrity', 'SCR-SEC-LAB-001 Completed December 9, 2026 Cryptographic integrity PowerShell'),
+  const cards = [card('soc', 'SCR-DFIR-001 Completed December 10, 2026 Operation Integrity Watch'),
+                 card('integrity', 'SCR-SEC-LAB-001 Completed December 9, 2026 Cryptographic integrity PowerShell'),
                  card('soc', 'SCR-SOC-001 Completed December 8, 2026 Ransomware investigation SMB')];
   const state = setup(cards, 'laboratories');
-  assert.equal(state.count.textContent, '2 of 2 laboratories');
+  assert.equal(state.count.textContent, '3 of 3 laboratories');
   state.search.value = 'SCR-SEC-LAB-001 powershell';
   state.search.handlers.input();
-  assert.deepEqual(cards.map(c => c.hidden), [false, true]);
-  assert.equal(state.count.textContent, '1 of 2 laboratories');
+  assert.deepEqual(cards.map(c => c.hidden), [true, false, true]);
+  assert.equal(state.count.textContent, '1 of 3 laboratories');
   state.category.value = 'soc';
   state.category.handlers.change();
   assert.equal(state.count.textContent, 'No matching laboratories.');
   state.search.value = 'December 8';
   state.search.handlers.input();
-  assert.deepEqual(cards.map(c => c.hidden), [true, false]);
+  assert.deepEqual(cards.map(c => c.hidden), [true, true, false]);
+  state.search.value = 'SCR-DFIR-001 integrity';
+  state.search.handlers.input();
+  assert.deepEqual(cards.map(c => c.hidden), [false, true, true]);
   state.search.value = '';
   state.category.value = 'all';
   state.category.handlers.change();
-  assert.deepEqual(cards.map(c => c.hidden), [false, false]);
-  assert.equal(state.count.textContent, '2 of 2 laboratories');
+  assert.deepEqual(cards.map(c => c.hidden), [false, false, false]);
+  assert.equal(state.count.textContent, '3 of 3 laboratories');
 });

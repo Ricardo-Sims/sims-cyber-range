@@ -44,6 +44,7 @@ secure software development, and professional technical documentation.
 | [SCR-DFIR-001](lab-reports/SCR-DFIR-001/README.md) | Operation Integrity Watch — Simulated DFIR | Completed |
 | [SCR-SEC-LAB-002](lab-reports/SCR-SEC-LAB-002/README.md) | Authentication Incident Investigation — Mobile Simulation | Completed |
 | [SCR-MAL-001](lab-reports/SCR-MAL-001/README.md) | Foundations of Malware Analysis & Detection Engineering — Simulation | Completed December 11, 2026 |
+| [SCR-BBX-003](lab-reports/SCR-BBX-003/README.md) | Operation Watchtower — SIEM telemetry and detection validation (AI-guided hands-on) | Core detection milestone validated December 29, 2026; operational hardening open |
 | SCR-NET-001 | Networking Fundamentals | In Progress |
 | SCR-WIRE-001 | Wireshark Packet Analysis | In Progress |
 | SCR-SECPLUS-001 | Security+ Academy | In Progress |
@@ -250,7 +251,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.34 — December 28, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.35 — December 29, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

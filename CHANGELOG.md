@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.35 — December 29, 2026
+
+- Published SCR-BBX-003, Operation Watchtower: hands-on AI-guided Sysmon-to-Splunk telemetry, access-control troubleshooting, process correlation and verified scheduled benign alert. Core detection milestone validated; operational hardening remains open.
+- Featured the new laboratory, moved the existing December 10 DFIR card into the searchable archive without changing its contents, and updated the homepage laboratory highlight and count (six), root registry and synchronized release metadata. Research count, existing project dates, software and assets preserved. Updated archive and registry regression expectations to cover the new report.
+
 ## v2.34 — December 28, 2026
 
 - Added Lighthouse daily briefing SCR-LH-20261228 with canonical Markdown and matching responsive HTML: HaloPSA emergency patch rollout, Python supply-chain malware and PaperCut remediation watch. Preserved the morning evidence boundaries and ransomware uncertainty.
