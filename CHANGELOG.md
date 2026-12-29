@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.36 — December 29, 2026
+
+- Added SCR-LH-20261229, covering SonicWall and Movable Type KEV additions, PaperCut and mailcow security fixes, and the Ansible Galaxy incident, with source dates, confidence, defensive actions and limitations.
+- Featured the three latest briefings, moved December 26 to the searchable earlier archive, and updated the homepage intelligence highlight, root registry and release metadata. Earlier report bodies, other categories, counts, assets and security settings are unchanged.
+
 ## v2.35 — December 29, 2026
 
 - Published SCR-BBX-003, Operation Watchtower: hands-on AI-guided Sysmon-to-Splunk telemetry, access-control troubleshooting, process correlation and verified scheduled benign alert. Core detection milestone validated; operational hardening remains open.
