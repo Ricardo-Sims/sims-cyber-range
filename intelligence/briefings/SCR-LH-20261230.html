@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20261230 — Operation Lighthouse daily defensive threat intelligence briefing for December 30, 2026.">
+<title>SCR-LH-20261230 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.32">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20261230</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse-daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="four-new-kev-entries-application-security-updates-and-windows-malware">Four new KEV entries, application security updates, and Windows malware</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20261230</li>
+<li><strong>Edition date:</strong> December 30, 2026</li>
+<li><strong>Publication date:</strong> December 30, 2026</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Handling:</strong> TLP:CLEAR</li>
+<li><strong>Scope:</strong> Selected public defensive developments reviewed December 30, 2026 (morning edition).</li>
+<li><strong>Disposition:</strong> Public-source educational edition; no private investigations or organizational exposure assessment.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p><strong>Elevated defensive priority.</strong> Four additions to the CISA Known Exploited Vulnerabilities (KEV) catalog, a PaperCut advisory revision, a critical Livewire vulnerability, new Windows malware research and a follow-up to the previously reported Ansible Galaxy compromise warrant attention. Prioritize known exploitation, application-server compromise assessments and software supply-chain integrity.</p>
+<h2 id="vulnerability-intelligence-papercut-ngmf">1. Vulnerability intelligence — PaperCut NG/MF</h2>
+<p><strong>Critical; vendor-reported active exploitation.</strong> Yesterday’s briefing covered the security fixes. The new December 30 bulletin revision adds a preliminary potential indicator involving unrecognized devices, which is still being verified. PaperCut reports pre-release attacks involving chained vulnerabilities; it has not confirmed a subsequent wave at the time of revision.</p>
+<ul>
+<li><strong>Fixed versions:</strong> 26.0.8 and 25.0.15, as appropriate; older unsupported branches must move to a fixed supported release.</li>
+<li><strong>Confidence:</strong> High for the vendor’s remediation and reported attacks; the Canadian Cyber Centre corroborates affected products and fixes, not independent incident counts. The new potential indicator is preliminary.</li>
+<li><strong>Defensive action:</strong> Upgrade and verify the installed version, restrict public access, and review unexpected accounts, plugins, devices and administrative changes even after patching.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">PaperCut security bulletin</a> (December 29, revised December 30, 2026, vendor-local dates); <a href="https://www.cyber.gc.ca/en/alerts-advisories/papercut-security-advisory-av26-1305">Canadian Cyber Centre AV26-1305</a> (December 29).</p>
+<h2 id="vulnerability-intelligence-cisa-kev-additions">2. Vulnerability intelligence — CISA KEV additions</h2>
+<p><strong>Confirmed new catalog entries:</strong> CISA’s December 29 catalog lists four previously disclosed vulnerabilities for demonstrated exploitation. These are new KEV entries, not necessarily new vulnerabilities. Ransomware use is marked unknown for these entries.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>CVE</th>
+<th>Product</th>
+<th>Remediation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CVE-2026-161211</td>
+<td>Nu.Validator checker service</td>
+<td>Upgrade affected deployments to 26.12.22. <a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr">Maintainer advisory</a> (December 22, 2026).</td>
+</tr>
+<tr class="even">
+<td>CVE-2026-52728</td>
+<td>GLPI GenericObject plugin</td>
+<td>Upgrade to 2.14.15 or later compatible fixed release. <a href="https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5">Maintainer advisory</a> (July 24, 2026).</td>
+</tr>
+<tr class="odd">
+<td>CVE-2020-15175</td>
+<td>GLPI</td>
+<td>Upgrade to a supported release incorporating the 9.5.2 fix. <a href="https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp">Maintainer advisory</a> (October 7, 2020).</td>
+</tr>
+<tr class="even">
+<td>CVE-2026-149358</td>
+<td>CAREL boss supervisors</td>
+<td>Apply Service Pack 1.15.0 or later for boss, boss one and boss micro; 1.15.0 hotfix 20260501 or later for boss mini. <a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory">Vendor advisory</a> (December 21, revised December 22, 2026).</td>
+</tr>
+</tbody>
+</table>
+<p>Nu.Validator’s <a href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr">reviewed GitHub advisory</a> (December 28 update) notes limited Maven Central availability; verify package availability or use the <a href="https://github.com/validator/validator/releases/tag/26.12.22">official fixed release</a> and restrict access until patched.</p>
+<ul>
+<li><strong>Confidence:</strong> High — exact entries inspected in CISA’s official catalog mirror; remediation verified against maintainers’ advisories.</li>
+<li><strong>Defensive action:</strong> Check authorized inventories, prioritize exposed affected systems, verify installed versions and preserve relevant logs for compromise assessment. Coordinate industrial control system updates with site operations.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json">CISA official KEV catalog mirror</a> (catalog version 2026.12.29, released December 29 at 17:48 UTC).</p>
+<h2 id="vulnerability-intelligence-laravel-livewire">3. Vulnerability intelligence — Laravel Livewire</h2>
+<p><strong>Critical; patch available.</strong> A vulnerability could permit unauthorized remote code execution in affected applications.</p>
+<ul>
+<li><strong>Affected:</strong> Livewire 4.3.2 through 4.4.13, where affected components are reachable. The maintainer identifies 3.x and 4.0.0 through 4.3.1 as unaffected by this issue.</li>
+<li><strong>Fix:</strong> 4.4.14 or later.</li>
+<li><strong>Confidence:</strong> High for the vulnerability and fix — directly confirmed by the maintainer. Active exploitation remains unconfirmed; no CVE identifier was listed.</li>
+<li><strong>Defensive action:</strong> Upgrade the dependency, verify the deployed version and investigate unusual application activity. If compromise is suspected, follow vendor guidance for securely rotating potentially exposed secrets.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p">Official Livewire security advisory GHSA-cj62-77f8-5j8p</a> (December 29, 2026).</p>
+<h2 id="malware-intelligence-windows-browser-extension-campaign">4. Malware intelligence — Windows browser-extension campaign</h2>
+<p><strong>New defensive research.</strong> FortiGuard Labs documented malware impersonating legitimate software and installing malicious browser extensions. Reported behavior includes PowerShell execution, scheduled-task persistence, unauthorized extensions and suspicious outbound communications. Additional remote-control functionality was inferred from static analysis rather than observed at runtime.</p>
+<ul>
+<li><strong>Confidence:</strong> High for the documented behaviors — primary researcher analysis. Moderate for inferred capabilities; prevalence and scope are not independently established.</li>
+<li><strong>Defensive action:</strong> Correlate endpoint process telemetry, task creation and unexpected browser extensions; investigate anomalous outbound connections in context. Scheduled task activity alone is not proof of compromise.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data">FortiGuard Labs</a> (December 29, 2026); <a href="https://attack.mitre.org/techniques/T1053/005/">MITRE ATT&amp;CK T1053.005 — Scheduled Task</a> (revised May 12, 2026; contextual technique reference).</p>
+<h2 id="supply-chain-intelligence-ansible-galaxy-follow-up">5. Supply-chain intelligence — Ansible Galaxy follow-up</h2>
+<p><strong>Confirmed incident; new technical follow-up.</strong> Lava’s December 29 analysis expands on the previously reported registry compromise. Separately, StepSecurity reported on December 28 that its review of 1,026 recovered collection versions identified no malicious modifications within that dataset.</p>
+<p>This bounded finding does not establish that all collection downloads or authorization grants were unaffected.</p>
+<ul>
+<li><strong>Confidence:</strong> High for the incident and reported research, corroborated by the Ansible community’s statement. Moderate for the scope of downstream exposure because available data is incomplete.</li>
+<li><strong>Defensive action:</strong> Review dependency caches and CI/CD logs, verify packages against trusted upstream artifacts, and audit potentially affected credentials and authorization grants.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://lava.security/blog/ansible-galaxy-zero-day-breach">Lava technical follow-up</a> (December 29, 2026); <a href="https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041?page=2">Ansible community statement</a> (December 28); <a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure">StepSecurity research</a> (December 28).</p>
+<h2 id="ransomware-watch">Ransomware watch</h2>
+<p>No significant new ransomware campaign or novel ransomware behavior was independently verified from the available primary-source material reviewed today. This is not evidence that no activity occurred. Ransomware usage for the four new KEV entries remains unknown.</p>
+<h2 id="limitations-and-methodology">Limitations and methodology</h2>
+<p>Sources were retrieved or inspected December 30, 2026. The direct CISA endpoint and direct NVD/CVE Program record retrieval were limited; the official CISA GitHub catalog mirror and vendor advisories were available. Some publications provided dates without precise timestamps. Older reports are included only as context for material updates, not presented as new incidents. This briefing is not an exhaustive global threat assessment. No active probing or target contact was performed. No external monitoring, persistent database or private evidence integration is implied.</p>
+<p><strong>Assessment status:</strong> Partially verified across available sources.</p>
+<h2 id="analyst-learning-takeaway">Analyst learning takeaway</h2>
+<p><strong>Patching is not incident response.</strong> A security update closes a vulnerability, but it does not necessarily remove an attacker who exploited it beforehand.</p>
+<p>Confirm exposure → Preserve evidence → Contain and remediate → Verify recovery.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20261230.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.37 · Released December 30, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>
