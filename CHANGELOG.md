@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.37 — December 30, 2026
+
+- Added SCR-LH-20261230, covering four new KEV entries, the PaperCut and Ansible Galaxy follow-ups, the Livewire security update and Windows browser-extension malware research. Preserved source dates, confidence, defensive actions and reporting limitations.
+- Featured the three latest briefings, moved December 27 into the searchable earlier archive without changing the card, and updated the homepage highlight, README registry, release metadata and report route checks. Earlier report bodies, unrelated content, counts, assets and security settings are unchanged.
+
 ## v2.36 — December 29, 2026
 
 - Added SCR-LH-20261229, covering SonicWall and Movable Type KEV additions, PaperCut and mailcow security fixes, and the Ansible Galaxy incident, with source dates, confidence, defensive actions and limitations.
