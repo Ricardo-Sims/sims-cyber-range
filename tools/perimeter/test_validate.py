@@ -254,6 +254,22 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
         self.assertNotIn(">Featured investigation</div>", (self.root / "index.html").read_text(encoding="utf-8"))
         self.assertEqual(SECTION_NUMBERS["cybersecurity.html"], ("01.1", "01.2", "01.3"))
 
+    def test_primary_pages_use_footer_release_metadata(self):
+        for name in PAGES:
+            with self.subTest(page=name):
+                source = (self.root / name).read_text(encoding="utf-8")
+                main, footer = source.split("<footer>", 1)
+                self.assertNotIn("Portfolio release ·", main)
+                self.assertRegex(footer, r"Portfolio v\d+\.\d+ · Released ")
+
+    def test_about_journey_cards_are_consistent(self):
+        source = (self.root / "about.html").read_text(encoding="utf-8")
+        journey = source.split('<section id="journey">', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(journey.count('<article class="panel">'), 3)
+        self.assertNotIn("<a ", journey)
+        self.assertIn('href="game-development.html"', source)
+        self.assertIn('id="professional-experience"', source)
+
     def test_shared_technical_layout(self):
         layouts = (
             ("cybersecurity.html", "labs", "lab-archive", "training"),
