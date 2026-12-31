@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.38 — December 31, 2026
+
+- Added SCR-LH-20261231 covering eight KEV additions, enterprise infrastructure remediation and identity defense; retained source dates and limitations.
+- Featured December 31, 30 and 29; moved December 28 to the earlier archive, preserved existing report bodies and cards, and synchronized release metadata and route checks.
+
 ## v2.37 — December 30, 2026
 
 - Added SCR-LH-20261230, covering four new KEV entries, the PaperCut and Ansible Galaxy follow-ups, the Livewire security update and Windows browser-extension malware research. Preserved source dates, confidence, defensive actions and reporting limitations.
