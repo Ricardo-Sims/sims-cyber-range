@@ -1,5 +1,11 @@
 # Portfolio changelog
 
+## v2.39 — December 31, 2026
+
+- Reviewed all eight primary pages and removed the isolated historical engineering link from the About professional-journey cards; retained the engineering page and all navigation, case-study links, and historical evidence. Simplified the overlapping profile introduction.
+- Removed stale duplicate portfolio release dates from About, Creative, Game Engineering and Software; retained project-specific dates and synchronized footers. Clarified Software project versus milestone labels and the homepage software tools counter without changing its value.
+- Added regression checks for footer-owned release metadata and consistent About journey cards. Existing briefings, research reports, application versions and security settings are unchanged.
+
 ## v2.38 — December 31, 2026
 
 - Added SCR-LH-20261231 covering eight KEV additions, enterprise infrastructure remediation and identity defense; retained source dates and limitations.
