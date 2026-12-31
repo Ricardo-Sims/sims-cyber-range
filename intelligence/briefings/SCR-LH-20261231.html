@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20261231 — Operation Lighthouse daily defensive threat intelligence briefing for December 31, 2026.">
+<title>SCR-LH-20261231 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.32">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20261231</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse-daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="eight-kev-additions-enterprise-infrastructure-updates-and-identity-defense">Eight KEV additions, enterprise infrastructure updates and identity defense</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20261231</li>
+<li><strong>Edition date:</strong> December 31, 2026</li>
+<li><strong>Publication date:</strong> December 31, 2026</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Handling:</strong> TLP:CLEAR</li>
+<li><strong>Scope:</strong> Selected public defensive developments reviewed December 31, 2026 (morning edition).</li>
+<li><strong>Disposition:</strong> Public-source educational edition; no private investigations or organizational exposure assessment.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p><strong>Elevated defensive priority.</strong> On December 30, CISA added eight known exploited vulnerabilities across PaperCut, Trellix HX and VMware vCenter. A Canadian Cyber Centre advisory on HaloPSA and Microsoft’s identity-defense guidance also warrant review. Prioritize vendor-approved updates and investigation of potential pre-patch compromise.</p>
+<h2 id="papercut-ngmf">1. PaperCut NG/MF</h2>
+<p><strong>Urgent; vendor-reported active exploitation.</strong> CISA added CVE-2026-94182, CVE-2026-160616, CVE-2026-160618 and CVE-2026-160619 on December 30. PaperCut previously documented attacks involving multiple vulnerabilities resulting in remote code execution. Its December 30 revision added guidance on a preliminary potential indicator involving unrecognized devices; the December 31 revision added advice for older versions. The vendor had not confirmed a subsequent attack wave as of its December 30 update.</p>
+<ul>
+<li><strong>Remediation:</strong> Upgrade to 26.0.8 or 25.0.15 as applicable; older branches must move to a supported fixed release. Restrict public access and investigate unrecognized devices, including after patching.</li>
+<li><strong>Confidence:</strong> High — vendor confirmation and CISA catalog entries corroborate the issue and remediation. The potential indicator remains preliminary.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">PaperCut security bulletin</a> (December 29, revised December 30–31, vendor-local dates); <a href="https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.csv">CISA official KEV mirror</a> (entries added December 30).</p>
+<h2 id="trellix-hx-console">2. Trellix HX Console</h2>
+<p><strong>Urgent; previously reported exploitation, newly cataloged.</strong> CVE-2026-13403, CVE-2026-107105 and CVE-2026-107101 were added to KEV on December 30. Trellix had previously confirmed exploitation of HX appliances and issued automated hotfixes and detection-content updates.</p>
+<ul>
+<li><strong>Remediation:</strong> Verify installation of current vendor hotfixes and security content. Investigate suspicious appliance activity and unauthorized configuration changes.</li>
+<li><strong>Confidence:</strong> High — Trellix and CISA corroborate exploitation; this is a catalog update, not a newly observed incident.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">Trellix advisory</a> (December 14, revised December 16); <a href="https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.csv">CISA official KEV mirror</a> (December 30 additions).</p>
+<h2 id="vmware-vcenter">3. VMware vCenter</h2>
+<p><strong>High; known exploited vulnerability.</strong> CVE-2026-149566 is an authenticated command injection vulnerability newly listed in KEV on December 30.</p>
+<ul>
+<li><strong>Remediation:</strong> Install the applicable Broadcom update using its response matrix. Review privileged account activity and unexpected configuration changes.</li>
+<li><strong>Confidence:</strong> High — Broadcom provides remediation and Canada’s Cyber Centre confirms the December 30 KEV addition.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://www.cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279">Canadian Cyber Centre AV26-1279</a> (December 17, revised December 30); <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937">Broadcom VMSA-2026-0012</a> (December 17, revised December 18).</p>
+<h2 id="halopsa">4. HaloPSA</h2>
+<p><strong>Urgent; reported active exploitation.</strong> Canada’s Cyber Centre issued its advisory for CVE-2026-160777 on December 30, following earlier vendor disclosure.</p>
+<ul>
+<li><strong>Remediation:</strong> Upgrade to stable 2.250.115 or beta 2.264.9, or later. Investigate previously exposed servers for compromise using vendor guidance.</li>
+<li><strong>Confidence:</strong> High — government advisory and vendor remediation guidance agree.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://www.cyber.gc.ca/en/alerts-advisories/halo-security-advisory-av26-1308">Canadian Cyber Centre AV26-1308</a> (December 30); <a href="https://www.usehalo.com/checking-for-a-halo2shell-exploit">Halo investigation guidance</a> (December 28).</p>
+<h2 id="emerging-threat-behavior-trusted-application-identities">5. Emerging threat behavior — trusted application identities</h2>
+<p>Microsoft’s December 30 briefing described previously observed unauthorized enterprise application activity and identity reconnaissance in Microsoft Entra ID. Microsoft assesses that AI-assisted automation contributed to this behavior; this is an assessment, not independently established attribution.</p>
+<ul>
+<li><strong>Defensive action:</strong> Monitor service principal sign-ins, unexpected permission changes and credential modifications.</li>
+<li><strong>Confidence:</strong> High for Microsoft-reported observations; moderate for the AI automation assessment.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/">Microsoft Security Blog</a> (December 30).</p>
+<h2 id="malware-and-ransomware">Malware and ransomware</h2>
+<p>No significant new malware family or ransomware campaign was independently verified among the primary sources reviewed. Ransomware involvement in the newly cataloged vulnerabilities remains unconfirmed.</p>
+<h2 id="recommended-soc-actions">Recommended SOC actions</h2>
+<p>Identify affected assets within authorized environments; prioritize vendor-approved patches; preserve relevant security logs; investigate potential pre-patch compromise; monitor privileged identities and management infrastructure.</p>
+<h2 id="verification-and-limitations">Verification and limitations</h2>
+<p>Sources were inspected December 31, 2026. CISA’s direct website was inaccessible; the official GitHub KEV data mirror was reviewed alongside vendors and government advisories. Some sources provide publication dates without exact timestamps. Earlier findings are included only as context for material updates. No active probing or target interaction was performed. This briefing does not imply external persistent monitoring or an organizational exposure assessment.</p>
+<h2 id="junior-analyst-learning-takeaway">Junior analyst learning takeaway</h2>
+<p><strong>Patching is not the same as incident eradication.</strong> A successfully patched server may still contain unauthorized accounts, malicious files or persistence established before the patch. Verify both remediation and system integrity.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20261231.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.38 · Released December 31, 2026</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>

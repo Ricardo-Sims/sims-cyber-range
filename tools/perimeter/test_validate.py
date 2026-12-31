@@ -289,8 +289,8 @@ class LighthouseRouteIntegrationTests(unittest.TestCase):
         source = (self.root / "intelligence.html").read_text(encoding="utf-8")
         featured, later = source.split('<section id="briefings">', 1)
         archive, _ = later.split('<section id="coverage">', 1)
-        for part, expected in ((featured, ["20261230", "20261229", "20261228"]),
-                               (archive, ["20261227", "20261226", "20261225", "20261224", "20261223"])):
+        for part, expected in ((featured, ["20261231", "20261230", "20261229"]),
+                               (archive, ["20261228", "20261227", "20261226", "20261225", "20261224", "20261223"])):
             self.assertEqual(re.findall(r'id="SCR-LH-(\d{8})"', part), expected)
             for date in expected:
                 self.assertEqual(source.count(f'id="SCR-LH-{date}"'), 1)
