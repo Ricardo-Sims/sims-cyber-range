@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.40 — January 1, 2027
+
+- Added SCR-LH-20270101, covering the HaloPSA KEV escalation, newly published malware advisories for Python dependencies and Ubuntu RPC security updates; retained source dates, caveats and defensive actions.
+- Featured January 1, December 31 and 30; moved December 29 to the earlier archive and preserved existing report bodies and cards. Synchronized release metadata and report route tests.
+
 ## v2.39 — December 31, 2026
 
 - Reviewed all eight primary pages and removed the isolated historical engineering link from the About professional-journey cards; retained the engineering page and all navigation, case-study links, and historical evidence. Simplified the overlapping profile introduction.

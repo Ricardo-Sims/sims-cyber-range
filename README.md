@@ -86,6 +86,7 @@ Real-world passive network research, distinct from simulated laboratories. Raw h
 
 | Briefing | Publication | Topic |
 |---|---|---|
+| [SCR-LH-20270101](https://simscyberrange.com/intelligence/briefings/SCR-LH-20270101.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20270101.md)) | January 1, 2027 | HaloPSA KEV escalation, malicious dependencies and Ubuntu RPC fixes — public-source daily briefing. |
 | [SCR-LH-20261231](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261231.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261231.md)) | December 31, 2026 | Eight KEV additions, enterprise infrastructure updates and identity defense — public-source daily briefing. |
 | [SCR-LH-20261230](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261230.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261230.md)) | December 30, 2026 | Four new KEV entries, application security updates, and Windows malware — public-source daily briefing. |
 | [SCR-LH-20261229](https://simscyberrange.com/intelligence/briefings/SCR-LH-20261229.html) ([canonical Markdown](intelligence/briefings/SCR-LH-20261229.md)) | December 29, 2026 | Known exploited vulnerabilities, PaperCut and mailcow patches, and Ansible Galaxy incident — public-source daily briefing. |
@@ -254,7 +255,7 @@ defensive security, and professional technical development.
 
 ## Portfolio Release Process
 
-Current release: **v2.39 — December 31, 2026**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
+Current release: **v2.40 — January 1, 2027**. See [release workflow](RELEASE_WORKFLOW.md) and [changelog](CHANGELOG.md).
 
 ## Project Status
 

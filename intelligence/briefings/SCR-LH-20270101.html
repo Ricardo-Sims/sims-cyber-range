@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20270101 — Operation Lighthouse daily defensive threat intelligence briefing for January 1, 2027.">
+<title>SCR-LH-20270101 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.32">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20270101</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse-daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="halopsa-kev-escalation-malicious-dependencies-and-ubuntu-rpc-fixes">HaloPSA KEV escalation, malicious dependencies and Ubuntu RPC fixes</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20270101</li>
+<li><strong>Edition date:</strong> January 1, 2027</li>
+<li><strong>Publication date:</strong> January 1, 2027</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Handling:</strong> TLP:CLEAR</li>
+<li><strong>Scope:</strong> Selected public defensive developments reviewed January 1, 2027 (morning edition).</li>
+<li><strong>Disposition:</strong> Public-source educational edition; no private investigations or organizational exposure assessment.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p><strong>Elevated defensive priority.</strong> HaloPSA entered CISA’s Known Exploited Vulnerabilities (KEV) catalog on December 31. New malicious-dependency advisories and Ubuntu RPC library security updates warrant inventory-based review.</p>
+<h2 id="halopsa-new-kev-addition">1. HaloPSA — new KEV addition</h2>
+<p>CISA added CVE-2026-160777 on December 31, 2026, with a January 3, 2027 remediation deadline for applicable US federal civilian agencies and a forensic-triage requirement. Canada’s Cyber Centre revised AV26-1308 on December 31 to reflect the listing. Exploitation was already reported before the listing; this is a new prioritization event, not a newly disclosed vulnerability. CISA records ransomware use as unknown.</p>
+<ul>
+<li><strong>Remediation:</strong> For affected self-hosted installations, preserve relevant web and database evidence and upgrade to stable 2.250.115 or beta 2.264.9 or later, as appropriate. Review unauthorized account and application changes and follow the vendor’s investigation guidance.</li>
+<li><strong>Confidence:</strong> High — CISA’s catalog, the government advisory and vendor remediation guidance agree. No independently verified CVSS score is asserted.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.csv">CISA official KEV mirror</a> (addition December 31); <a href="https://www.cyber.gc.ca/en/alerts-advisories/halo-security-advisory-av26-1308">Canadian Cyber Centre AV26-1308</a> (December 30, revised December 31); <a href="https://www.usehalo.com/checking-for-a-halo2shell-exploit">Halo investigation guidance</a> (December 28).</p>
+<h2 id="software-supply-chain-malicious-python-dependencies">2. Software supply chain — malicious Python dependencies</h2>
+<p>GitHub’s advisory database published two malware records on December 31: ankitx-helper (1.0.0 and 1.0.1), reported to collect and transmit sensitive files and environment data during installation, and squirrel-signaling (0.1.1 and 0.1.3), reported to contain backdoor functionality. Neither advisory lists a patched version.</p>
+<ul>
+<li><strong>Defensive action:</strong> Review authorized dependency inventories, CI build records and endpoint telemetry for affected packages. If execution is confirmed, isolate affected workloads as appropriate, preserve evidence, investigate potential unauthorized access and rotate potentially exposed secrets from a trusted environment. Replace the affected dependency with a vetted alternative.</li>
+<li><strong>Confidence:</strong> High that the advisories report the listed versions and behaviors; moderate for the underlying behavior because no independent sample analysis was performed. Downstream compromise and common attribution are not established.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://github.com/advisories/GHSA-fpj9-hv6c-jw74">GHSA-fpj9-hv6c-jw74</a> and <a href="https://github.com/advisories/GHSA-2h3w-8pjc-7fc8">GHSA-2h3w-8pjc-7fc8</a> (both published and updated December 31).</p>
+<h2 id="ubuntu-libtirpc-security-updates">3. Ubuntu libtirpc — security updates</h2>
+<p>Canonical issued USN-9941-1 on December 31, addressing two denial-of-service vulnerabilities (CVE-2026-85977 and CVE-2026-85231) in the RPC library. The CVE pages date the original disclosures to October 16 and were updated December 31. Canonical lists medium severity, CVSS base scores 5.3 and 6.5 respectively, with CVSS 3.1 vectors. In-the-wild exploitation and definitive KEV absence were not verified.</p>
+<ul>
+<li><strong>Fixed versions:</strong> Ubuntu 26.04 LTS: 1.3.7-0.1ubuntu0.1; 24.04 LTS: 1.3.4+ds-1.1ubuntu0.1; 22.04 LTS: 1.3.2-2ubuntu0.2.</li>
+<li><strong>Defensive action:</strong> Apply supported distribution security updates, verify installed package versions, and review unusual RPC service failures or memory exhaustion.</li>
+<li><strong>Confidence:</strong> High — Canonical’s notice and individual CVE pages agree on remediation. This is patch availability, not a new vulnerability disclosure.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://ubuntu.com/security/notices/USN-9941-1">USN-9941-1</a> (December 31); <a href="https://ubuntu.com/security/CVE-2026-85977">CVE-2026-85977</a> and <a href="https://ubuntu.com/security/CVE-2026-85231">CVE-2026-85231</a> (October 16, revised December 31).</p>
+<h2 id="malware-and-ransomware">Malware and ransomware</h2>
+<p>The package advisories above are newly published defensive intelligence. No significant new ransomware campaign or family was verified in the reviewed primary sources. This is not proof that no new activity occurred.</p>
+<h2 id="verification-and-limitations">Verification and limitations</h2>
+<p>Sources were inspected January 1, 2027. Date-only sources cannot establish an exact rolling 24-hour publication window. CISA’s direct site and feed were inaccessible; its official GitHub mirror provided a positive HaloPSA listing. NVD and some CVE Program records were unreadable; affected-vendor and government records provided alternative confirmation. No active probing, sample execution or target contact was performed. No organization-specific exposure assessment or live monitoring is implied.</p>
+<h2 id="junior-analyst-learning-takeaway">Junior analyst learning takeaway</h2>
+<p><strong>A new KEV entry is not necessarily a new CVE.</strong> Record disclosure, patch, exploitation and catalog-addition dates separately; use the new evidence to reprioritize affected assets and investigate prior compromise.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20270101.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.40 · Released January 1, 2027</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>
