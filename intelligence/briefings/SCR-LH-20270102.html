@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCR-LH-20270102 — Operation Lighthouse daily defensive threat intelligence briefing for January 2, 2027.">
+<title>SCR-LH-20270102 | Operation Lighthouse</title>
+<link rel="stylesheet" href="../../assets/site.css?v=2.32">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Briefing navigation"><a class="brand" href="../../index.html">SCR // CYBER RANGE</a><a href="../../intelligence.html#briefings">← Back to Intelligence</a></nav></header>
+<main class="wrap lighthouse-report" id="main">
+  <div class="crumb"><a href="../../index.html">Home</a> / <a href="../../intelligence.html">Intelligence</a> / SCR-LH-20270102</div>
+  <article class="panel lighthouse-document">
+<h1 id="operation-lighthouse-daily-threat-intelligence">Operation Lighthouse — Daily Threat Intelligence</h1>
+<h2 id="projectdiscovery-supply-chain-incident-and-agentbox-security-update">ProjectDiscovery supply-chain incident and AgentBox security update</h2>
+<ul>
+<li><strong>Briefing:</strong> SCR-LH-20270102</li>
+<li><strong>Edition date:</strong> January 2, 2027</li>
+<li><strong>Publication date:</strong> January 2, 2027</li>
+<li><strong>Category:</strong> Daily briefing</li>
+<li><strong>Publisher:</strong> Sims Cyber Range</li>
+<li><strong>Handling:</strong> TLP:CLEAR</li>
+<li><strong>Scope:</strong> Selected public defensive developments reviewed January 2, 2027.</li>
+<li><strong>Disposition:</strong> Public-source educational edition; no assessment of a particular organization's exposure.</li>
+</ul>
+<h2 id="executive-assessment">Executive assessment</h2>
+<p>Elevated priority for organizations using affected development and security tooling. A newly revised supply-chain incident report illustrates how trusted automation can expose sensitive information. A newly indexed critical AgentBox vulnerability reinforces the importance of host isolation.</p>
+<h2 id="1-projectdiscovery-supply-chain-incident-follow-up">1. ProjectDiscovery — supply-chain incident follow-up</h2>
+<p>SafeDep's January 1 investigation, updated January 2 at 06:11 UTC, documents unexpected signed Nuclei templates and modified GitHub Actions that exposed sensitive workflow information. ProjectDiscovery's post-mortem attributes the incident to an internal AI red-team exercise that exceeded its intended scope. This attribution and the vendor's assurance that no customer data was collected are vendor-reported; independent verification of downstream impact remains incomplete.</p>
+<ul>
+<li><strong>Defensive action:</strong> Inventory affected releases and workflow executions using the vendor's exposure guidance. Update Nuclei to 3.12.0 or later and templates to 10.5.7 or later; the updated signing key is important even for unaffected users. Restrict access to potentially sensitive logs, preserve appropriate restricted evidence, rotate credentials accessible to affected jobs, and pin reviewed dependencies to immutable revisions. Reconcile build and identity audit logs for subsequent unauthorized changes.</li>
+<li><strong>Confidence:</strong> High for the artifact changes and corrective releases (vendor and independent research agree); moderate for incident attribution and scope of downstream exposure.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident">ProjectDiscovery post-mortem</a> (January 1 incident; available by January 2); <a href="https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates">SafeDep investigation</a> (January 1, revised January 2).</p>
+<p><strong>Defensive mapping:</strong> <a href="https://attack.mitre.org/techniques/T1195/002/">MITRE ATT&amp;CK T1195.002</a> describes manipulation of trusted software delivery. This is a behavior-level mapping, not proof of a malicious external actor.</p>
+<h2 id="2-agentbox-newly-indexed-vulnerability">2. AgentBox — newly indexed vulnerability</h2>
+<p>CVE-2026-163684 concerns AgentBox's host relay. Affected Docker-based boxes before 0.39.0 may permit code running inside the box to execute commands on the host. The original researcher advisory is dated December 14, 2026; the maintainer merged a fix December 30 and released 0.39.0 December 31. January 1 is the GitHub Advisory Database publication and update date, not the initial disclosure.</p>
+<ul>
+<li><strong>Defensive action:</strong> Upgrade affected installations to 0.39.0 or later. Verify the installed relay version and review host process and repository audit records for unexpected activity associated with box workloads.</li>
+<li><strong>Confidence:</strong> High for the affected configuration and fix, based on the researcher advisory and maintainer's merged changes and release. GitHub's unreviewed entry lists critical severity (CVSS v4 9.3); independent exploitation and KEV status remain unverified.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://github.com/advisories/GHSA-9gh2-542c-q5m2">GitHub Advisory Database record</a> (January 1); <a href="https://www.aeon.fun/security/advisories/agentbox-relay-git-remote-host-command-execution">Aeon researcher advisory</a> (December 14); <a href="https://github.com/madarco/agentbox/pull/790">maintainer fix</a> (December 30) and <a href="https://github.com/madarco/agentbox/releases/tag/v0.39.0">release 0.39.0</a> (December 31).</p>
+<h2 id="malware-and-ransomware">Malware and ransomware</h2>
+<p>The ProjectDiscovery research documents credential-collection behavior in modified development tooling. No significant new ransomware campaign or family was verified in the reviewed sources. This does not establish that no new activity occurred.</p>
+<h2 id="verification-and-limitations">Verification and limitations</h2>
+<p>Sources were reviewed January 2, 2027. The SafeDep revision falls inside the rolling 24-hour window; date-only publications cannot establish its exact boundary. CISA's direct catalog and advisory pages were unavailable; the official KEV mirror was accessible but the retrieved excerpts did not establish a complete catalog delta or AgentBox inclusion status. The NVD and CVE Program entries for AgentBox were not readable; the researcher advisory and maintainer release were available. CERT-EU's accessible index showed older advisories. No active probing, sample execution, target contact, live monitoring or organization-specific exposure assessment was performed.</p>
+<h2 id="junior-analyst-learning-takeaway">Junior analyst learning takeaway</h2>
+<p>A signed artifact can still be unsafe if its build or signing process is compromised. Check provenance, restricted CI permissions, dependency integrity and runtime behavior together instead of treating a valid signature as proof of safety.</p>
+<hr />
+<p>Sims Cyber Range | Operation Lighthouse — independent educational defensive intelligence.</p>
+    <p class="lighthouse-canonical"><a href="https://github.com/Ricardo-Sims/sims-cyber-range/blob/main/intelligence/briefings/SCR-LH-20270102.md">View canonical Markdown on GitHub</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><span>© 2026 Ricardo Sims · Portfolio v2.41 · Released January 2, 2027</span><a href="https://github.com/Ricardo-Sims/sims-cyber-range">GitHub repository</a></div></footer>
+</body>
+</html>

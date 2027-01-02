@@ -1,5 +1,10 @@
 # Portfolio changelog
 
+## v2.41 — January 2, 2027
+
+- Added SCR-LH-20270102: ProjectDiscovery supply-chain incident and AgentBox security update; preserved source dates, uncertainty and defensive actions.
+- Featured January 2, January 1 and December 31; moved December 30 into the earlier archive, preserved prior card and report bodies, and synchronized release metadata and route tests.
+
 ## v2.40 — January 1, 2027
 
 - Added SCR-LH-20270101, covering the HaloPSA KEV escalation, newly published malware advisories for Python dependencies and Ubuntu RPC security updates; retained source dates, caveats and defensive actions.
